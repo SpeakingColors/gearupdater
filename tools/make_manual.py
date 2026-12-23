@@ -163,7 +163,7 @@ def hood_rows(h):
         ("Network and no telemetry", "Everything is a GET to public data: raw.githubusercontent.com (catalog.json and the thumbnails), api.github.com (release lists per product as a fallback and a list of repos; with the token if you signed in), and the release zip you chose (github.com). Headers: User-Agent Studio87-GearUpdater, Accept, and If-None-Match with an ETag GitHub gave. Timeout %d seconds. "
          "Nothing about you or your computer is sent. There is no telemetry, no account, no identifier, no timer, no background check and no auto-start; it checks GitHub only when you open it or click Check for updates." % dl["timeout"]),
         ("catalog.json and the rate limit", "A scheduled GitHub Action (catalog.yml, every 3 hours) reads the public releases of every product and publishes ONE small file, catalog.json, plus 620 x 324 thumbnails, as a single commit on the catalog branch of this repository. The app reads that one file (with an ETag, so an unchanged file costs nothing), so it normally makes no GitHub API request at all. "
-         "If the file is older than 9 hours the status line turns amber and says so. If it cannot be read the app asks the API per product (about 50 requests; 60 per hour allowed without an account, 5000 if you sign in). It reads X-RateLimit-Remaining and X-RateLimit-Reset; at 0 it stops asking until the reset time, shows the saved list and says in how many minutes to try again. A missing screenshot is remembered for 24 hours."),
+         "If the file is older than 9 hours the status line turns amber and says so. If it cannot be read the app asks the API per product (about 60 requests; 60 per hour allowed without an account, 5000 if you sign in). It reads X-RateLimit-Remaining and X-RateLimit-Reset; at 0 it stops asking until the reset time, shows the saved list and says in how many minutes to try again. A missing screenshot is remembered for 24 hours."),
         ("Downloads", "A failed or cut-off download is retried up to %d times with growing pauses (%s seconds) and resumes where it stopped with an HTTP Range request (a server that ignores Range restarts that file); the part is kept when it gives up, so Retry failed continues it. A download needs three times its size free on disk. GitHub limits a release file to 2 GB." % (
             dl["retries"], ", ".join(("%g" % x) for x in dl["pauses"]))),
         ("Install routes", "Linux VST3 tarball: unpacked to a temporary folder inside ~/.vst3, then the plugin's .vst3 folder is swapped in and the old one kept for Roll back. Linux Flatpak: flatpak install --user -y --noninteractive --reinstall FILE (through flatpak-spawn --host when the updater itself runs in a Flatpak). "
@@ -187,13 +187,14 @@ def main():
               img(ROOT / "docs" / "screenshot.png", W, 190 * mm),
               Spacer(1, 4 * mm),
               Paragraph("The window above was rendered offscreen from the real app with recorded GitHub data; the installed versions in it are staged so that every state shows. "
-                        "Test build: version 0.1.0 worked on Windows; nothing in 0.1.2 has been tried on a real machine, and macOS and Linux have not been tested by anyone. Version 0.1.2 has no macOS package.", CAP),
+                        "Test build: version 0.1.0 worked on Windows; later versions have not been tried on a real Windows or macOS machine yet.", CAP),
               PageBreak()]
     for name in ("Intro", "Quick start"):
         story += [Paragraph(name, H1)] + body(sec[name])
     story += [Paragraph("What is in the zip", H2)] + body(sec["What is in the zip"])
     story += [Paragraph("Install and remove", H1)] + body(sec["Install and remove"])
     story += [Paragraph("Safety and privacy", H1)] + body(sec["Safety and privacy"])
+    story += [Paragraph("Which products are listed", H2)] + body(sec["Which products are listed"])
     story.append(PageBreak())
     # tour: main window
     story += [Paragraph("Interface tour", H1),
@@ -234,7 +235,7 @@ def main():
     story += [Spacer(1, 4 * mm), Paragraph("Honest status", H2),
               Paragraph("Tested: the pure core, the Qt window offscreen with a stub GitHub, the deliberate bugs that the tests must catch, and CI runs. Version 0.1.0 was tried on Windows by the author. "
                         "Not yet tested on a real machine: any real plugin install by this version, the Flatpak (permissions, flatpak-spawn --host), the Windows and macOS builds and installers, the administrator helper, Roll back, the studio87:// registrations, self update and the file token store. "
-                        "macOS and Linux have not been tested by anyone, and the macOS package is missing from v0.1.2. See ROADMAP.md.", B)]
+                        "Plugin installs were run for real on a Linux test machine. The macOS package and the Linux Flatpak of the updater have not been tried by anyone. See ROADMAP.md.", B)]
     doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
                             title="Studio 87 Gear Updater manual", author="Studio 87")
     doc.build(story, onFirstPage=footer, onLaterPages=footer)

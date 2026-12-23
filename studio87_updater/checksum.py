@@ -96,29 +96,43 @@ def safe_extract_zip(zip_path, dest):
     return Path(dest)
 
 
-def safe_extract_tar(tar_path, dest, top_suffix=".vst3"):
-    """Extract a tarball whose members all live under one `<name>.vst3` folder. No links, no traversal."""
+def _bundle_of(member, suffix):
+    """The path of the .vst3 folder a tar member lives in (as a tuple), or None."""
+    parts = tuple(p for p in PurePosixPath(member.name).parts if p != ".")
+    hit = next((i for i, p in enumerate(parts) if p.endswith(suffix) and (len(parts) > i + 1 or member.isdir())), None)
+    return None if hit is None else parts[:hit + 1]
+
+
+def tar_bundles(tar_path, suffix=".vst3"):
+    """Names of the .vst3 folders in a tarball, sorted (Hairball ships two)."""
+    with tarfile.open(tar_path, "r:*") as t:
+        return sorted({b[-1] for b in (_bundle_of(m, suffix) for m in t.getmembers()) if b})
+
+
+def safe_extract_tar(tar_path, dest, top_suffix=".vst3", only=None):
+    """Extract the one `<name>.vst3` folder of a tarball, wherever it sits, and nothing else. No links, no traversal.
+    `only` names the folder to take when there are several."""
     dest = str(dest)
     os.makedirs(dest, exist_ok=True)
-    tops = set()
+    bundles = set()
     with tarfile.open(tar_path, "r:*") as t:
-        members = t.getmembers()
+        members, wanted = t.getmembers(), []
         for m in members:
             if not _inside(dest, m.name):
                 raise UnsafeArchive("unsafe path in tarball: %s" % m.name)
             if not (m.isfile() or m.isdir()):
                 raise UnsafeArchive("tarball member is not a plain file or folder: %s" % m.name)
-            parts = PurePosixPath(m.name).parts
-            if not parts:
-                continue
-            tops.add(parts[0] if parts[0] != "." else (parts[1] if len(parts) > 1 else "."))
-        tops.discard(".")
-        if len(tops) != 1 or not next(iter(tops)).endswith(top_suffix):
-            raise UnsafeArchive("tarball must contain exactly one %s folder, found: %s" % (top_suffix, sorted(tops)))
-        for m in members:
+            b = _bundle_of(m, top_suffix)
+            if b is not None and only in (None, b[-1]):
+                bundles.add(b)
+                wanted.append(m)
+        if len(bundles) != 1:
+            raise UnsafeArchive("tarball must contain exactly one %s folder, found: %s"
+                                % (top_suffix, sorted("/".join(b) for b in bundles)))
+        for m in wanted:                    # a README or install script beside the bundle is left in the archive
             m.mode = (m.mode & 0o755) | 0o600 | (0o100 if m.isdir() else 0)
         try:
-            t.extractall(dest, members=members, filter="data")
+            t.extractall(dest, members=wanted, filter="data")
         except TypeError:   # Python before 3.12 has no extraction filters; the checks above already ran
-            t.extractall(dest, members=members)
-    return Path(dest) / next(iter(tops))
+            t.extractall(dest, members=wanted)
+    return Path(dest).joinpath(*next(iter(bundles)))

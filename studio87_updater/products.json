@@ -27,7 +27,9 @@
   "speakingcolors",
   "claude-skills",
   ".github",
-  "cat-ui"
+  "cat-ui",
+  "speakingcolors.github.io",
+  "stardrifttvlauncher"
  ],
  "products": [
   {
@@ -180,7 +182,7 @@
    "kind": "vst3",
    "detect": {
     "vst3": "SupurrSaw",
-    "flatpak": "SupurrSaw"
+    "flatpak": "org.studio87.SupurrSaw"
    },
    "category": "synth"
   },
@@ -195,12 +197,12 @@
    "category": "synth"
   },
   {
-   "repo": "shimmerstuff",
-   "name": "shimmerstuff",
+   "repo": "Purrrverb",
+   "name": "Purrrverb",
    "kind": "vst3",
    "detect": {
-    "vst3": "shimmerstuff",
-    "flatpak": "Shimmerstuff"
+    "vst3": "Purrrverb",
+    "flatpak": "Purrrverb"
    }
   },
   {
@@ -311,19 +313,101 @@
    "kind": "vst3",
    "category": "synth",
    "detect": {
-    "vst3": "Whiskerwave"
+    "vst3": "WhiskerWave",
+    "flatpak": "WhiskerWave"
+   }
+  },
+  {
+   "repo": "Meowpoly",
+   "name": "MeowPoly",
+   "kind": "vst3",
+   "category": "synth",
+   "detect": {
+    "vst3": "MeowPoly",
+    "flatpak": "MeowPoly"
+   }
+  },
+  {
+   "repo": "Meowdulator",
+   "name": "Meowdulator",
+   "kind": "vst3",
+   "category": "synth",
+   "detect": {
+    "vst3": "Meowdulator",
+    "flatpak": "Meowdulator"
+   }
+  },
+  {
+   "repo": "Pawphet-800",
+   "name": "Pawphet-800",
+   "kind": "vst3",
+   "category": "synth",
+   "detect": {
+    "vst3": "Pawphet-800",
+    "flatpak": "Pawphet800"
    }
   },
   {
    "repo": "Meowcorder",
    "name": "Meowcorder",
-   "kind": "unknown"
+   "kind": "vst3",
+   "detect": {
+    "vst3": "Meowcorder",
+    "flatpak": "Meowcorder"
+   }
+  },
+  {
+   "repo": "BlackCat",
+   "name": "Black Cat",
+   "kind": "vst3",
+   "detect": {
+    "vst3": "Black Cat",
+    "flatpak": "BlackCat"
+   }
+  },
+  {
+   "repo": "NineLives",
+   "name": "Nine Lives",
+   "kind": "vst3",
+   "detect": {
+    "vst3": "Nine Lives",
+    "flatpak": "NineLives"
+   }
+  },
+  {
+   "repo": "TailChaser",
+   "name": "Tail Chaser",
+   "kind": "vst3"
+  },
+  {
+   "repo": "SofterPaws",
+   "name": "Softer Paws",
+   "kind": "vst3"
+  },
+  {
+   "repo": "MeowFlipper",
+   "name": "Meow Flipper",
+   "kind": "vst3"
+  },
+  {
+   "repo": "ClipperClaw",
+   "name": "Clipper Claw",
+   "kind": "vst3"
+  },
+  {
+   "repo": "phasepaw",
+   "name": "PhasePaw",
+   "kind": "vst3"
   },
   {
    "repo": "purrrvoicechannel",
    "name": "Purrr Voice Channel",
    "kind": "vst3",
-   "category": "fx"
+   "category": "fx",
+   "detect": {
+    "vst3": "Purrr Voice Channel",
+    "flatpak": "PurrrVoiceChannel"
+   }
   },
   {
    "repo": "mx400-vst-linux",
@@ -400,7 +484,12 @@
   {
    "repo": "SynthCookBook",
    "name": "Synth Cook Book",
-   "kind": "controller"
+   "kind": "controller",
+   "install": {
+    "linux": "guided",
+    "windows": "guided",
+    "macos": "guided"
+   }
   },
   {
    "repo": "provsmini-vst",
@@ -451,9 +540,31 @@
    }
   },
   {
+   "repo": "Streameowr",
+   "name": "Streameowr",
+   "kind": "app",
+   "detect": {
+    "names": [
+     "Streameowr"
+    ],
+    "flatpak": "io.github.SpeakingColors.Streameowr"
+   }
+  },
+  {
+   "repo": "whiskerwaveFM1",
+   "name": "WhiskerWave FM1 (firmware)",
+   "kind": "unknown",
+   "category": "apps"
+  },
+  {
    "repo": "gearupdater",
    "name": "Studio 87 Gear Updater",
    "kind": "app"
   }
- ]
+ ],
+ "renamed": {
+  "catpro1": "SynthCookBook",
+  "td3mo-vst": "SynthCookBook",
+  "shimmerstuff": "Purrrverb"
+ }
 }

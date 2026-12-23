@@ -1,5 +1,6 @@
 """products.json: which GitHub repos are Studio 87 products, how they are named and installed."""
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -61,6 +62,7 @@ class Manifest:
     owner: str
     products: list
     ignore: list
+    renamed: dict = field(default_factory=dict)      # old repo name -> new repo name
 
     def by_repo(self):
         return {p.repo.lower(): p for p in self.products}
@@ -74,6 +76,18 @@ def _validate_install(repo, install):
             raise ManifestError("%s: unknown install method '%s' for %s" % (repo, method, system))
 
 
+REPO_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
+SHOWN_NAME = re.compile(r"[^\x00-\x1f/\\:*?\"<>|]{1,80}")
+
+
+def _plain(repo, name):
+    """Both end up in file paths, so a list that came over the network may only hold plain names."""
+    if not (isinstance(repo, str) and REPO_NAME.fullmatch(repo) and ".." not in repo):
+        raise ManifestError("bad repo name %r" % (repo,))
+    if not (isinstance(name, str) and SHOWN_NAME.fullmatch(name) and ".." not in name):
+        raise ManifestError("%s: bad product name %r" % (repo, name))
+
+
 def parse_manifest(data):
     if not isinstance(data, dict) or not isinstance(data.get("products"), list):
         raise ManifestError("products.json needs a 'products' list")
@@ -84,6 +98,7 @@ def parse_manifest(data):
         repo, name = raw.get("repo"), raw.get("name")
         if not repo or not name:
             raise ManifestError("every product needs 'repo' and 'name': %r" % (raw,))
+        _plain(repo, name)
         if repo.lower() in seen:
             raise ManifestError("duplicate repo %s" % repo)
         seen.add(repo.lower())
@@ -98,7 +113,8 @@ def parse_manifest(data):
         products.append(Product(repo=repo, name=name, kind=kind, install=install,
                                 detect=dict(raw.get("detect", {})), branch=raw.get("branch", "main"), owner=owner,
                                 category=raw.get("category", "")))
-    return Manifest(owner=owner, products=products, ignore=[r.lower() for r in data.get("ignore", [])])
+    return Manifest(owner=owner, products=products, ignore=[r.lower() for r in data.get("ignore", [])],
+                    renamed={str(k): str(v) for k, v in (data.get("renamed") or {}).items()})
 
 
 def load_manifest(path=None):

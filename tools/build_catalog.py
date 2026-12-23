@@ -96,10 +96,18 @@ def main():
                 (out / "thumbs" / (repo + ".jpg")).write_bytes(tb)
             entry["thumb"] = bool(tb) or bool((prev.get(repo) or {}).get("thumb") and (out / "thumbs" / (repo + ".jpg")).exists())
         products[repo] = entry
+    renamed = manifest.get("renamed") or {}
+    for old, new in renamed.items():             # app versions up to 0.1.2 still ask for the old name
+        if new in products and old not in products:
+            products[old] = products[new]
+            t = out / "thumbs" / (new + ".jpg")
+            if t.exists():
+                (out / "thumbs" / (old + ".jpg")).write_bytes(t.read_bytes())
     st, body = get("%s/users/%s/repos?per_page=100&type=owner" % (API, owner), token, "application/vnd.github+json")
     public = [r["name"] for r in json.loads(body) if not r.get("private")] if st == 200 else None
     cat = {"schema": 1, "generated_epoch": int(time.time()), "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "owner": owner, "public_repos": public, "products": products}
+           "owner": owner, "public_repos": public, "products": products,
+           "manifest": {k: v for k, v in manifest.items() if k != "_comment"}}
     (out / "catalog.json").write_text(json.dumps(cat, separators=(",", ":")))
     print("catalog written: %d products, %d kept from the previous run" % (len(products), failed))
     return 0 if failed < len(products) else 1

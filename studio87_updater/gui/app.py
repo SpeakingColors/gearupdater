@@ -288,7 +288,7 @@ class RowWidget(QWidget):
         p.setFont(font(px=14, weight=QFont.Weight.Medium))
         p.setPen(T.c("dim"))
         if r.latest:
-            a = r.latest.zip_asset()
+            a = r.latest.zip_asset(self.ui.svc.system)
             bits = [r.latest.published[:10], human_size(a.size) if a else "no zip", MD.method_text(r, self.ui.svc.system)]
             if r.from_cache:
                 bits.append("saved list")

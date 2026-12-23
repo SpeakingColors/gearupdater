@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.1.3 (test build)
+- Fixed: a release with one zip per system (SupurrSaw) always downloaded the first one, the Linux zip, also on Windows and macOS. Each system now gets its own zip, and a zip for another system is never offered.
+- Fixed: installers that sit at the top of the zip (SupurrSaw) or in folders named `Windows`, `macOS` and `Linux` (MultiPaw Compressor, ClawShaper, Purrrstressor) are now found. Before, the app only opened the folder.
+- Fixed: a Linux archive with the plugin one folder down (JPurrr-8000) was refused. Now the one `.vst3` folder is taken and nothing else in the archive is unpacked.
+- Fixed: Hairball holds two plugins (Hairball and Hairball FX) and was refused on Linux. Both are installed now; there is no Roll back for it.
+- Fixed: Meowcorder can be installed from the list. WhiskerWave, Purrr Voice Channel and Purrrverb (was `shimmerstuff`) are found when installed.
+- New: the product list comes with the catalog, so new products appear without updating this app. It is checked before use; if anything is odd the built-in list stays.
+- 12 products added: MeowPoly, Meowdulator, Pawphet-800, Black Cat, Nine Lives, Streameowr, Tail Chaser, Softer Paws, Meow Flipper, Clipper Claw, PhasePaw, WhiskerWave FM1 (firmware, GitHub link only). 64 public products in total.
+- Mockup is now `updater-v12.html`, with the same products and tabs as the app.
+
 ## v0.1.2 (test build)
 - No administrator prompt at start any more: the manifest and installer no longer ask. The app asks once per batch, only for All users installs of a Setup.exe or .pkg, through one elevated helper that re-checks each installer's SHA256 and runs fixed command lines. Just for me never asks.
 - Safe updates: the previous plugin folder is kept (last version, 600 MB cap, cleared in Settings), Roll back puts it back, a failed copy or check restores it by itself, the SHA256 is verified before installed files are touched. Downloads retry with backoff and resume with HTTP Range.

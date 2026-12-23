@@ -2,7 +2,16 @@
 import re
 from dataclasses import dataclass, field
 
+from . import paths as _P
 from . import version as V
+
+OS_WORDS = {"windows": {"windows", "win", "win64", "win32"}, "macos": {"macos", "mac", "osx", "darwin"}, "linux": {"linux"}}
+
+
+def zip_systems(name):
+    """The systems a zip's name says it is for; an empty set means one zip for all of them."""
+    words = set(re.split(r"[^a-z0-9]+", (name or "").lower()))
+    return {s for s, w in OS_WORDS.items() if w & words}
 
 
 @dataclass
@@ -37,8 +46,13 @@ class Release:
                 return a
         return None
 
-    def zip_asset(self):
+    def zip_asset(self, system=None):
+        """The zip to download on this system. A release may hold one zip for all systems or one per system;
+        a zip whose name says it is for another system is never offered."""
+        system = system or _P.system_name()
         zips = [a for a in self.assets if a.name.lower().endswith(".zip")]
+        own = [a for a in zips if system in zip_systems(a.name)]
+        zips = own or [a for a in zips if not zip_systems(a.name)]
         if not zips:
             return None
         tagged = [a for a in zips if self.tag and self.tag in a.name]

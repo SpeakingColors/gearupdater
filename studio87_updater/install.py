@@ -40,14 +40,29 @@ def _glob1(root, pattern):
     return hits[0] if hits else None
 
 
+def _os_dir(root, system):
+    """The folder of the verified zip that holds this system's files: linux/ (or Linux/), else the top folder when
+    the zip has no system folders at all (one zip per system). A missing folder means: nothing for this system."""
+    root = Path(root)
+    try:
+        dirs = {p.name.lower(): p for p in root.iterdir() if p.is_dir()}
+    except OSError:
+        return root / system
+    if system in dirs:
+        return dirs[system]
+    if {"linux", "windows", "macos"} & set(dirs) or (root / "NO-MACOS.txt").is_file():
+        return root / system
+    return root
+
+
 def _find_bundle(root, system):
     """A Windows or macOS VST3 bundle shipped inside the verified zip: a .vst3 folder, or an archive holding one."""
-    sub = "windows" if system == "windows" else "macos"
-    d = _glob1(root, sub + "/*.vst3")
+    sub = _os_dir(root, system)
+    d = _glob1(sub, "*.vst3")
     if d is not None and d.is_dir():
         return "dir", d
     for pat in ("*vst3*.zip", "*vst3*.tar.gz"):
-        a = _glob1(root, sub + "/" + pat)
+        a = _glob1(sub, pat)
         if a is not None:
             return "archive", a
     return None, None
@@ -58,46 +73,51 @@ def choose_plan(product, system, root, linux_target="auto", ext_installed=False,
     mode 'just-me' (Windows/macOS) never needs administrator rights: the bundle from the zip goes into the
     per-user VST3 folder when the zip holds one, else the installer is asked for a per-user install."""
     root = Path(root)
+    here = _os_dir(root, system)
     m = product.method(system)
     if mode == "just-me" and system in ("windows", "macos") and m in ("exe", "pkg"):
         kind, f = _find_bundle(root, system)
         if f is not None:
             return Plan("vst3-zip", f, reason=kind)
         if system == "windows":
-            e = _glob1(root, "windows/*.exe")
+            e = _glob1(here, "*.exe")
             return Plan("exe-user", e) if e else Plan("guided", folder=root, reason="no Windows installer (.exe) in this release")
-        k = _glob1(root, "macos/*.pkg")
+        k = _glob1(here, "*.pkg")
         return Plan("pkg-user", k) if k else Plan("guided", folder=root, reason="no macOS installer (.pkg) in this release")
     if m == "none":
         return Plan("guided", folder=root, reason="this product has no installer for this system")
     if m == "guided":
         return Plan("guided", folder=root, reason="follow INSTALL.txt in the opened folder")
     if system == "windows" and m == "exe":
-        f = _glob1(root, "windows/*.exe")
+        f = _glob1(here, "*.exe")
         return Plan("exe", f) if f else Plan("guided", folder=root, reason="no Windows installer (.exe) in this release")
     if system == "macos" and m == "pkg":
-        f = _glob1(root, "macos/*.pkg")
+        f = _glob1(here, "*.pkg")
         return Plan("pkg", f) if f else Plan("guided", folder=root, reason="no macOS installer (.pkg) in this release")
     if system == "linux" and m == "flatpak-app":
-        f = _glob1(root, "linux/*.flatpak")
+        f = _glob1(here, "*.flatpak")
         return Plan("flatpak-app", f) if f else Plan("guided", folder=root, reason="no Flatpak in this release")
     if system == "linux" and m == "vst3":
-        tar = _glob1(root, "linux/*-linux-vst3.tar.gz") or _glob1(root, "linux/*.tar.gz")
-        fp = _glob1(root, "linux/*.flatpak")
+        tar = _glob1(here, "*-linux-vst3.tar.gz") or _glob1(here, "*.tar.gz")
+        fp = _glob1(here, "*.flatpak")
+        folders = [p for p in sorted(here.glob("*.vst3")) if p.is_dir()]
+        folder = folders[0] if len(folders) == 1 else None
         want_flatpak = linux_target == "flatpak" or (linux_target == "auto" and ext_installed)
         if want_flatpak and fp:
             return Plan("flatpak-ext", fp)
         if tar and linux_target != "flatpak":
             return Plan("vst3-tarball", tar)
+        if folder and linux_target != "flatpak":
+            return Plan("vst3-zip", folder, reason="dir")
         if fp and linux_target == "auto":
             return Plan("flatpak-ext", fp)
         return Plan("guided", folder=root, reason="the release has no file for the chosen Linux target")
     return Plan("guided", folder=root, reason="no automatic installer for this combination")
 
 
-def install_vst3_tarball(tarball, vst3_dir, keep=None, verify=None):
+def install_vst3_tarball(tarball, vst3_dir, keep=None, verify=None, only=None):
     """Replace <Name>.vst3 in vst3_dir with the tarball's bundle. Keeps the old one until the new one is in place and checked."""
-    return _install_bundle(lambda tmp: C.safe_extract_tar(tarball, tmp), vst3_dir, keep, verify)
+    return _install_bundle(lambda tmp: C.safe_extract_tar(tarball, tmp, only=only), vst3_dir, keep, verify)
 
 
 def install_vst3_zip(src, vst3_dir, keep=None, verify=None):
@@ -282,7 +302,7 @@ class Installer:
 
     def zip_ready(self, product, release):
         """True when this release's zip is already completely on disk (used offline: install without the network)."""
-        a = release.zip_asset() if release else None
+        a = release.zip_asset(self.system) if release else None
         if a is None:
             return False
         z = self.zip_path_for(product, release, a)
@@ -330,9 +350,9 @@ class Installer:
     def install(self, row, ext_installed=False, progress=None, cancel=lambda: False):
         """Returns a result dict {ok, message, method, version}. Raises on refusal (ChecksumError etc.)."""
         p, rel = row.product, row.latest
-        if rel is None or rel.zip_asset() is None:
-            raise InstallError("this release has no zip to install")
-        asset = rel.zip_asset()
+        if rel is None or rel.zip_asset(self.system) is None:
+            raise InstallError("this release has no zip for this system")
+        asset = rel.zip_asset(self.system)
         say = progress or (lambda *a: None)
         work = self.work_dir / ("%s-%s" % (p.repo, rel.tag))
         shutil.rmtree(work, ignore_errors=True)
@@ -372,10 +392,14 @@ class Installer:
                 return {"ok": True, "method": "guided", "version": ver, "checked": checked,
                         "message": "Downloaded and verified. Opened the folder; follow INSTALL.txt (%s)." % plan.reason}
             if plan.method in ("vst3-tarball", "vst3-zip"):
-                keep = self._keeper(p, plan.method, self.vst3_dir)
-                fn = install_vst3_tarball if plan.method == "vst3-tarball" else install_vst3_zip
-                target = fn(plan.file, self.vst3_dir, keep=keep)
-                paths = bundle_files(target)
+                names = C.tar_bundles(plan.file) if plan.method == "vst3-tarball" else []
+                if len(names) > 1:            # several plugins in one archive: put them all in; Roll back covers single plugins only
+                    if self.backups is not None:
+                        self.backups.drop(p.repo)
+                    paths = [f for n in names for f in bundle_files(install_vst3_tarball(plan.file, self.vst3_dir, only=n))]
+                else:
+                    fn = install_vst3_tarball if plan.method == "vst3-tarball" else install_vst3_zip
+                    paths = bundle_files(fn(plan.file, self.vst3_dir, keep=self._keeper(p, plan.method, self.vst3_dir)))
                 self.record.set(p.repo, ver, rel.tag, plan.method, paths)
                 self._drop_zip(zip_path)
                 kept = self.backups is not None and self.backups.has(p.repo)

@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from studio87_updater import __version__
+from studio87_updater.manifest import load_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,7 +13,7 @@ class DocsTest(unittest.TestCase):
     def test_web_page(self):
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertIn("v" + __version__, html)
-        for ref in ("screenshot.png", "Studio87-GearUpdater-manual.pdf", "mockup/updater-v11.html"):
+        for ref in ("screenshot.png", "Studio87-GearUpdater-manual.pdf", "mockup/updater-v12.html"):
             self.assertIn(ref, html)
             self.assertTrue((ROOT / "docs" / ref).exists(), ref)
 
@@ -36,8 +37,7 @@ class DocsTest(unittest.TestCase):
         notes = (ROOT / "release" / "NOTES.md").read_text(encoding="utf-8")
         install = (ROOT / "INSTALL.txt").read_text(encoding="utf-8")
         for t in (readme, notes):
-            self.assertIn("52", t)
-            self.assertIn("catpro1", t)
+            self.assertIn("%d public products" % len(load_manifest().products), t)
         self.assertIn("NO-MACOS", install)
         self.assertNotIn("unzip", readme.lower() + install.lower() + (ROOT / "docs" / "manual.txt").read_text().lower())
 

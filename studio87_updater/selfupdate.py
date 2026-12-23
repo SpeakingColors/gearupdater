@@ -45,7 +45,7 @@ def prepare(client, release, system, folder, progress=None, cancel=lambda: False
     """Download and verify the release, return a SelfPlan. Raises InstallError / ChecksumError on any problem."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    asset = release.zip_asset()
+    asset = release.zip_asset(system)
     if asset is None:
         raise INS.InstallError("this release has no zip")
     say = progress or (lambda *a: None)

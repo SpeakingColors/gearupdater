@@ -31,7 +31,7 @@ class InstalledInfo:
 
 
 # Repos that were renamed or merged: an install record written under the old name still counts under the new one.
-RENAMED = {"catpro1": "SynthCookBook", "td3mo-vst": "SynthCookBook"}
+RENAMED = {"catpro1": "SynthCookBook", "td3mo-vst": "SynthCookBook", "shimmerstuff": "Purrrverb"}
 
 
 class Record:
@@ -45,12 +45,16 @@ class Record:
                 d = json.load(f)
             if isinstance(d, dict) and isinstance(d.get("products"), dict):
                 self.data = d["products"]
-                for old, new in RENAMED.items():
-                    if old in self.data:
-                        v = self.data.pop(old)
-                        self.data.setdefault(new, v)
+                self.apply_renames(RENAMED)
         except (OSError, ValueError):
             pass
+
+    def apply_renames(self, renamed):
+        """Move records of repos that were renamed (the list comes with the catalog, so it can grow without an app update)."""
+        for old, new in (renamed or {}).items():
+            if old in self.data:
+                v = self.data.pop(old)
+                self.data.setdefault(new, v)
 
     def get(self, repo):
         return self.data.get(repo)
@@ -113,6 +117,11 @@ def probe_flatpak(runner=subprocess.run, in_sandbox=None):
 def norm(s):
     """Letters and digits only, lower case: 'Stretch Cat', 'StretchCat' and 'stretch-cat' all match."""
     return "".join(ch for ch in (s or "").lower() if ch.isalnum())
+
+
+def extension_id(name):
+    """Flatpak id for a products.json 'flatpak' hint: a plugin extension name, or a full app id (it has dots)."""
+    return None if not name else name if "." in name else EXT_PREFIX + name
 
 
 def expected_names(product):
@@ -236,7 +245,7 @@ def detect(product, system, record, vst3_dirs, flatpak=("absent", set()), win_un
 
     bundle = scan_vst3(vst3_dirs, names)
     ext_state, ext_ids = flatpak
-    ext_id = (EXT_PREFIX + want_ext) if want_ext else None
+    ext_id = extension_id(want_ext)
     found_ext = bool(ext_id and ext_id in ext_ids)
     win_hit, win_v = _lookup(win_uninstall, names) if system == "windows" else (False, None)
     pkg_hit, pkg_v = _lookup(mac_pkgs, names) if system == "macos" else (False, None)

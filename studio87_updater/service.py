@@ -67,6 +67,7 @@ class Service:
         self.data_dir = P.data_dir(self.system, env, home)
         self.cache_dir = P.cache_dir(self.system, env, home)
         self.manifest = manifest or M.load_manifest()
+        self._live_list = manifest is None       # a list passed in (tests, screenshots) is used as it is
         self.client = GitHubClient(transport or UrlLibTransport(), self.cache_dir / "github")
         self.settings = Settings(self.data_dir / "settings.json")
         self.auth = auth or Auth(store=AutoStore(KeyringStore(), FileStore(self.data_dir / "auth"),
@@ -126,7 +127,7 @@ class Service:
 
     def ext_installed(self, product):
         want = product.detect.get("flatpak")
-        return bool(want and (I.EXT_PREFIX + want) in self._flatpak[1])
+        return bool(want and "." not in want and I.extension_id(want) in self._flatpak[1])
 
     # -- checking ----------------------------------------------------------
     def _load_catalog(self, use_network):
@@ -140,6 +141,23 @@ class Service:
             return CAT.parse_catalog(body) if body else None
         except ValueError:
             return None
+
+    def _adopt_product_list(self):
+        """Use the product list that came with the catalog, so a new plugin shows up without updating this app.
+        It is checked like the built-in one (same owner, known kinds and install routes, plain names); anything odd
+        and the built-in list stays."""
+        d = self.catalog.manifest if self.catalog is not None else None
+        if not d or not self._live_list:
+            return
+        try:
+            m = M.parse_manifest(d)
+        except (M.ManifestError, AttributeError, TypeError, ValueError):
+            return
+        if m.owner != self.manifest.owner or not m.products:
+            return
+        self.manifest = m
+        self.products = list(m.products)
+        self.record.apply_renames(m.renamed)
 
     def catalog_text(self):
         """('catalog updated at HH:MM', stale) or ('', False) when no catalog is in use."""
@@ -203,6 +221,7 @@ class Service:
     def cached_rows(self):
         self.refresh_local()
         self.catalog = self._load_catalog(False)
+        self._adopt_product_list()
         self._discover(False)
         rows, _ = MD.build_rows(self.client, self.products, self.installed_for, use_network=False, catalog=self.catalog)
         return sorted(rows, key=MD.sort_key)
@@ -211,6 +230,7 @@ class Service:
         """The only place that polls GitHub. Called when the app opens and on 'Check for updates'."""
         self.refresh_local()
         self.catalog = self._load_catalog(True)
+        self._adopt_product_list()
         self._discover(True)
         rows, notice = MD.build_rows(self.client, self.products, self.installed_for, True, on_progress, catalog=self.catalog)
         self.offline = notice == "offline"

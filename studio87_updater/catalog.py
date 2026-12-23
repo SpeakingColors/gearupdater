@@ -21,10 +21,11 @@ def thumb_url(raw, owner, product_repo, repo="gearupdater", branch="catalog"):
 
 
 class Catalog:
-    def __init__(self, generated, products, public_repos=None):
+    def __init__(self, generated, products, public_repos=None, manifest=None):
         self.generated = generated            # epoch seconds
         self.products = products              # repo -> {"status": "ok"|"missing", "releases": [...], "thumb": bool}
         self.public_repos = public_repos
+        self.manifest = manifest             # the current product list (same form as products.json), or None
 
     def has(self, repo):
         return repo in self.products
@@ -60,7 +61,8 @@ def parse_catalog(body):
     if not isinstance(gen, (int, float)):
         raise ValueError("catalog has no time stamp")
     pub = d.get("public_repos")
-    return Catalog(float(gen), d["products"], pub if isinstance(pub, list) else None)
+    man = d.get("manifest")
+    return Catalog(float(gen), d["products"], pub if isinstance(pub, list) else None, man if isinstance(man, dict) else None)
 
 
 def describe(cat, now=None, local_time=time.localtime):

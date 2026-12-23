@@ -21,7 +21,7 @@ Windows
   Remove: Settings > Apps > Studio 87 Gear Updater > Uninstall. It asks if you also want its settings deleted (default No).
 
 macOS
-  Open macos/Studio87-GearUpdater-macOS.pkg. Version 0.1.2 has NO macOS package (the macOS build queue was stuck): if there is no macos folder in this zip and a file NO-MACOS.txt instead, macOS users have to wait for the next release. If macOS blocks it, open System Settings > Privacy & Security and choose "Open Anyway".
+  Open macos/Studio87-GearUpdater-macOS.pkg. If this zip has a file NO-MACOS.txt instead of a macos folder, this release was built without a macOS package: wait for the next one. If macOS blocks it, open System Settings > Privacy & Security and choose "Open Anyway".
   Remove: open "Uninstall Studio 87 Gear Updater" in the Applications folder.
 
 Using it
@@ -43,4 +43,4 @@ Where it keeps its own files
   macOS   : ~/Library/Application Support/Studio 87/Gear Updater and ~/Library/Caches/Studio 87/Gear Updater
 
 Manual: Studio87-GearUpdater-manual.pdf. Checksums: SHA256SUMS. Licence: AGPL-3.0-or-later (see LICENSE).
-This is a test build until it has been checked on real machines. Version 0.1.0 worked on Windows; macOS and Linux have not been tested by anyone.
+This is a test build until it has been checked on real machines. Version 0.1.0 worked on Windows; the macOS package and the Linux Flatpak have not been tried by anyone.
