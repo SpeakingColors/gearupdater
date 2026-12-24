@@ -244,6 +244,8 @@ class StudioRoot(Panels, QWidget):
         small, col = (self.notice, "bad") if self.notice else (self.status, "dim")
         if self.checking or not self.rows:
             return "Checking GitHub..." if self.checking else "Nothing to show yet", "text", small, col
+        if not any(MD.in_tab(r, "installed") for r in self.rows):
+            return "Nothing installed yet", "text", small, col
         return ("%d update%s ready" % (n, "" if n == 1 else "s"), "accent", small, col) if n else ("Everything is up to date", "text", small, col)
 
     def paintEvent(self, e):
@@ -309,7 +311,8 @@ class StudioRoot(Panels, QWidget):
             return "Checking GitHub..." if self.checking else "Nothing to show yet. Click Check for updates."
         if self.search.text().strip():
             return "Nothing matches your search."
-        return {"updates": "Everything is up to date.", "installed": "Nothing is installed yet.",
+        none_yet = not any(MD.in_tab(r, "installed") for r in self.rows)
+        return {"updates": "Nothing is installed yet. Pick something nice." if none_yet else "Everything is up to date.", "installed": "Nothing is installed yet.",
                 "notinstalled": "Everything is installed."}.get(self.tab, "Nothing here.")
 
     def mouseDoubleClickEvent(self, e):

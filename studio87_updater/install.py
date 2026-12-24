@@ -424,7 +424,7 @@ class Installer:
                 self.record.set(p.repo, ver, rel.tag, plan.method, paths)
                 self._drop_zip(zip_path)
                 kept = self.backups is not None and self.backups.has(p.repo)
-                msg = "Installed %s %s (%s). Checksums verified." % (p.name, ver, plan.method)
+                msg = "Installed %s %s. Checksums verified." % (p.name, ver)
                 if kept:
                     msg += " The previous version is kept; Roll back puts it back."
                 return {"ok": True, "method": plan.method, "version": ver, "checked": checked, "message": msg, "backup": kept}
@@ -441,7 +441,7 @@ class Installer:
             self.record.set(p.repo, ver, rel.tag, plan.method, [])
             self._drop_zip(zip_path)
             return {"ok": True, "method": plan.method, "version": ver, "checked": checked,
-                    "message": "Installed %s %s (%s). Checksums verified." % (p.name, ver, plan.method)}
+                    "message": "Installed %s %s. Checksums verified." % (p.name, ver)}
         finally:
             shutil.rmtree(work, ignore_errors=True)       # a finished zip stays in the zip folder until the install worked (Retry, offline)
 
