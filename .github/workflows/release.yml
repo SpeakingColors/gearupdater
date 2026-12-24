@@ -142,7 +142,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: "*.pkg"
+          path: "Studio87-GearUpdater-macOS.pkg"      # not its two parts, app.pkg and doc.pkg
 
   linux-flatpak:
     needs: tests
