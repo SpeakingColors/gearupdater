@@ -1,4 +1,4 @@
-"""The Qt window, ported from the approved mockup (docs/mockup/updater-v14.html): design size 1047 x 1150, scaled to the window.
+"""The Qt window, ported from the approved mockup (docs/mockup/updater-v15.html): design size 1047 x 1150, scaled to the window.
 row.py paints one product, panels.py holds everything that opens on top, widgets.py the glass, theme.py the colours."""
 import sys
 import time
@@ -201,6 +201,7 @@ class StudioRoot(Panels, QWidget):
         self.scroll.setGeometry(X0, ly, cw, max(100, H - ly))
         self.fade.setGeometry(CHEEK, H - 34, W - 2 * CHEEK, 34)
         self.fade.raise_()
+        self.b_browse.raise_()          # it sits where the list is, so it must be above it to get the click
         for i, rw in enumerate(self.allrows):
             rw.set_width(cw)
             rw.move(0, i * (ROW_H + ROW_GAP))
@@ -793,8 +794,7 @@ class StudioRoot(Panels, QWidget):
                 self.update()
             return
         if kind == "code":
-            self.show_signin(["Open %s and type this code:" % b, (a, "big"), "Waiting for you to approve it in the browser. You can cancel at any time."])
-            self.open_url(b)
+            self.show_signin_code(a, b)
         elif kind == "ok":
             self.close_overlay()
             self.status = "Signed in to GitHub. %s. The hourly limit is now 5000 requests." % self.svc.auth.status_line().replace("Signed in, t", "T")

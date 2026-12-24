@@ -85,9 +85,16 @@ class ElevationTests(T):
         e.ins.install(e.row("A"))
         self.assertEqual(e.backend.batches, [])
         self.assertEqual(len(ran), 1)
-        self.assertIn("/SILENT", ran[0])
+        self.assertIn("/VERYSILENT", ran[0])
 
-    def test_just_for_me_never_prompts_even_on_windows(self):
+    def test_just_for_me_with_only_setups_asks_once_for_the_whole_batch(self):
+        e = Env(self, "windows", mode="just-me", backend=FakeBackend(admin=False))
+        from studio87_updater import batch as BA
+        res = BA.run_batch(e.ins, [e.row("A"), e.row("B"), e.row("C")])
+        self.assertTrue(all(r.ok for r in res), [r.message for r in res])
+        self.assertEqual([len(b) for b in e.backend.batches], [3], "three installers, one administrator step")
+
+    def test_just_for_me_never_prompts_when_the_zip_holds_the_plugin(self):
         e = Env(self, "windows", mode="just-me", backend=FakeBackend(admin=False))
         files = {"windows/X.vst3/Contents/x.bin": b"1", "INSTALL.txt": b"x"}
         res = e.ins.install(e.row("X", files=files))
@@ -159,7 +166,7 @@ class ElevationTests(T):
         self.assertIn("refused", res["C"]["message"])
         self.assertEqual(len(calls), 2, "the tampered installer was never run")
         for c in calls:
-            self.assertEqual(c[1:], ["/SILENT", "/NORESTART", "/SP-"], "the command line is fixed, not read from the job file")
+            self.assertEqual(c[1:], ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/NOCLOSEAPPLICATIONS"], "the command line is fixed, not read from the job file")
 
     def test_helper_refuses_a_bad_job_file(self):
         self.assertEqual(EL.helper_main(["--elevated-run", str(self.tmp() / "missing.json"), "0" * 64]), 2)

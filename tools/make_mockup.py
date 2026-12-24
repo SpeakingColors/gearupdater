@@ -82,7 +82,7 @@ def main(argv):
                      ("/*DATA*/[]", data), ("/*VERSION*/", __version__), ("/*NEXT*/", "%d.%d.%d" % (a, b, c + 1))):
         assert src.count(key) == 1, key
         src = src.replace(key, val)
-    (OUT / "updater-v14.html").write_text(src.replace("/*FONTS*/", FONTS))
+    (OUT / "updater-v15.html").write_text(src.replace("/*FONTS*/", FONTS))
     faces = "".join('@font-face{font-family:"%s";font-style:%s;font-weight:%s;src:url(fonts/%s) format("woff2")}' % f for f in (
         ("Barlow Condensed", "normal", 500, "barlow-condensed-latin-500-normal.woff2"), ("Barlow Condensed", "normal", 600, "barlow-condensed-latin-600-normal.woff2"),
         ("Barlow Condensed", "normal", 700, "barlow-condensed-latin-700-normal.woff2"), ("Barlow Condensed", "italic", 700, "barlow-condensed-latin-700-italic.woff2"),
@@ -90,7 +90,7 @@ def main(argv):
     head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
             '<style>body{margin:0}[hidden]{display:none!important}%s</style>\n' % faces)
     (OUT / "index.html").write_text(head + src.replace("/*FONTS*/", ""))
-    print("mockup v14 written")
+    print("mockup v15 written")
 
 
 if __name__ == "__main__":

@@ -70,8 +70,9 @@ def _find_bundle(root, system):
 
 def choose_plan(product, system, root, linux_target="auto", ext_installed=False, mode="all-users"):
     """Decide how to install from what the verified zip really contains. Pure; no side effects.
-    mode 'just-me' (Windows/macOS) never needs administrator rights: the bundle from the zip goes into the
-    per-user VST3 folder when the zip holds one, else the installer is asked for a per-user install."""
+    mode 'just-me' (Windows/macOS): the bundle from the zip goes into the per-user VST3 folder when the zip holds one,
+    without administrator rights. On Windows a Setup.exe always needs them, so without a bundle it joins the one
+    administrator step of the batch (started on its own, each Setup.exe would ask again)."""
     root = Path(root)
     here = _os_dir(root, system)
     m = product.method(system)
@@ -81,7 +82,7 @@ def choose_plan(product, system, root, linux_target="auto", ext_installed=False,
             return Plan("vst3-zip", f, reason=kind)
         if system == "windows":
             e = _glob1(here, "*.exe")
-            return Plan("exe-user", e) if e else Plan("guided", folder=root, reason="no Windows installer (.exe) in this release")
+            return Plan("exe", e) if e else Plan("guided", folder=root, reason="no Windows installer (.exe) in this release")
         k = _glob1(here, "*.pkg")
         return Plan("pkg-user", k) if k else Plan("guided", folder=root, reason="no macOS installer (.pkg) in this release")
     if m == "none":
@@ -227,9 +228,7 @@ def run_plan(plan, system, runner=subprocess.run):
     if plan.method == "flatpak-ext" or plan.method == "flatpak-app":
         cmd = _host(["flatpak", "install", "--user", "-y", "--noninteractive", "--reinstall", str(plan.file)])
     elif plan.method == "exe":
-        cmd = [str(plan.file), "/SILENT", "/NORESTART", "/SP-"]
-    elif plan.method == "exe-user":
-        cmd = [str(plan.file), "/SILENT", "/NORESTART", "/SP-", "/CURRENTUSER"]
+        cmd = EL.installer_command("exe", plan.file)
     elif plan.method == "pkg-user":
         cmd = ["installer", "-pkg", str(plan.file), "-target", "CurrentUserHomeDirectory"]
     elif plan.method == "pkg":
@@ -240,6 +239,8 @@ def run_plan(plan, system, runner=subprocess.run):
         r = runner(cmd, capture_output=True, text=True, timeout=1800)
     except (OSError, subprocess.SubprocessError) as e:
         raise InstallError("could not start the installer: %s" % e)
+    if r.returncode != 0 and plan.method == "exe":
+        raise InstallError(EL.BLOCKED % r.returncode)
     if r.returncode != 0:
         tail = ((r.stderr or r.stdout or "").strip().splitlines() or ["no message"])[-1]
         raise InstallError("installer failed (code %s): %s" % (r.returncode, tail[:200]))
@@ -436,7 +437,7 @@ class Installer:
                 shutil.copy2(plan.file, keepf)
                 self.staged.append(Staged(p.repo, p.name, keepf, ver, rel.tag, kind, EL.sha256_of(keepf), zip_path))
                 return {"ok": True, "method": plan.method, "version": ver, "checked": checked, "staged": True,
-                        "message": "Verified. Waiting to install with the rest of the batch (one administrator prompt)."}
+                        "message": "Verified. Waiting for the one administrator prompt."}
             run_plan(plan, self.system, self.runner)
             self.record.set(p.repo, ver, rel.tag, plan.method, [])
             self._drop_zip(zip_path)

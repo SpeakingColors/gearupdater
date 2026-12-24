@@ -536,7 +536,7 @@ class InstallTests(T):
         d, ins, row, rec, _ = self.installer(make_release_zip(), system="windows", runner=runner, backend=FakeBackend(admin=True))
         res = ins.install(row)
         self.assertEqual(res["method"], "exe")
-        self.assertTrue(calls[0][0].endswith("PunchPaw-Setup.exe") and "/SILENT" in calls[0])
+        self.assertTrue(calls[0][0].endswith("PunchPaw-Setup.exe") and "/VERYSILENT" in calls[0])
         self.assertEqual(rec.get("PunchPaw")["version"], "0.2.0")
 
     def test_failed_installer_is_not_recorded(self):
@@ -854,7 +854,7 @@ class InstallModeTests(T):
     def test_plan_per_mode(self):
         root = self.tree(["windows/Setup.exe", "macos/X.pkg"])
         self.assertEqual(INS.choose_plan(self.prod(), "windows", root, mode="all-users").method, "exe")
-        self.assertEqual(INS.choose_plan(self.prod(), "windows", root, mode="just-me").method, "exe-user")
+        self.assertEqual(INS.choose_plan(self.prod(), "windows", root, mode="just-me").method, "exe", "a Setup.exe always needs the one administrator step")
         self.assertEqual(INS.choose_plan(self.prod(), "macos", root, mode="all-users").method, "pkg")
         self.assertEqual(INS.choose_plan(self.prod(), "macos", root, mode="just-me").method, "pkg-user")
         root2 = self.tree(["windows/Setup.exe", "windows/X.vst3"])
@@ -867,10 +867,8 @@ class InstallModeTests(T):
         class R:
             returncode, stdout, stderr = 0, "", ""
         run = lambda cmd, **k: (calls.append(cmd), R())[1]
-        INS.run_plan(INS.Plan("exe-user", Path("S.exe")), "windows", run)
         INS.run_plan(INS.Plan("pkg-user", Path("X.pkg")), "macos", run)
-        self.assertIn("/CURRENTUSER", calls[0])
-        self.assertEqual(calls[1][-2:], ["-target", "CurrentUserHomeDirectory"])
+        self.assertEqual(calls[0][-2:], ["-target", "CurrentUserHomeDirectory"])
 
     def test_vst3_zip_install_records_files_and_uninstall_removes_exactly_them(self):
         root = self.tree(["windows/X.vst3"])

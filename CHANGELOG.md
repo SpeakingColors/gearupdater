@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.1
+- Sign in with GitHub: the code can be selected and copied. New buttons: Copy code, and Copy and open GitHub. The browser no longer opens by itself on top of the code.
+- Windows: one administrator prompt for the whole batch, also with "Just for me". Every plugin installer used to ask on its own there, because the installers always need administrator rights.
+- Windows: plugin installers run without any window or question, and never close your DAW. If a plugin is in use, that one fails with a clear note and Retry failed does it later.
+- A check on a real Windows machine (GitHub's) installs plugins through the administrator helper on every push.
+- Fixed: Browse all products did nothing when everything was up to date (the empty list lay over the button). A test now checks that every button really gets the click.
+- macOS: the zip holds only the finished package, not its two parts.
+
 ## v0.2.0 (test build)
 - New look: translucent glass panels over soft light in all three looks, the suite's walnut wood sides, and the new Studio 87 cat head in the window and in the icon. Panels open over a blurred window.
 - The cat head is drawn in coloured glass, and its colours follow the look you choose.

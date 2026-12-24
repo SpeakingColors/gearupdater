@@ -17,7 +17,7 @@ Linux (Bazzite, Fedora, Ubuntu and others with Flatpak)
   "flatpak install" on your computer (plugin extensions for Flatpak DAWs). It cannot see the rest of your home folder.
 
 Windows
-  Run windows/Studio87-GearUpdater-Setup.exe. The app starts as a normal user, with no prompt. Only when you install with "All users" does it ask for administrator rights, once for the whole batch (one UAC prompt). "Just for me" in Settings never asks. Windows may show a blue "unknown publisher" screen: click "More info", then "Run anyway".
+  Run windows/Studio87-GearUpdater-Setup.exe. The app starts as a normal user, with no prompt. Only when you install with "All users" does it ask for administrator rights, once for the whole batch (one UAC prompt). "Just for me" in Settings asks only for releases that hold nothing but an installer, also once per batch. Windows may show a blue "unknown publisher" screen: click "More info", then "Run anyway".
   Remove: Settings > Apps > Studio 87 Gear Updater > Uninstall. It asks if you also want its settings deleted (default No).
 
 macOS
@@ -26,7 +26,7 @@ macOS
 
 Using it
   The window opens with the list saved last time and checks GitHub once. After that it only checks when you click "Check for updates".
-  It opens on the Updates tab. Settings has Install for (All users or Just for me, no admin), an optional Sign in with GitHub (it says where the token is kept: OS keychain, local file or this session only), the saved list and Previous versions with a Clear button each.
+  It opens on the Updates tab. Settings has Install for (All users or Just for me), an optional Sign in with GitHub (it says where the token is kept: OS keychain, local file or this session only), the saved list and Previous versions with a Clear button each.
   Previous versions: when the updater copies a plugin folder itself, it keeps the version you had so Roll back can put it back (last version per product, 600 MB cap). A Setup.exe, .pkg or Flatpak cannot be rolled back by the updater.
   A failed update restores the old version. Update all keeps going after one failure and ends with a result list and Retry failed.
   Offline: the list is shown from the saved copy with a bar "Offline, showing saved list from ..."; Install and Update wait until you are online, unless the installer was already downloaded.
@@ -43,4 +43,4 @@ Where it keeps its own files
   macOS   : ~/Library/Application Support/Studio 87/Gear Updater and ~/Library/Caches/Studio 87/Gear Updater
 
 Manual: Studio87-GearUpdater-manual.pdf. Checksums: SHA256SUMS. Licence: AGPL-3.0-or-later (see LICENSE).
-This is a test build until it has been checked on real machines. Version 0.1.0 worked on Windows; the macOS package and the Linux Flatpak have not been tried by anyone.
+The author uses it on Windows to update his own plugins. Nobody has reported from a Mac or from the Linux Flatpak yet. See ROADMAP.md.

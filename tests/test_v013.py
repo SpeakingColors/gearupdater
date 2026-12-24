@@ -57,7 +57,7 @@ class Layouts(unittest.TestCase):
     def test_installer_at_the_top_of_a_per_system_zip(self):
         self.put("SupurrSaw-Setup.exe", "INSTALL.txt", "SHA256SUMS")
         self.assertEqual(self.plan("windows").method, "exe")
-        self.assertEqual(self.plan("windows", mode="just-me").method, "exe-user")
+        self.assertEqual(self.plan("windows", mode="just-me").method, "exe")
 
     def test_linux_tarball_at_the_top(self):
         self.put("SupurrSaw-linux-vst3.tar.gz", "supurrsaw.deb", "SupurrSaw-flatpak.flatpak")

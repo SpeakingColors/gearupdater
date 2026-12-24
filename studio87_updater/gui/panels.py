@@ -3,7 +3,7 @@ from html import escape
 
 from PySide6.QtCore import QRect, QRectF, Qt, QUrl
 from PySide6.QtGui import QPainter, QPen, QTextBlockFormat, QTextCursor
-from PySide6.QtWidgets import QApplication, QTextBrowser, QWidget
+from PySide6.QtWidgets import QApplication, QLineEdit, QTextBrowser, QWidget
 
 from .. import __version__
 from .. import batch as BA
@@ -38,6 +38,13 @@ class NotesView(QTextBrowser):
         return None
 
 
+class CodeBox(QLineEdit):
+    def mouseReleaseEvent(self, e):
+        super().mouseReleaseEvent(e)
+        if not self.hasSelectedText():          # a plain click; dragging over a part of it still works
+            self.selectAll()
+
+
 class Panel(QWidget):
     """A sheet of glass in the middle of the window; the window behind it goes out of focus.
     Text (sub, lines) and settings rows are stacked from the top, buttons sit at the bottom."""
@@ -47,6 +54,7 @@ class Panel(QWidget):
         self.root, self.title, self.w = root, title, w
         self.sub, self.lines, self.sets = "", [], []      # lines: text or (text, style); sets: (title, note, control)
         self.browser, self.browser_h = None, 0
+        self.code = None
         self.behind = blurred(root.grab(), root.width(), root.height())
         self.holder = QWidget(self)
         self.holder.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
@@ -85,6 +93,17 @@ class Panel(QWidget):
         self.browser, self.browser_h = tb, h
         return tb
 
+    def code_box(self, code):
+        """A code to type somewhere else: large, one click selects all of it, Ctrl+C copies it."""
+        e = self.code = CodeBox(code, self.holder)
+        e.setReadOnly(True)
+        e.setAccessibleName("Code to type on GitHub")
+        e.setFont(font(34, W500, MONO, spacing=3))
+        e.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        e.setStyleSheet("QLineEdit{background:rgba(0,0,0,87);color:%s;border:1px solid %s;border-radius:12px;selection-background-color:%s;selection-color:%s;}" % (
+            THEME.css("text"), THEME.css("tint", .16), THEME.css("primary"), THEME.css("primary_text")))
+        self.root.bubbles.attach(e, "Click to select the whole code, then copy it with Ctrl+C (Cmd+C on a Mac), or use the Copy code button.")
+
     # ---- layout ---------------------------------------------------------
     def styled(self):
         """[(text line, font, colour, line height, gap above)] for sub and lines."""
@@ -92,8 +111,7 @@ class Panel(QWidget):
         w = self.w - 2 * PAD
         for text, style in [(self.sub, "sub")] + [ln if isinstance(ln, tuple) else (ln, "") for ln in self.lines]:
             f, col, lh, gap = {"sub": (font(16 + up), "dim", 21, 0), "": (font(17 + up), "soft", 23 + up, 12), "strong": (font(17 + up), "text", 23 + up, 12),
-                               "warn": (font(17 + up), "accent", 23 + up, 12), "code": (font(14, family=MONO), "text", 21, 12),
-                               "big": (font(36, W500, MONO, spacing=4), "text", 48, 14)}[style]
+                               "warn": (font(17 + up), "accent", 23 + up, 12), "code": (font(14, family=MONO), "text", 21, 12)}[style]
             p = QPainter(self.behind)           # metrics that match the paint device
             p.setFont(f)
             fm = p.fontMetrics()
@@ -107,6 +125,9 @@ class Panel(QWidget):
         self.setGeometry(0, 0, W, H)
         self.text = self.styled()
         y = 20 + 34 + sum(t[3] + t[4] for t in self.text)
+        if self.code is not None:
+            self.code.setGeometry(PAD, y + 14, self.w - 2 * PAD, 62)
+            y += 76
         self.sets_y = y + 8
         if self.sets:
             y = self.sets_y + SET_H * len(self.sets)
@@ -313,9 +334,9 @@ class Panels:
                    "Linux never needs administrator rights. A Flatpak DAW must use the same Freedesktop runtime as the extension.")
         else:
             choice("Install for", "One administrator prompt per batch, never one per plugin." if svc.mode == "all-users" else
-                   "Your own plugin folder. No administrator prompt, ever.", "install_mode", [("all-users", "All users"), ("just-me", "Just for me")],
+                   "Your own plugin folder when possible, else one prompt per batch.", "install_mode", [("all-users", "All users"), ("just-me", "Just for me")],
                    {"All users": "Use each product's own installer, for every user of this computer. The app itself starts without a prompt.",
-                    "Just for me": "Put plugins in your own VST3 folder. No administrator rights and no prompt."})
+                    "Just for me": "Put plugins in your own VST3 folder, without a prompt, when the release allows it. A release that holds only an installer needs administrator rights: Windows asks once for the whole batch."})
         note = au.status_line() if au.signed_in or "expired" in au.status_line() else "Optional. Raises the hourly limit from 60 to 5000 requests."
         b = Btn("Sign out" if au.signed_in else "Sign in")
         b.resize(b.natural(), 36)
@@ -357,4 +378,23 @@ class Panels:
         ov = self._panel(SIGNIN, 600)
         ov.sub, ov.lines = sub, lines
         ov.button(button, self.cancel_signin, "Stop signing in. Nothing is stored.")
+        ov.open()
+
+    def show_signin_code(self, code, url):
+        """The one-time code. The browser opens on a click, so the code is never hidden behind it before it is copied."""
+        ov = self._panel(SIGNIN, 600)
+        ov.sub = "Optional. No permissions are requested."
+        ov.lines = ["Copy this code, then paste it on %s. This window waits until you approve it there." % url.replace("https://", "")]
+        ov.code_box(code)
+
+        def copy():
+            QApplication.clipboard().setText(code)
+            b_copy.setText("Copied")
+
+        def copy_and_open():
+            copy()
+            self.open_url(url)
+        ov.button("Cancel", self.cancel_signin, "Stop signing in. Nothing is stored.", left=True)
+        b_copy = ov.button("Copy code", copy, "Put the code on the clipboard, to paste it with Ctrl+V.")
+        ov.button("Copy and open GitHub", copy_and_open, "Copy the code and open the GitHub page in your browser. Paste it there with Ctrl+V.", "primary")
         ov.open()

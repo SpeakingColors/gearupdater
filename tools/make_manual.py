@@ -156,7 +156,7 @@ def hood_rows(h):
          "The only effect is that the window comes to the front and shows that product's row. Only one window exists. Registered by the Windows installer (registry), the macOS app (Info.plist) and the Linux Flatpak (.desktop file); not yet tried on a real desktop. Details: docs/plugin-link.md."),
         ("Install modes and when administrator rights are needed", "The app itself always starts as a normal user. Linux never needs administrator rights (~/.vst3 and user-level Flatpaks). On Windows and macOS the mode is %s (default on Windows and macOS) or %s. "
          "Only an All users install of a Windows Setup.exe or a macOS .pkg needs them, and then ONE elevated helper runs for the whole batch (one UAC prompt on Windows, one password prompt on macOS), none when the app already runs as administrator. "
-         "The helper reads a job file (elevated-job.json) from the app's own staged folder, re-checks each installer's SHA256, and runs fixed command lines only: Setup.exe /SILENT /NORESTART /SP- and /usr/sbin/installer -pkg FILE -target /. It takes no commands or paths from the file. Just for me never prompts." % (
+         "The helper reads a job file (elevated-job.json) from the app's own staged folder, re-checks each installer's SHA256, and runs fixed command lines only: Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOCLOSEAPPLICATIONS and /usr/sbin/installer -pkg FILE -target /. It takes no commands or paths from the file. Just for me prompts only for releases that hold nothing but an installer." % (
              h["modes"]["labels"]["all-users"], h["modes"]["labels"]["just-me"])),
         ("Verification (SHA256)", "At least one source must exist and all that exist must match: GitHub's own SHA-256 digest of the zip, a SHA256SUMS release asset that lists the zip, and the SHA256SUMS inside the zip for every file. The zip is unpacked only after the zip itself passes; paths outside the target and symbolic links are refused and a plugin tarball must hold exactly one .vst3 folder. "
          "A mismatch refuses that product before any installed file is touched. These checks prove the download is intact and is what the release published; they are not a signature and do not prove who made it."),
@@ -183,11 +183,11 @@ def main():
     story = []
     # cover
     story += [Spacer(1, 6 * mm), Paragraph("Studio 87 Gear Updater", ParagraphStyle("t", fontName="BC-Bold", fontSize=44, leading=48, textColor=NAVY)),
-              Paragraph("Manual, version %s (test build)" % version(), ParagraphStyle("s", fontName="BC", fontSize=16, textColor=colors.HexColor("#555a80"), spaceAfter=10)),
+              Paragraph("Manual, version %s" % version(), ParagraphStyle("s", fontName="BC", fontSize=16, textColor=colors.HexColor("#555a80"), spaceAfter=10)),
               img(ROOT / "docs" / "screenshot.png", W, 190 * mm),
               Spacer(1, 4 * mm),
               Paragraph("The window above was rendered offscreen from the real app with recorded GitHub data; the installed versions in it are staged so that every state shows. "
-                        "Test build: version 0.1.0 worked on Windows; later versions have not been tried on a real Windows or macOS machine yet.", CAP),
+                        "The author uses it on Windows; nobody has reported from a Mac yet.", CAP),
               PageBreak()]
     for name in ("Intro", "Quick start"):
         story += [Paragraph(name, H1)] + body(sec[name])
@@ -229,8 +229,8 @@ def main():
               table([[Paragraph(esc(x), SM)] for x in st["signed_in"] + [st["expired"], st["out"]]], [W], ["Text shown"]), Paragraph("Settings in words", H3)] + body(sec["Settings"])
     story += [Paragraph("Troubleshooting", H1)] + body(sec["Troubleshooting"])
     story += [Spacer(1, 4 * mm), Paragraph("Honest status", H2),
-              Paragraph("Tested: the pure core, the Qt window offscreen with a stub GitHub, the deliberate bugs that the tests must catch, and CI runs. Version 0.1.0 was tried on Windows by the author. "
-                        "Not yet tested on a real machine: any real plugin install by this version, the Flatpak (permissions, flatpak-spawn --host), the Windows and macOS builds and installers, the administrator helper, Roll back, the studio87:// registrations, self update and the file token store. "
+              Paragraph("Tested: the pure core, the Qt window offscreen with a stub GitHub, the deliberate bugs that the tests must catch, and CI runs. The author uses it on Windows. "
+                        "Not yet reported from a real machine: the Flatpak (permissions, flatpak-spawn --host), the macOS build and its administrator step. "
                         "Plugin installs were run for real on a Linux test machine. The macOS package and the Linux Flatpak of the updater have not been tried by anyone. See ROADMAP.md.", B)]
     # under the hood
     story += [CondPageBreak(60 * mm), Paragraph("Under the hood", H1), Paragraph("Facts taken from the source code (studio87_updater) and the repository's workflows, not guesses. Sizes and limits are the real constants.", B)]

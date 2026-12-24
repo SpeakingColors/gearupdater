@@ -6,7 +6,8 @@ Two modes:
                rights it starts ONE elevated helper for the whole batch (Windows: UAC prompt, macOS: osascript prompt),
                never one prompt per plugin, and none at all when the app is already running as administrator.
   'just-me'    no administrator rights, ever. The VST3 bundle goes into the per-user VST3 folder
-               (Steinberg's official per-user locations), or the installer is asked for a per-user install.
+               (Steinberg's official per-user locations). A Windows release that holds only a Setup.exe cannot be installed
+               without them; it then joins the one administrator step of the batch.
 Linux never needs administrator rights: the tarball goes to ~/.vst3 and Flatpak extensions use --user.
 """
 from pathlib import Path
@@ -16,7 +17,7 @@ MODE_LABEL = {"all-users": "For all users (admin)", "just-me": "Just for me (no 
 
 EXPLAIN = {
     "windows": "All users: the updater starts normally and asks for administrator rights (the Windows UAC prompt) only when you install, once for the whole batch, never once per plugin. "
-               "Just for me: no administrator rights, no prompt; plugins go to your own VST3 folder.",
+               "Just for me: plugins go to your own VST3 folder without a prompt when the release allows it; releases with only an installer still ask once per batch.",
     "macos": "All users: one administrator prompt per batch of installs. Just for me: no administrator rights; plugins go to ~/Library/Audio/Plug-Ins/VST3.",
     "linux": "Linux never needs administrator rights: plugins go to ~/.vst3 or a user-level Flatpak.",
 }

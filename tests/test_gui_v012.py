@@ -369,6 +369,70 @@ class GuiV012(unittest.TestCase):
         root.show_results()
         self.assertIn("Refused: <img src=x> & co", root.overlay.browser.toPlainText())
 
+    def test_the_sign_in_code_can_be_selected_and_copied(self):
+        from PySide6.QtCore import QPoint, Qt
+        from PySide6.QtTest import QTest
+        self.make()
+        root = self.open_and_check()
+        opened = []
+        root.open_url = opened.append
+        root.show_signin(["Asking GitHub for a code..."])
+        root.on_signin("code", "WDJB-MJHT", "https://github.com/login/device")
+        ov = root.overlay
+        self.app.processEvents()
+        self.assertEqual(opened, [], "the browser never covers the code before it is copied")
+        self.assertEqual(ov.code.text(), "WDJB-MJHT")
+        self.assertTrue(ov.code.isReadOnly())
+        QTest.mouseClick(ov.code, Qt.MouseButton.LeftButton, pos=QPoint(300, 30))
+        self.assertEqual(ov.code.selectedText(), "WDJB-MJHT")
+        clip = QApplication.clipboard()
+        ov.code.copy()
+        self.assertEqual(clip.text(), "WDJB-MJHT")
+        clip.setText("")
+        b = {x.text(): x for x in ov.left + ov.right}
+        b["Copy code"].click()
+        self.assertEqual(clip.text(), "WDJB-MJHT")
+        clip.setText("")
+        b["Copy and open GitHub"].click()
+        self.assertEqual((clip.text(), opened), ("WDJB-MJHT", ["https://github.com/login/device"]))
+
+    def reachable(self, root):
+        """Every visible, enabled button must be the thing under the mouse at its own middle, not hidden below something."""
+        from studio87_updater.gui.widgets import Btn, Check, Switch
+        view = root.scroll.viewport()
+        for b in root.findChildren(Btn) + root.findChildren(Check) + root.findChildren(Switch):
+            if not (b.isVisibleTo(root) and b.isEnabled()):
+                continue
+            if root.overlay is not None and not root.overlay.isAncestorOf(b):
+                continue
+            mid = b.mapTo(root, b.rect().center())
+            if view.isAncestorOf(b) and not view.rect().contains(view.mapFrom(root, mid)):
+                continue                                # scrolled out of sight
+            self.assertIs(root.childAt(mid), b, "%s is covered by something" % (b.text() or b.accessibleName()))
+
+    def test_every_button_can_really_be_clicked(self):
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        self.make(staged={})
+        root = self.open_and_check()
+        self.assertEqual(root.view_rows, [])
+        self.assertTrue(root.b_browse.isVisibleTo(root))
+        self.reachable(root)
+        mid = root.b_browse.geometry().center()
+        spot = self.win.view.mapFromScene(self.win.proxy.mapToScene(mid))
+        QTest.mouseClick(self.win.view.viewport(), Qt.MouseButton.LeftButton, pos=spot)     # through the window, like a person
+        self.assertEqual(root.tab, "all")
+        self.assertTrue(root.view_rows)
+        root.toggle_select(next(r for r in root.rows if r.can_install), True)
+        self.reachable(root)
+        root.search.setText("hair")
+        self.reachable(root)
+        for show in (root.show_settings, root.show_about, lambda: root.show_changelog(next(r for r in root.rows if r.releases)),
+                     lambda: root.show_signin_code("WDJB-MJHT", "https://github.com/login/device")):
+            show()
+            self.reachable(root)
+        root.close_overlay()
+
     def test_release_notes_never_load_pictures(self):
         from PySide6.QtCore import QUrl
         self.make(staged={"Hairball": "0.1.0"})

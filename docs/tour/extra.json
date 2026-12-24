@@ -89,9 +89,9 @@
     "text": "Sign in is optional and requests no permissions."
    },
    {
-    "find": "lines",
-    "name": "Code to type",
-    "text": "The web address and the one-time code to type there. The app opens the address in your browser by itself and waits until you approve. In this picture the code is an example from a stub, not a real GitHub code."
+    "find": "code",
+    "name": "The code",
+    "text": "The one-time code for GitHub. Click it to select all of it. The window waits until you approve it in the browser. In this picture the code is an example from a stub, not a real GitHub code."
    }
   ],
   "about": [
@@ -147,11 +147,11 @@
   ],
   "settings": [
    "Settings",
-   "Everything is saved on this computer only. This picture is the Linux version, not signed in. On Windows and macOS the row Linux plugins go to is replaced by Install for, with All users (one administrator prompt per batch) and Just for me (no prompt, your own plugin folder)."
+   "Everything is saved on this computer only. This picture is the Linux version, not signed in. On Windows and macOS the row Linux plugins go to is replaced by Install for, with All users (one administrator prompt per batch) and Just for me (your own plugin folder, no prompt when the release allows it)."
   ],
   "signin": [
    "Sign in with GitHub (optional)",
-   "Raises GitHub's hourly request limit from 60 to 5000. It uses GitHub's device flow and asks for no permissions. The app shows a code, opens github.com/login/device, and waits until you approve it there."
+   "Raises GitHub's hourly request limit from 60 to 5000. It uses GitHub's device flow and asks for no permissions. The app shows a code: click Copy and open GitHub, paste the code on the page that opens, and approve it there. The window notices it by itself."
   ],
   "about": [
    "About",

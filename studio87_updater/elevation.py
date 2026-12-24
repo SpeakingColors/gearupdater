@@ -33,6 +33,11 @@ DECLINED = "Administrator permission was not given, so nothing was installed. No
 KINDS = ("exe", "pkg")
 
 
+# Inno Setup: no window, no questions, no restart, and never close a running DAW (a locked file is a clear failure instead).
+QUIET = ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/NOCLOSEAPPLICATIONS"]
+BLOCKED = "The installer stopped (code %s). A program is probably using the plugin: close your DAW, then use Retry failed."
+
+
 class ElevationError(Exception):
     pass
 
@@ -62,7 +67,7 @@ def sha256_of(path):
 def installer_command(kind, file):
     """The ONLY command lines the elevated side will run. Fixed here, never read from a file."""
     if kind == "exe":
-        return [str(file), "/SILENT", "/NORESTART", "/SP-"]
+        return [str(file)] + QUIET
     if kind == "pkg":
         return ["/usr/sbin/installer", "-pkg", str(file), "-target", "/"]
     raise ElevationError("unknown installer kind")
@@ -146,8 +151,7 @@ def run_jobs(jobs, runner=subprocess.run, timeout=1800):
                 raise ElevationError("installer changed after it was verified; refused")
             r = runner(installer_command(j.kind, copy), capture_output=True, text=True, timeout=timeout)
             if r.returncode != 0:
-                tail = ((r.stderr or r.stdout or "").strip().splitlines() or ["no message"])[-1]
-                raise ElevationError("installer failed (code %s): %s" % (r.returncode, tail[:160]))
+                raise ElevationError(BLOCKED % r.returncode)
             out.append({"repo": j.repo, "ok": True, "message": "Installed."})
         except (ElevationError, OSError, subprocess.SubprocessError) as e:
             out.append({"repo": j.repo, "ok": False, "message": str(e)[:200]})

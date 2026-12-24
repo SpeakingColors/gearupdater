@@ -266,6 +266,8 @@ def main():
                 bx = [tb.x(), tb.y(), tb.width(), tb.height()]
             elif kind == "sub":
                 bx = [24, 54, ov.w - 48, 21]
+            elif kind == "code":
+                bx = [ov.code.x(), ov.code.y(), ov.code.width(), ov.code.height()]
             elif kind == "lines":
                 bx = [24, 87, ov.w - 48, ov.h - 87 - 72]
             else:
@@ -294,7 +296,7 @@ def main():
     def signin():
         root.start_signin()
         t = time.time()
-        while time.time() - t < 3 and not (root.overlay is not None and root.overlay.lines and root.overlay.lines[0].startswith("Open ")):
+        while time.time() - t < 3 and not (root.overlay is not None and root.overlay.lines and root.overlay.code is not None):
             app.processEvents()
             time.sleep(0.02)
     card_scene("signin", signin)

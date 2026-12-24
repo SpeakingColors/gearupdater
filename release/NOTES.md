@@ -1,6 +1,12 @@
-Studio 87 Gear Updater 0.2.0 (test build). A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
+Studio 87 Gear Updater 0.2.1. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
 
 One zip: the Linux Flatpak, the Windows installer (.exe), the macOS package (.pkg), the PDF manual with an interface tour, INSTALL.txt and SHA256SUMS. If the zip holds NO-MACOS.txt instead of a macos folder, this release was built without the macOS package. A separate SHA256SUMS asset lists the zip itself.
+
+New in 0.2.1
+- Sign in with GitHub: the code can be selected and copied, and one button copies it and opens the GitHub page.
+- Windows asks for administrator rights once per batch, never once per plugin, and the installers stay invisible.
+- Browse all products works again when everything is up to date.
+- The macOS folder holds only the one package you need.
 
 New in 0.2.0
 - A new window: glass panels over soft light, walnut wood sides and the new Studio 87 cat head in coloured glass. Text is now sharp at every size.
@@ -17,4 +23,4 @@ New in 0.2.0
 
 The installers are not code-signed or notarised. Windows may say "unknown publisher" (More info, Run anyway); macOS may need Privacy and Security, Open Anyway. This is not a sign of harm: the code is open and the checksums are in the zip.
 
-This is a test build. Version 0.1.0 was tested on Windows and worked. Later versions have not been tried on a real Windows or macOS machine yet. See ROADMAP.md.
+The author uses it on Windows to update his own plugins. Nobody has reported from a Mac or from the Linux Flatpak yet. See ROADMAP.md.

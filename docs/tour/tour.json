@@ -982,13 +982,41 @@
     {
      "name": "Cancel",
      "box": [
-      472,
-      227,
+      24,
+      229,
       104,
       36
      ],
      "tip": "Stop signing in. Nothing is stored.",
      "n": 1,
+     "checked": false,
+     "range": "Click",
+     "default": "-"
+    },
+    {
+     "name": "Copy code",
+     "box": [
+      300,
+      229,
+      104,
+      36
+     ],
+     "tip": "Put the code on the clipboard, to paste it with Ctrl+V.",
+     "n": 2,
+     "checked": false,
+     "range": "Click",
+     "default": "-"
+    },
+    {
+     "name": "Copy and open GitHub",
+     "box": [
+      412,
+      229,
+      164,
+      36
+     ],
+     "tip": "Copy the code and open the GitHub page in your browser. Paste it there with Ctrl+V.",
+     "n": 3,
      "checked": false,
      "range": "Click",
      "default": "-"
@@ -1007,14 +1035,14 @@
      ]
     },
     {
-     "name": "Code to type",
+     "name": "The code",
      "letter": "B",
-     "text": "The web address and the one-time code to type there. The app opens the address in your browser by itself and waits until you approve. In this picture the code is an example from a stub, not a real GitHub code.",
+     "text": "The one-time code for GitHub. Click it to select all of it. The window waits until you approve it in the browser. In this picture the code is an example from a stub, not a real GitHub code.",
      "box": [
       24,
-      87,
+      147,
       552,
-      122
+      62
      ]
     }
    ]
@@ -1220,5 +1248,5 @@
   1047,
   1150
  ],
- "version": "0.2.0"
+ "version": "0.2.1"
 }
