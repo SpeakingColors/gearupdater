@@ -861,6 +861,14 @@ class InstallModeTests(T):
         self.assertEqual(INS.choose_plan(self.prod(), "windows", root2, mode="just-me").method, "vst3-zip")
         self.assertEqual(INS.choose_plan(self.prod(), "windows", root2, mode="all-users").method, "exe")
 
+    def test_a_failed_installer_is_never_reported_as_done(self):
+        class R:
+            returncode, stdout, stderr = 5, "", "error: disk full"
+        for method, system, says in (("flatpak-app", "linux", "disk full"), ("pkg-user", "macos", "disk full"), ("exe", "windows", "close your DAW")):
+            with self.assertRaises(INS.InstallError) as e:
+                INS.run_plan(INS.Plan(method, Path("x")), system, lambda cmd, **k: R())
+            self.assertIn(says, str(e.exception), method)
+
     def test_user_commands_need_no_admin(self):
         calls = []
 
