@@ -1,4 +1,4 @@
-"""The Qt window, ported from the approved mockup (docs/mockup/updater-v13.html): design size 1047 x 1150, scaled to the window.
+"""The Qt window, ported from the approved mockup (docs/mockup/updater-v14.html): design size 1047 x 1150, scaled to the window.
 row.py paints one product, panels.py holds everything that opens on top, widgets.py the glass, theme.py the colours."""
 import sys
 import time
@@ -86,12 +86,12 @@ class StudioRoot(Panels, QWidget):
         self.thumbs, self.noshot = {}, set()
         self.status, self.notice = "", ""       # the line under the headline; a problem worth its own colour
         self.offline_line = ""                  # "Offline, showing saved list from ..." (bar above the tabs)
-        self.self_rel, self.self_busy = None, ""     # newer gearupdater release, when there is one ("Update the updater first")
+        self.self_rel, self.self_busy = None, ""     # newer gearupdater release, when there is one ("A newer Gear Updater is ready")
         self.focus_repo, self.pending_link = None, None     # product opened by a studio87:// link
         self.last_results, self.queue, self.busy_text = [], [], {}
         self.finished = 0                       # products of this batch that are done
         self.messages = {}                      # repo -> (what happened last, ok), shown on its row
-        self.cancel_flag = self.signin_cancel = self.quit_after = False
+        self.cancel_flag = self.signin_cancel = self.quit_after = self.self_after = False
         self.overlay = self._backdrop = None
         self.pool = QThreadPool()
         self.pool.setMaxThreadCount(3)
@@ -212,7 +212,7 @@ class StudioRoot(Panels, QWidget):
         self.update()
 
     def bars(self):
-        """Notices between the summary and the tabs: 'Update the updater first' and offline."""
+        """Notices between the summary and the tabs: 'A newer Gear Updater is ready' and offline."""
         return [k for k, on in (("self", self.self_rel is not None), ("offline", bool(self.offline_line))) if on]
 
     def list_y(self):
@@ -286,7 +286,7 @@ class StudioRoot(Panels, QWidget):
         for i, kind in enumerate(self.bars()):
             bar, own = QRect(X0, 148 + i * BAR_H, box.width(), 40), kind == "self"
             glass(p, bar, 12, edge=T.c("accent") if own else None)
-            msg = self.offline_line if not own else self.self_busy or "Update the updater first: Studio 87 Gear Updater %s is available (this is %s)." % (
+            msg = self.offline_line if not own else self.self_busy or "A newer Gear Updater is ready: %s (you have %s)." % (
                 self.self_rel.version or self.self_rel.tag, __version__)
             f = font(17, W600)
             p.setFont(f)
@@ -390,9 +390,7 @@ class StudioRoot(Panels, QWidget):
         self.load_visible_thumbs()
 
     def blocked(self, row):
-        """Why this product cannot be installed right now (offline without a downloaded zip, or it is the updater itself), or ''."""
-        if row.product.repo == SU.SELF_REPO:
-            return "Use Update the updater at the top."
+        """Why this product cannot be installed right now (offline without a downloaded zip), or ''."""
         return self.svc.install_disabled_reason(row)
 
     def toggle_select(self, row, on):
@@ -534,10 +532,8 @@ class StudioRoot(Panels, QWidget):
     # ---- installing -----------------------------------------------------
     def update_rows(self, rows):
         rows = [r for r in rows if r is not None and r.can_install]
-        if any(r.product.repo == SU.SELF_REPO for r in rows):
-            if len(rows) == 1 and self.self_rel is not None:
-                return self.start_self_update()
-            rows = [r for r in rows if r.product.repo != SU.SELF_REPO]       # the updater has its own way to update
+        if len(rows) == 1 and rows[0].product.repo == SU.SELF_REPO:
+            return self.start_self_update()
         skipped = [r for r in rows if self.blocked(r)]
         rows = [r for r in rows if not self.blocked(r)]
         if skipped and not rows:
@@ -552,9 +548,14 @@ class StudioRoot(Panels, QWidget):
             self.show_confirm(rows)
 
     def run_queue(self, rows):
+        """Install these one after another. The updater itself always goes last: it closes to replace itself."""
         self.close_overlay()
         if self.installing or self.self_busy:       # the updater is about to replace itself: start nothing new
             return
+        self.self_after = self.self_rel is not None and any(r.product.repo == SU.SELF_REPO for r in rows)
+        rows = [r for r in rows if r.product.repo != SU.SELF_REPO]
+        if not rows:
+            return self.start_self_update()
         self.installing, self.cancel_flag = True, False
         self.queue, self.finished = list(rows), 0
         self.busy_text = {r.product.repo: ("Waiting...", None) for r in rows}
@@ -655,7 +656,9 @@ class StudioRoot(Panels, QWidget):
         self.messages.update({r.repo: (r.message, r.ok) for r in self.last_results})
         self.refresh_list()
         self.status = BA.summary(self.last_results) if self.last_results else self.status
-        if len(self.last_results) > 1 or BA.retryable(self.last_results):
+        if self.self_after and not self.cancel_flag and not BA.retryable(self.last_results):
+            self.start_self_update()
+        elif len(self.last_results) > 1 or BA.retryable(self.last_results):
             self.show_results()
 
     def retry_failed(self):

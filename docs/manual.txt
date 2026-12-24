@@ -22,7 +22,7 @@ Linux (Bazzite, Fedora, Ubuntu and others with Flatpak): double click linux/Stud
 Windows: run windows/Studio87-GearUpdater-Setup.exe. The app starts as a normal user, without a prompt. Only an All users install asks for administrator rights, once for the whole batch (one UAC prompt); Just for me never asks. Windows may show a blue unknown publisher screen: More info, then Run anyway. Remove it in Settings, Apps, Studio 87 Gear Updater, Uninstall. The uninstaller asks if you also want the updater's own settings deleted (the default is No).
 macOS: open macos/Studio87-GearUpdater-macOS.pkg. If macOS blocks it, open System Settings, Privacy and Security, and choose Open Anyway. Remove it by opening Uninstall Studio 87 Gear Updater in the Applications folder.
 Honest status: version 0.1.0 was tested on Windows by the author and worked. Later versions have not been tried on a real Windows or macOS machine by anyone yet. On Linux the plugin installs were run for real on a test machine, but no one has used the Flatpak of the updater. The installers are not code-signed or notarised, because certificates cost money and this is a free project. The warning only says not signed by a known company. The code is open on GitHub and SHA256SUMS in the zip lets you check your download.
-Updating the updater: it tells you when a newer one exists (Update the updater first). Windows runs the new Setup for you, macOS opens the new .pkg, and the Linux Flatpak shows the command to run. Your settings stay.
+Updating the updater: it tells you when a newer one exists (A newer Gear Updater is ready). Windows runs the new Setup for you, macOS opens the new .pkg, and the Linux Flatpak shows the command to run. Your settings stay.
 
 ## Settings
 Look: three looks, Neon Navy, Purple Soda Pop and PurrOne. The look is saved with the app settings. The default is PurrOne.
@@ -51,7 +51,7 @@ If a release has one zip per system, only the zip for your system is offered. If
 
 ## Troubleshooting
 - Offline: a bar says Offline, showing saved list from the date of the saved copy. Install and Update are disabled (hover for the reason) unless the installer zip was already downloaded. Click Check for updates when you are back online.
-- Update the updater first: a newer Studio 87 Gear Updater exists. Windows runs its Setup and closes this window; macOS opens the .pkg; the Linux Flatpak shows the command to run.
+- A newer Gear Updater is ready: click Update the updater, or Update on its own row, or Update all (it goes last). Windows runs its Setup and closes this window; macOS opens the .pkg; the Linux Flatpak shows the command to run.
 - Plugin link: plugins open this app with studio87://open?product=NAME. Only open and product are read, the product must be in the catalog, nothing is executed, only one window exists.
 - GitHub rate limit: the app normally reads one catalog file that is rebuilt every 3 hours, so it does not use the limit. If that file cannot be read it asks GitHub per product (about 60 requests, 60 allowed per hour without an account, 5000 if you sign in). If the limit is reached the app stops asking, shows the saved list, and tells you in how many minutes to try again.
 - Installed version unknown: the product has no readable version in its plugin file and was not installed by this updater. After you update it once with this updater, it is known.

@@ -2,10 +2,13 @@
 
 ## v0.2.0 (test build)
 - New look: translucent glass panels over soft light in all three looks, the suite's walnut wood sides, and the new Studio 87 cat head in the window and in the icon. Panels open over a blurred window.
+- The cat head is drawn in coloured glass, and its colours follow the look you choose.
 - The top of the window gives the answer first ("6 updates ready") and shows what is being updated, with a progress bar. One row of tabs instead of two; the list runs to the bottom; the bottom strip is gone and the zoom sits in the header.
 - Every product has a real one-sentence description, and a "New" line when its release notes say what changed. Before, most rows repeated the same "test build, one zip" text.
 - Bigger pictures: narrow ones sit on a blurred copy of themselves instead of black bars. Products without a release show their picture too.
 - Settings redrawn: every choice has a line that says what it does. New: Large text.
+- The updater updates itself like any other product: its row shows the version you have, Update works on it, and in Update all it goes last.
+- Fixed (Windows): the first version was called "Studio 87 Updater", and its Start menu entries and program stayed behind, so a search for "gear updater" found nothing or the old one opened. The installer now removes them.
 - Keyboard: Page Up, Page Down, Ctrl+Home, Ctrl+End, Ctrl+F, Escape; Tab scrolls the focused button into view.
 - Fixed: the window was always drawn two pixels too small, so text was never quite sharp, even at 100%.
 - Fixed: the result of an update vanished from its row when the list was sorted again.
@@ -16,7 +19,7 @@
   - A tampered product list can no longer reach folders outside the updater's own; a studio87:// link can no longer add program options; release notes never load pictures.
   - If putting a plugin back fails, the good copy is always kept and restored next time. Closing the window during an install waits for the running product.
   - The Windows uninstaller removes only what it installed, never other files in the same folder.
-- Code: the window is split into small files (theme, widgets, row, panels, app) and unused parts are removed. The mockup is written clean from scratch (`updater-v13.html`, built from `docs/mockup/source`).
+- Code: the window is split into small files (theme, widgets, row, panels, app) and unused parts are removed. The mockup is written clean from scratch (`updater-v14.html`, built from `docs/mockup/source`).
 - Not released on its own: everything under v0.1.3 is part of this version.
 
 ## v0.1.3 (not released, part of v0.2.0)

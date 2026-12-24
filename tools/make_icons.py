@@ -6,10 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "studio87_updater" / "assets"
-CAT = re.search(r"(<path.*)</svg>", (OUT / "cat-head.svg").read_text(), re.S).group(1)      # the one drawing, see LOGO.txt
+CAT = re.search(r"<svg[^>]*>(.*)</svg>", (OUT / "cat-head.svg").read_text(), re.S).group(1)      # the one drawing, see LOGO.txt
 SVG = '''<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs>
-<linearGradient id="a" x2="0" y2="1"><stop stop-color="#3a414d"/><stop offset="1" stop-color="#14161b"/></linearGradient>
-<radialGradient id="b" cx=".2" cy=".08" r=".9"><stop stop-color="#02EBBA" stop-opacity=".42"/><stop offset="1" stop-color="#02EBBA" stop-opacity="0"/></radialGradient>
+<linearGradient id="a" x2="0" y2="1"><stop stop-color="#3b4252"/><stop offset="1" stop-color="#14161b"/></linearGradient>
+<radialGradient id="b" cx=".2" cy=".08" r=".9"><stop stop-color="#02EBBA" stop-opacity=".16"/><stop offset="1" stop-color="#02EBBA" stop-opacity="0"/></radialGradient>
 <linearGradient id="c" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs>
 <rect width="512" height="512" rx="112" fill="url(#a)"/><rect width="512" height="512" rx="112" fill="url(#b)"/>
 <rect x="5" y="5" width="502" height="502" rx="107" fill="none" stroke="url(#c)" stroke-width="6"/>

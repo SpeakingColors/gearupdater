@@ -3,6 +3,7 @@ import json
 import time
 from pathlib import Path
 
+from . import __version__
 from . import backup as BK
 from . import cache as CA
 from . import installed as I
@@ -117,6 +118,8 @@ class Service:
         return self._fpv[ext_id]
 
     def installed_for(self, product):
+        if product.repo == SU.SELF_REPO:            # this very program: no need to look for it
+            return I.InstalledInfo("installed", __version__, "this app", "the program you are using")
         return I.detect(product, self.system, self.record, self._vst3_dirs, self._flatpak, self._win, self._pkgs,
                         self._flatpak_version)
 

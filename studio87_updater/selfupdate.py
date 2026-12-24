@@ -1,7 +1,7 @@
 """Update the updater itself, in the way that is safe for a program that is running.
 
 On open the app compares its own version with the newest gearupdater release (the list already holds it, so this costs no
-extra request). When a newer one exists the window shows 'Update the updater first' at the top. Updating it:
+extra request). When a newer one exists the window shows 'A newer Gear Updater is ready' at the top. Updating it:
   1. downloads the release zip (retry and resume like any download) and verifies it exactly like any other update;
   2. copies the installer for THIS system out of the zip into the updater's own selfupdate folder (so cleaning the temporary
      folders cannot remove it), then hands over:

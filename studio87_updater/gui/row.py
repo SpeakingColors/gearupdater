@@ -4,6 +4,7 @@ from PySide6.QtGui import QLinearGradient, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QWidget
 
 from .. import model as MD
+from ..selfupdate import SELF_REPO
 from .theme import THEME
 from .widgets import MONO, VC, W600, W700, Btn, Check, balanced, blurred, elide, font, glass, rounded, text_w
 
@@ -86,6 +87,8 @@ class RowWidget(QWidget):
             return "You have the newest version."
         if not r.can_install:
             return "No download for this one yet, or it is not set up for updates."
+        if r.product.repo == SELF_REPO and not self.ui.svc.offline:
+            return "Download the newer Gear Updater, check its SHA256, then hand over to its installer. In Update all it goes last."
         return self.ui.blocked(r) or (
             "Download, verify the SHA256 checksums, then install %s. Installers are not code-signed: Windows or macOS may show a warning. "
             "Nothing is installed until you click." % (r.latest.version or r.latest.tag))

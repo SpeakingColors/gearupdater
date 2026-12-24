@@ -235,7 +235,37 @@ class GuiV012(unittest.TestCase):
         from studio87_updater import manifest as M
         from studio87_updater import model as MD
         me = MD.Row(M.Product(repo="gearupdater", name="Studio 87 Gear Updater", kind="app", install={"linux": "flatpak-app"}))
-        self.assertIn("Update the updater", root.blocked(me), "the updater never installs itself through the normal queue")
+        started = []
+        root.start_self_update = lambda: started.append(1)
+        root.update_rows([MD.Row(me.product, releases=[root.self_rel], status=MD.UPDATE)])
+        self.assertEqual(started, [1], "Update on its own row uses the updater's own way")
+        self.assertFalse(root.installing, "the updater never installs itself through the normal queue")
+
+    def test_the_updater_knows_its_own_version_and_goes_last_in_update_all(self):
+        from studio87_updater import __version__
+        from studio87_updater import manifest as M
+        from studio87_updater import model as MD
+        from studio87_updater import releases as R
+        from helpers import release_json
+        url, z = self.hb_zip()
+        self.make(files={url: z}, staged={"Hairball": "0.1.0"})
+        root = self.open_and_check()
+        product = next(p for p in M.load_manifest().products if p.repo == "gearupdater")
+        self.assertEqual(self.svc.installed_for(product).version, __version__)
+        rel = R.parse_release(release_json("v9.9.9", [("Studio87-Gear-Updater-v9.9.9.zip", b"z")]))
+        me = MD.Row(product, releases=[rel], installed=self.svc.installed_for(product))
+        me.status = MD.compute_status(product, me.releases, me.installed)
+        self.assertEqual((me.status, me.can_install), (MD.UPDATE, True))
+        root.self_rel, started = rel, []
+        root.start_self_update = lambda: started.append(root.installing)
+        hb = next(r for r in root.rows if r.product.name == "Hairball")
+        for good in (False, True):                      # first the zip does not match: the updater stays open for the result list
+            if good:
+                hb.releases[0].zip_asset().sha256 = hashlib.sha256(z).hexdigest()
+            root.run_queue([me, hb])
+            self.assertEqual([r.product.repo for r in root.queue], ["hairball"])
+            self.assertTrue(self.pump(lambda: not root.installing))
+            self.assertEqual(started, [False] if good else [], [r.message for r in root.last_results])
 
     def test_self_update_flow_linux_instructs_and_failure_keeps_working(self):
         from studio87_updater import releases as R

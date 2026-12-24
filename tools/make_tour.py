@@ -227,7 +227,7 @@ def main():
     p = box(root.b_check)
     ctr.append({"name": "Check for updates (leaves offline mode)", "box": p, "tip": tip_of(root.b_check), "n": 2})
     draw_badge(d2, f, S, p[0] + 6 - 34, p[1] + 4, "2", PINK)
-    dsp = [{"name": "Update the updater first bar", "letter": "A", "text": EXTRA["notes"]["bar_self"], "box": [46, 148, 900, 40], "anchor": [26, 168]},
+    dsp = [{"name": "New Gear Updater bar", "letter": "A", "text": EXTRA["notes"]["bar_self"], "box": [46, 148, 900, 40], "anchor": [26, 168]},
            {"name": "Offline bar", "letter": "B", "text": EXTRA["notes"]["bar_offline"], "box": [46, 196, 900, 40], "anchor": [26, 216]}]
     for dd in dsp:
         draw_badge(d2, f, S, 12, dd["anchor"][1], dd["letter"], TEAL)

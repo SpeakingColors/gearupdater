@@ -1,19 +1,20 @@
 """Custom painted glass widgets. Everything is laid out in design pixels; the window scales them uniformly."""
+import re
 from pathlib import Path
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF, Qt, QTimer, Signal
+from PySide6.QtCore import QByteArray, QEvent, QObject, QPoint, QPointF, QRect, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap, QRadialGradient
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QAbstractButton, QLabel, QWidget
 
-from .theme import THEME
+from .theme import LOOKS, THEME
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 COND, MONO = "Barlow Condensed", "JetBrains Mono"
 W500, W600, W700 = QFont.Weight.Medium, QFont.Weight.DemiBold, QFont.Weight.Bold
 VC = Qt.AlignmentFlag.AlignVCenter | Qt.TextFlag.TextDontClip        # letters like g and p keep their tails in a tight line
 HC = Qt.AlignmentFlag.AlignHCenter
-_cat = None
+_cats = {}
 
 
 def font(px, weight=W500, family=COND, italic=False, spacing=0.0):
@@ -128,11 +129,13 @@ def blurred(pm, w, h, step=14):
 
 
 def paint_cat(p, rect):
-    """The Studio 87 cat head (see LOGO.txt)."""
-    global _cat
-    if _cat is None:
-        _cat = QSvgRenderer(str(ASSETS / "cat-head.svg"))
-    _cat.render(p, QRectF(rect))
+    """The Studio 87 cat head in glass (see LOGO.txt), in the colours of the current look."""
+    if THEME.name not in _cats:
+        svg = (ASSETS / "cat-head.svg").read_text(encoding="utf-8")
+        swap = dict(zip(LOOKS["purr"]["logo"], THEME.t["logo"]))        # the file holds the PurrOne colours
+        svg = re.sub("|".join(swap), lambda m: swap[m.group()], svg)
+        _cats[THEME.name] = QSvgRenderer(QByteArray(svg.encode()))
+    _cats[THEME.name].render(p, QRectF(rect))
 
 
 def paint_wood(p, rect, left):

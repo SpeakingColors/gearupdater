@@ -3,9 +3,11 @@ Studio 87 Gear Updater 0.2.0 (test build). A free, open source window that lists
 One zip: the Linux Flatpak, the Windows installer (.exe), the macOS package (.pkg), the PDF manual with an interface tour, INSTALL.txt and SHA256SUMS. If the zip holds NO-MACOS.txt instead of a macos folder, this release was built without the macOS package. A separate SHA256SUMS asset lists the zip itself.
 
 New in 0.2.0
-- A new window: glass panels over soft light, walnut wood sides and the new Studio 87 cat head. Text is now sharp at every size.
+- A new window: glass panels over soft light, walnut wood sides and the new Studio 87 cat head in coloured glass. Text is now sharp at every size.
 - The top says how many updates are ready and shows the progress. Every product says what it is and what is new.
 - Safer: an independent review found and fixed weak spots in the administrator step, the downloads and the uninstaller (see CHANGELOG.md).
+- The updater updates itself from its own row or with Update all. On Windows the old "Studio 87 Updater" entries are removed, so searching for "gear updater" or "studio 87" finds the right one.
+- If you still have the very first version (0.1.0), run this installer once by hand. After that it updates itself.
 - Large text in Settings, keyboard control, and Settings that explain themselves.
 - SupurrSaw downloads the zip for your system. Before, every system got the Linux zip.
 - MultiPaw Compressor, ClawShaper and Purrrstressor install by themselves on Linux instead of only opening the folder, and Hairball and JPurrr-8000 are no longer refused there.

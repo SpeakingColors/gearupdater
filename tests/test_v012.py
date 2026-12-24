@@ -781,6 +781,12 @@ class SelfUpdateTests(T):
         for must in ('d="Studio87-Gear-Updater-$tag"', 'mkdir -p "$d/windows" "$d/macos" "$d/linux"', "SHA256SUMS", "outer/SHA256SUMS"):
             self.assertIn(must, wf)
 
+    def test_windows_installer_removes_the_entries_of_the_first_name(self):
+        iss = (Path(__file__).resolve().parents[1] / "packaging/windows.iss").read_text()
+        for old in ('{group}\\Studio 87 Updater.lnk', '{app}\\Studio87Updater.exe'):
+            self.assertIn('Type: files; Name: "%s"' % old, iss)
+        self.assertIn('Name: "{group}\\Studio 87 Gear Updater"', iss)
+
     def test_about_shows_the_real_version(self):
         root = Path(__file__).resolve().parents[1]
         from studio87_updater import __version__

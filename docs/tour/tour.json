@@ -518,7 +518,7 @@
    ],
    "displays": [
     {
-     "name": "Update the updater first bar",
+     "name": "New Gear Updater bar",
      "letter": "A",
      "text": "Appears under the summary when a newer Studio 87 Gear Updater release exists. The button hands over to the new installer after its SHA256 check passes. While it works, the bar shows 'Updating the updater: downloading N%'. The version in this picture is an example.",
      "box": [
