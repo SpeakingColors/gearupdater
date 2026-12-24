@@ -13,7 +13,7 @@ class DocsTest(unittest.TestCase):
     def test_web_page(self):
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertIn("v" + __version__, html)
-        for ref in ("screenshot.png", "Studio87-GearUpdater-manual.pdf", "mockup/updater-v12.html"):
+        for ref in ("screenshot.png", "Studio87-GearUpdater-manual.pdf", "mockup/index.html"):
             self.assertIn(ref, html)
             self.assertTrue((ROOT / "docs" / ref).exists(), ref)
 

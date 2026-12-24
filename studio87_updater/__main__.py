@@ -6,7 +6,7 @@
 import sys
 
 from . import APP_NAME, __version__
-from .model import STATUS_TEXT, Row
+from .model import STATUS_TEXT
 from .service import Service
 
 

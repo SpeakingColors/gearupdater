@@ -3,44 +3,40 @@
  "displays": {
   "main": [
    {
+    "name": "Summary",
+    "text": "The answer first: how many updates are ready, or that everything is up to date. The small line says when GitHub was checked, how many products there are and how many are on this computer; after an action it shows the result, and a problem (for example the GitHub limit) in pink. While updates run it says which product is being worked on, with a bar along the bottom."
+   },
+   {
     "name": "Screenshot",
-    "text": "The product's own docs/screenshot.png at 310 x 162, taken from the catalog's small thumbnail (or from the repository when the catalog has none), fetched during the check and saved on disk. Products without one show a tinted 'no screenshot yet' tile."
+    "text": "The product's own docs/screenshot.png at 310 x 154, from the catalog's small picture (or from the repository when the catalog has none), fetched during the check and saved on disk. The space beside a narrow picture is filled with a blurred copy of it. Products without one show a simple sketch and 'no screenshot yet'."
    },
    {
-    "name": "Name, kind and build type",
-    "text": "Product name, its kind (VST3 plugin, standalone app, hardware controller, logue unit) and TEST BUILD when the release is marked as a pre-release or called a test build."
+    "name": "Name and kind",
+    "text": "The product name and what it is: FX, SYNTH, CONTROLLER, APP, LOGUE UNIT or PROJECT (not set up for updates yet)."
    },
    {
-    "name": "Installed and latest version",
-    "text": "What is really installed (read from the plugin's own metadata, the system's installer records or what this updater installed) and the newest release on GitHub. 'unknown' and 'not installed' are shown honestly."
+    "name": "What it is",
+    "text": "One plain sentence about the product. It comes with the product list."
    },
    {
-    "name": "Status",
-    "text": "Update available, Up to date, Not installed, Installed version unknown, No release yet, Could not check, or View on GitHub. While working it turns into the stage (Downloading, Verifying SHA256, Installing) with a progress bar. After an update or a Roll back it shows the result message of that row."
+    "name": "Status and versions",
+    "text": "Update available, Up to date, Not installed, Installed with an unknown version, No release yet, or Could not check. For an update the version you have and the new one stand beside it, joined by an arrow. What you have is read from the plugin's own metadata, the system's installer records or what this updater installed, never guessed. While working it turns into the stage with a bar; afterwards it shows what happened."
    },
    {
-    "name": "Description",
-    "text": "The start of the release notes, wrapped to two lines. The Changelog button shows the notes of every version newer than yours."
+    "name": "New",
+    "text": "The first lines of what changed in the newest release. Not shown when the release notes only describe the download. The Changelog button shows everything."
    },
    {
     "name": "Date, size and install route",
-    "text": "Release date, download size and how this product gets installed on this system. 'saved list' means the answer came from disk (offline or rate limited)."
+    "text": "Release date, download size, how this product gets installed on this system, and 'test build' for a pre-release. 'saved list' means the answer came from disk (offline or rate limited)."
    },
    {
-    "name": "Status line",
-    "text": "The result of the last action (for example '3 of 4 done.' or a Roll back message). The small line under it says when the catalog was read and turns amber when the catalog is more than 9 hours old. 'N of M shown' is on the right; a GitHub rate-limit or offline message appears in red on the right."
-   },
-   {
-    "name": "Scrolling list",
-    "text": "One long list of the tab you are on. Use the mouse wheel, drag, or the arrow keys; there are no scrollbars. In the All tab products with an update come first."
-   },
-   {
-    "name": "Size read-out",
-    "text": "Design size in pixels and the zoom percent. Drag a corner to scale everything; drag a side to change only the width (960 to 1500) or the height (760 to 1500)."
+    "name": "The list",
+    "text": "One long list of the tab you are on. Use the mouse wheel, a touchpad, Page Up and Page Down, or Ctrl+Home and Ctrl+End; there are no scrollbars. In the All tab products with an update come first."
    },
    {
     "name": "Wood sides",
-    "text": "Double click on either wood side to go back to the normal size for this screen."
+    "text": "Double click on either wood side to go back to the normal size for this screen. Drag a corner of the window to scale everything; drag a side to change only the width (960 to 1500) or the height (760 to 1500)."
    }
   ],
   "changelog": [
@@ -81,24 +77,9 @@
   ],
   "settings": [
    {
-    "find": "info:0",
-    "name": "Sign in status",
-    "text": "Says whether you are signed in and where the token is kept: OS keychain, local file or this session only. After an expired sign in it says 'Your GitHub sign in expired. Please sign in again'."
-   },
-   {
-    "find": "info:1",
-    "name": "Saved list note",
-    "text": "What offline mode keeps (the list, product info and screenshots, never plugin files) and the size cap."
-   },
-   {
-    "find": "info:2",
-    "name": "Previous versions note",
-    "text": "What Roll back keeps (the last version before each update, plugin folders only) and the size cap."
-   },
-   {
-    "find": "note",
-    "name": "Install mode explanation",
-    "text": "What the install mode means on this system. On Linux it also says what Automatic does and that presets are never touched."
+    "find": "sub",
+    "name": "Where it is saved",
+    "text": "Every choice is saved on this computer only, at the moment you click."
    }
   ],
   "signin": [
@@ -128,8 +109,8 @@
   "firstrun": [
    {
     "find": "sub",
-    "name": "Install mode",
-    "text": "The install mode in force on this system."
+    "name": "Welcome",
+    "text": "Shown once, the first time the app is opened."
    },
    {
     "find": "lines",
@@ -140,13 +121,13 @@
  },
  "notes": {
   "row_progress": "While a product is installing, its status line shows the stage (Downloading, Verifying SHA256, Installing) and a bar. A row's buttons stay off until it is done.",
-  "bar_self": "Appears under the tabs when a newer Studio 87 Gear Updater release exists. The button hands over to the new installer after its SHA256 check passes. While it works, the bar shows 'Updating the updater: downloading N%'. The version in this picture (v0.1.3) is an example.",
+  "bar_self": "Appears under the summary when a newer Studio 87 Gear Updater release exists. The button hands over to the new installer after its SHA256 check passes. While it works, the bar shows 'Updating the updater: downloading N%'. The version in this picture is an example.",
   "bar_offline": "Appears when GitHub could not be reached: 'Offline, showing saved list from <date and time of the saved copy>'. Install and Update are off with a reason, unless the installer was already downloaded. The date in this picture is an example."
  },
  "panels": {
   "bars": [
    "Offline bar and Update the updater bar",
-   "Two slim bars can appear between the tabs and the list. They are not there in the normal case. The update bar is amber; the offline bar is red. Both can show at once, as here. The picture is made by switching them on in the real window; the version and date are examples."
+   "Two notices can appear between the summary and the tabs. They are not there in the normal case. The updater notice has the look's highlight colour; the offline one is pink. Both can show at once, as here. The picture is made by switching them on in the real window; the version and date are examples."
   ],
   "working": [
    "While an update runs",
@@ -166,7 +147,7 @@
   ],
   "settings": [
    "Settings",
-   "Everything is saved on this computer only. This picture is the Linux version, with the sign in switched off. On Windows and macOS the Install mode row offers 'For all users (admin)' and 'Just for me (no admin)' and the Linux plugins row is not shown."
+   "Everything is saved on this computer only. This picture is the Linux version, not signed in. On Windows and macOS the row Linux plugins go to is replaced by Install for, with All users (one administrator prompt per batch) and Just for me (no prompt, your own plugin folder)."
   ],
   "signin": [
    "Sign in with GitHub (optional)",
@@ -232,7 +213,7 @@
   },
   "Update / Install selected": {
    "range": "Click (acts on ticked rows)",
-   "default": "-"
+   "default": "Hidden until a row is ticked"
   },
   "Update all / Install all": {
    "range": "Click (acts on the tab you see)",
@@ -266,14 +247,6 @@
    "range": "Click; scale step 0.1",
    "default": "-"
   },
-  "Fit to screen": {
-   "range": "Click",
-   "default": "-"
-  },
-  "One to one": {
-   "range": "Click",
-   "default": "-"
-  },
   "Stop after this one": {
    "range": "Click",
    "default": "Hidden until an install runs"
@@ -294,26 +267,6 @@
    "range": "Click",
    "default": "-"
   },
-  "Hover bubbles: On or Off": {
-   "range": "On or Off",
-   "default": "On"
-  },
-  "GitHub account: Sign in with GitHub / Sign out": {
-   "range": "Click",
-   "default": "Not signed in"
-  },
-  "Keep sign in: Keychain or file": {
-   "range": "Keychain or file; This session only",
-   "default": "Keychain or file"
-  },
-  "Keep sign in: This session only": {
-   "range": "Keychain or file; This session only",
-   "default": "Keychain or file"
-  },
-  "Install mode: No admin needed on Linux": {
-   "range": "Linux has no choice (Windows and macOS: All users or Just for me)",
-   "default": "Just for me (Linux); All users (Windows, macOS)"
-  },
   "Linux plugins go to: Automatic": {
    "range": "Automatic; VST3 folder; Flatpak DAW",
    "default": "Automatic"
@@ -326,16 +279,44 @@
    "range": "Automatic; VST3 folder; Flatpak DAW",
    "default": "Automatic"
   },
-  "Saved list: Clear (size)": {
+  "Retry failed": {
+   "range": "Click; shows the number to retry",
+   "default": "-"
+  },
+  "Zoom percent": {
+   "range": "Shows 30 to 200 percent; click for the normal size",
+   "default": "Fits your screen, at most 100%"
+  },
+  "Clear search": {
+   "range": "Click; also Escape",
+   "default": "Hidden while the box is empty"
+  },
+  "Large text": {
+   "range": "On or off",
+   "default": "Off"
+  },
+  "Hover bubbles": {
+   "range": "On or off",
+   "default": "On"
+  },
+  "GitHub account": {
+   "range": "Sign in or Sign out",
+   "default": "Not signed in"
+  },
+  "Keep sign in: On this computer": {
+   "range": "On this computer; This session only",
+   "default": "On this computer"
+  },
+  "Keep sign in: This session only": {
+   "range": "On this computer; This session only",
+   "default": "On this computer"
+  },
+  "Saved list": {
    "range": "Click; the saved list is capped at 60 MB",
    "default": "-"
   },
-  "Previous versions: Clear (size)": {
+  "Previous versions": {
    "range": "Click; previous versions are capped at 600 MB",
-   "default": "-"
-  },
-  "Retry failed": {
-   "range": "Click; shows the number to retry",
    "default": "-"
   }
  }

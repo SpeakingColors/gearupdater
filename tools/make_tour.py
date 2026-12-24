@@ -8,7 +8,7 @@ in docs/tour/extra.json; the 'Under the hood' facts are computed here from the c
 
 Scenes: main (full window), working (Stop after this one), bars (offline bar, update-the-updater bar), and one card per
 pop-up: changelog, confirm, results, settings, signin, about, firstrun.
-Run: QT_QPA_PLATFORM=offscreen python3 tools/make_tour.py
+Run: CATALOG_DIR=../catalog-branch python3 tools/make_tour.py
 """
 import json
 import os
@@ -26,8 +26,7 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 from PySide6.QtCore import QPoint  # noqa: E402
 from PySide6.QtWidgets import QApplication, QTextBrowser  # noqa: E402
 
-from replay import ReplayTransport  # noqa: E402
-from make_screenshot import STAGED  # noqa: E402
+from replay import STAGED, ReplayTransport, stage  # noqa: E402
 from studio87_updater import backup as BK  # noqa: E402
 from studio87_updater import cache as CA  # noqa: E402
 from studio87_updater import paths as P  # noqa: E402
@@ -36,7 +35,9 @@ from studio87_updater import mode as MODE  # noqa: E402
 from studio87_updater import github as GH  # noqa: E402
 from studio87_updater.batch import ItemResult  # noqa: E402
 from studio87_updater.gui import app as A  # noqa: E402
-from studio87_updater.gui.widgets import Btn  # noqa: E402
+from studio87_updater.gui.theme import LOOKS  # noqa: E402
+from studio87_updater.gui.row import ROW_H, THUMB  # noqa: E402
+from studio87_updater.gui.widgets import Btn, Seg, Switch  # noqa: E402
 from studio87_updater.releases import Release  # noqa: E402
 from studio87_updater.service import DEFAULT_SETTINGS, Service  # noqa: E402
 
@@ -72,26 +73,15 @@ def font_for(s):
 def build_service():
     home = Path(tempfile.mkdtemp())
     vst3 = home / "vst3"
-    for name, ver in STAGED.items():
-        res = vst3 / (name + ".vst3") / "Contents" / "Resources"
-        res.mkdir(parents=True)
-        (res / "moduleinfo.json").write_text(json.dumps({"Name": name, "Version": ver}))
-    svc = Service(system="linux", env={"XDG_DATA_HOME": str(home / "d"), "XDG_CACHE_HOME": str(home / "c")}, home=home,
+    svc = Service(system="linux", env={"XDG_DATA_HOME": str(home / ".local" / "share"), "XDG_CACHE_HOME": str(home / ".cache")}, home=home,
                   transport=ReplayTransport(), vst3_dirs=[vst3], flatpak_probe=lambda: ("absent", set()))
+    stage(vst3, svc.products)
     # one kept previous version, so the Roll back button shows on a row (an example: the same way a real update leaves one)
     old = home / "old-bundle"
     (old / "Contents").mkdir(parents=True)
     (old / "Contents" / "x.txt").write_text("example")
-    svc.backups.put("catcrusher-vst", old, STAGED["Cat Crusher"], "v" + STAGED["Cat Crusher"], "tarball", vst3 / "Cat Crusher.vst3")
+    svc.backups.put("catcrusher-vst", old, STAGED["catcrusher-vst"], "v" + STAGED["catcrusher-vst"], "tarball", vst3 / "Cat Crusher.vst3")
     return svc
-
-
-def row_boxes(root, row):
-    """Boxes (design pixels, in the root's coordinates) of a row's controls."""
-    def box(w):
-        p = w.mapTo(root, QPoint(0, 0))
-        return [p.x(), p.y(), w.width(), w.height()]
-    return box
 
 
 def meta_for(scene, name):
@@ -116,6 +106,9 @@ def main():
         time.sleep(0.03)
     pump(app)
     root.tab = "updates"
+    first = next(r for r in root.rows if r.product.repo == "catcrusher-vst")
+    root.toggle_select(first, True)          # shows Update selected
+    root.search.setText(" ")                 # shows the clear button, filters nothing
     root.refresh_list()
     pump(app)
     S = SCALE
@@ -141,37 +134,37 @@ def main():
 
     def add(name, w):
         controls.append({"name": name, "box": box(w), "tip": tip_of(w)})
+    add("Smaller window", root.b_zoom_out)
+    add("Zoom percent", root.b_zoom_fit)
+    add("Larger window", root.b_zoom_in)
     add("Check for updates", root.b_check)
     add("Settings", root.b_set)
     add("About", root.b_about)
+    add("Search box", root.search)
+    add("Clear search", root.b_clear)
+    add("Update / Install selected", root.b_sel)
+    add("Update all / Install all", root.b_all)
     for k, label in (("updates", "Updates tab"), ("all", "All tab"), ("fx", "VST and FX tab"), ("synth", "Synths tab"), ("controller", "Controllers tab"),
                      ("apps", "Apps and logue tab"), ("installed", "Installed tab"), ("notinstalled", "Not installed tab")):
         add(label, root.tabs[k])
-    add("Search box", root.search)
-    add("Update / Install selected", root.b_sel)
-    add("Update all / Install all", root.b_all)
     add("Row tick box", row.check)
     add("Update / Install button", row.b_main)
     add("Changelog button", row.b_log)
     add("GitHub button", row.b_git)
     add("Roll back button", row.b_roll)
-    add("Smaller window", root.b_zoom_out)
-    add("Fit to screen", root.b_zoom_fit)
-    add("One to one", root.b_zoom_100)
-    add("Larger window", root.b_zoom_in)
     rb = box(row)
-    X, H = rb[0] + 366, root.H
+    row2 = next(rw for rw in root.allrows if rw.row is not None and rw.row.product.repo == "KickKitten")      # this one has a New line
+    r2, X, H = box(row2), rb[0] + 374, root.H
     disp_defs = EXTRA["displays"]["main"]
+
+    def at(r, y, h, w=420):
+        return [X, r[1] + y, w, h], (X - 10, r[1] + y + h // 2)
     boxes = {
-        "Screenshot": ([rb[0] + 36, rb[1] + 4, 310, 162], (rb[0] + 330, rb[1] + 20)),
-        "Name, kind and build type": ([X, rb[1] + 6, 400, 28], (rb[0] + 352, rb[1] + 20)),
-        "Installed and latest version": ([X, rb[1] + 36, 500, 20], (rb[0] + 352, rb[1] + 46)),
-        "Status": ([X, rb[1] + 60, 500, 22], (rb[0] + 352, rb[1] + 71)),
-        "Description": ([X, rb[1] + 86, 500, 44], (rb[0] + 352, rb[1] + 108)),
-        "Date, size and install route": ([X, rb[1] + 136, 500, 18], (rb[0] + 352, rb[1] + 145)),
-        "Status line": ([44, H - 92, 380, 30], (400, H - 78)),
-        "Scrolling list": ([root.scroll.x() + root.scroll.width() - 18, root.scroll.y(), 18, 60], (root.scroll.x() + root.scroll.width() - 9, root.scroll.y() + 12)),
-        "Size read-out": ([root.W // 2 - 60, H - 44, 200, 44], (root.W // 2 + 130, H - 22)),
+        "Summary": ([46, 76, 420, 64], (46, 108)),
+        "Screenshot": ([rb[0] + THUMB.x(), rb[1] + THUMB.y(), THUMB.width(), THUMB.height()], (rb[0] + THUMB.right() - 12, rb[1] + 22)),
+        "Name and kind": at(rb, 9, 30), "What it is": at(rb, 43, 42), "Status and versions": at(rb, 92, 22),
+        "New": at(r2, 119, 20), "Date, size and install route": at(r2, 145, 18),
+        "The list": ([46, root.list_y(), root.W - 92, H - root.list_y()], (rb[0] + rb[2] // 2 + 40, H - 14)),
         "Wood sides": ([0, 0, 34, H], (17, 330)),
     }
     displays = []
@@ -182,9 +175,7 @@ def main():
     dr = ImageDraw.Draw(im)
     for i, c in enumerate(controls, 1):
         x, y, w, h = c["box"]
-        bx, by = (x + w + 6, y + 2) if w < 30 else ((x + w / 2, y - 3) if (y > 540 and w < 60) else (x + 6, y + 4))
-        if c["name"] == "Roll back button":
-            bx, by = x - 4, y + 14
+        bx, by = (x + w / 2, y - 2) if w < 60 else (x + 4, y + 2)
         draw_badge(dr, f, S, bx, by, str(i), PINK)
         c["n"] = i
     for d in displays:
@@ -192,16 +183,19 @@ def main():
     im.convert("RGB").save(OUT / "window-badges.png")
     scenes["main"] = {"image": "window-badges.png", "controls": controls, "displays": displays}
     # one row crop with its own badges (the row page)
-    rcrop = [int(rb[0] * S) - 4, int(rb[1] * S) - 4, int((rb[0] + row.W) * S) + 4, int((rb[1] + 172) * S) + 4]
+    rcrop = [int(rb[0] * S) - 4, int(rb[1] * S) - 4, int((rb[0] + row.width()) * S) + 4, int((rb[1] + ROW_H) * S) + 4]
     Image.open(OUT / "window.png").convert("RGB").crop(rcrop).save(OUT / "row.png")
 
     # ---------------- working (Stop after this one) ----------------
-    root.installing = True
-    root.b_stop.show()
-    row.set_busy("Downloading 42%", 0.42)
+    root.search.setText("")
+    root.toggle_select(first, False)
+    root.installing, root.queue, root.finished = True, [r for r in root.view_rows], 1
+    root.busy_text = {r.product.repo: ("Waiting...", None) for r in root.queue}
+    root.busy_text["catcrusher-vst"] = ("Downloading 42%", 0.42)
+    root.refresh_list()
     img = grab()
     c = [int(CHEEK_X * S) for CHEEK_X in (34,)][0]
-    crop = (c, int(90 * S), int((root.W - 34) * S), int((rb[1] + 180) * S))
+    crop = (c, int(70 * S), int((root.W - 34) * S), int((rb[1] + 180) * S))
     sub = img.crop(crop)
     d2 = ImageDraw.Draw(sub)
     ctr = []
@@ -209,22 +203,18 @@ def main():
     def sub_add(name, w, label, off=(6, 4)):
         p = box(w)
         ctr.append({"name": name, "box": p, "tip": tip_of(w), "n": len(ctr) + 1})
-        draw_badge(d2, f, S, p[0] + off[0] - 34, p[1] + off[1] - 90, str(len(ctr)), PINK)
+        draw_badge(d2, f, S, p[0] + off[0] - 34, p[1] + off[1] - 70, str(len(ctr)), PINK)
     sub_add("Stop after this one", root.b_stop, "")
     sub_add("Update all / Install all (waiting)", root.b_all, "")
-    sub_add("Row progress (status area of the row)", row, "", (358, 71))
+    sub_add("Row progress (status area of the row)", row, "", (364, 103))
     ctr[-1]["tip"] = EXTRA["notes"]["row_progress"]
     sub.convert("RGB").save(OUT / "working.png")
     scenes["working"] = {"image": "working.png", "controls": ctr, "displays": []}
-    root.installing = False
-    root.b_stop.hide()
-    row.busy = None
-    row.refresh_buttons()
+    root.installing, root.queue, root.busy_text = False, [], {}
 
     # ---------------- bars: update the updater + offline ----------------
-    root.self_rel = Release(tag="v0.1.3", name="Studio 87 Gear Updater v0.1.3 (example)", body="", published="2026-12-01T00:00:00Z", prerelease=True, html_url="")
-    root.offline_line = "Offline, showing saved list from 2026-11-15 14:05"
-    root.relayout(root.W, root.H)
+    root.self_rel = Release(tag="v9.9.9", name="Studio 87 Gear Updater v9.9.9 (example)", body="", published="2026-12-01T00:00:00Z", prerelease=True, html_url="")
+    root.offline_line = "Offline, showing saved list from 2026-12-23 14:05"
     root.refresh_list()
     img = grab()
     crop = (int(34 * S), 0, int((root.W - 34) * S), int((root.list_y() + 190) * S))
@@ -237,16 +227,14 @@ def main():
     p = box(root.b_check)
     ctr.append({"name": "Check for updates (leaves offline mode)", "box": p, "tip": tip_of(root.b_check), "n": 2})
     draw_badge(d2, f, S, p[0] + 6 - 34, p[1] + 4, "2", PINK)
-    by = 140 - 8
-    dsp = [{"name": "Update the updater first bar", "letter": "A", "text": EXTRA["notes"]["bar_self"], "box": [44, by, 900, 28], "anchor": [26, by + 14]},
-           {"name": "Offline bar", "letter": "B", "text": EXTRA["notes"]["bar_offline"], "box": [44, by + 34, 900, 28], "anchor": [26, by + 34 + 14]}]
+    dsp = [{"name": "Update the updater first bar", "letter": "A", "text": EXTRA["notes"]["bar_self"], "box": [46, 148, 900, 40], "anchor": [26, 168]},
+           {"name": "Offline bar", "letter": "B", "text": EXTRA["notes"]["bar_offline"], "box": [46, 196, 900, 40], "anchor": [26, 216]}]
     for dd in dsp:
         draw_badge(d2, f, S, 12, dd["anchor"][1], dd["letter"], TEAL)
     sub.convert("RGB").save(OUT / "bars.png")
     scenes["bars"] = {"image": "bars.png", "controls": ctr, "displays": dsp}
     root.self_rel = None
     root.offline_line = ""
-    root.relayout(root.W, root.H)
     root.refresh_list()
 
     # ---------------- pop-up cards ----------------
@@ -255,27 +243,21 @@ def main():
         pump(app, 10)
         ov = root.overlay
         img = grab()
-        cx, cy = 34 + ov.card.x(), ov.card.y()
+        cx, cy = ov.card.x(), ov.card.y()
         crop = (int(cx * S) - 6, int(cy * S) - 6, int((cx + ov.card.width()) * S) + 6, int((cy + ov.card.height()) * S) + 6)
         sub = img.crop(crop)
         d3 = ImageDraw.Draw(sub)
-        btns = sorted([b for b in ov.holder.findChildren(Btn) if b.isVisible() and b.text()], key=lambda b: (b.y() // 20, b.x()))
+        def spot(b):
+            p = b.mapTo(ov.holder, QPoint(0, 0))
+            return p.x(), p.y()
+        btns = sorted([b for b in ov.holder.findChildren(Btn) + ov.holder.findChildren(Switch) if b.isVisible()], key=lambda b: (spot(b)[1] // 20, spot(b)[0]))
         ctr = []
         for b in btns:
-            name = b.text()
-            if b.text().startswith("Clear ("):
-                name = "Clear (size)"
-            if b.text().startswith("Retry failed"):
-                name = "Retry failed"
-            lab = [t for (t, lx, ly) in ov._labels if abs(ly - 4 - b.y()) <= 8 and lx < b.x()]
-            if lab:
-                name = "%s: %s" % (lab[0], name)
-            if name.startswith("Hover bubbles: "):
-                name = "Hover bubbles: On or Off"
-            if name.startswith("GitHub account: "):
-                name = "GitHub account: Sign in with GitHub / Sign out"
-            ctr.append({"name": name, "box": [b.x(), b.y(), b.width(), b.height()], "tip": tip_of(b), "n": len(ctr) + 1, "checked": b.isChecked()})
-            draw_badge(d3, f, S, b.x() + 5 + 6 / S, b.y() + 4 + 6 / S, str(len(ctr)), PINK)
+            title = next((t for t, _, c in ov.sets if c is b or (isinstance(c, Seg) and b in c.buttons.values())), "")
+            name = "%s: %s" % (title, b.text()) if title and getattr(b, "kind", "") == "seg" else title or ("Retry failed" if b.text().startswith("Retry") else b.text())
+            bx, by = spot(b)
+            ctr.append({"name": name, "box": [bx, by, b.width(), b.height()], "tip": tip_of(b), "n": len(ctr) + 1, "checked": b.isChecked()})
+            draw_badge(d3, f, S, bx + 4 + 6 / S, by + 2 + 6 / S, str(len(ctr)), PINK)
         dsp = []
         for spec in EXTRA["displays"].get(key, []):
             kind = spec["find"]
@@ -283,29 +265,22 @@ def main():
                 tb = ov.holder.findChildren(QTextBrowser)[0]
                 bx = [tb.x(), tb.y(), tb.width(), tb.height()]
             elif kind == "sub":
-                bx = [24, 50, ov.w - 48, 24]
+                bx = [24, 54, ov.w - 48, 21]
             elif kind == "lines":
-                bx = [24, 84, ov.w - 48, 100]
-            elif kind.startswith("info"):
-                n = int(kind.split(":")[1])
-                t, x, y, w = ov._infos[n]
-                bx = [x, y, w, 36]
-            elif kind == "note":
-                bx = [28, getattr(ov, "note_y", 330), ov.w - 56, 80]
+                bx = [24, 87, ov.w - 48, ov.h - 87 - 72]
             else:
-                bx = [24, 14, ov.w - 48, 36]
+                bx = [24, 20, ov.w - 48, 34]
             dsp.append({"name": spec["name"], "letter": chr(65 + len(dsp)), "text": spec["text"], "box": bx})
-            ax = bx[0] + bx[2] + 12 if kind.startswith("info") or kind == "note" else 12
-            draw_badge(d3, f, S, min(ax, ov.w - 12), bx[1] + 12, dsp[-1]["letter"], TEAL)
+            draw_badge(d3, f, S, 12, bx[1] + 12, dsp[-1]["letter"], TEAL)
         sub.convert("RGB").save(OUT / (key + ".png"))
         scenes[key] = {"image": key + ".png", "controls": ctr, "displays": dsp}
         root.close_overlay()
         pump(app, 5)
 
-    hb = next(r for r in root.rows if r.product.name == "Hairball")
+    hb = next(r for r in root.rows if r.product.repo == "Meowdulator")
     card_scene("changelog", lambda: root.show_changelog(hb))
     card_scene("confirm", lambda: root.show_confirm([r for r in root.rows if r.status == "update"][:3]))
-    root.last_results = [ItemResult("catcrusher-vst", "Cat Crusher", True, "Installed Cat Crusher 0.2.4 (tarball). Checksums verified. The version you had is kept for Roll back.", "0.2.4"),
+    root.last_results = [ItemResult("catcrusher-vst", "Cat Crusher", True, "Installed Cat Crusher 0.2.4. Checksums verified. The version you had is kept for Roll back.", "0.2.4"),
                          ItemResult("catspacer", "Cat Spacer", False, "Refused: the download failed (HTTP 502). The part that was downloaded is kept."),
                          ItemResult("hairball", "Hairball", False, "Skipped (stopped).", cancelled=True)]
     card_scene("results", root.show_results)
@@ -336,10 +311,7 @@ def main():
     for c in st["controls"]:
         if c["name"].startswith("Look: "):
             c["range"] = "One of three looks"
-            c["default"] = "yes" if c["name"].endswith(A.LOOKS[DEFAULT_SETTINGS["theme"]]["label"]) else "no"
-        if c["name"].startswith("Clear (size)"):
-            cap = CA.DEFAULT_CAP if c["name"].startswith("Saved list") else BK.DEFAULT_CAP
-            c["range"] = "Click; capped at %d MB" % (cap // 1048576)
+            c["default"] = "yes" if c["name"].endswith(LOOKS[DEFAULT_SETTINGS["theme"]]["label"]) else "no"
     # ---------------- under the hood (computed from the code) ----------------
     hood = build_hood()
     (OUT / "tour.json").write_text(json.dumps({"scenes": scenes, "hood": hood, "design": [1047, 1150], "version": __import__("studio87_updater").__version__}, indent=1))
@@ -365,7 +337,7 @@ def build_hood():
                          "expired": "Your GitHub sign in expired. Please sign in again (the list works without it).",
                          "out": "Not signed in (optional). A new sign in would be kept in: <where it would go>"},
         "modes": {"labels": MODE.MODE_LABEL, "default": {s: MODE.default_mode(s) for s in ("windows", "macos", "linux")}},
-        "defaults": {k: v for k, v in DEFAULT_SETTINGS.items() if k in ("theme", "bubbles", "linux_target", "token_storage")},
+        "defaults": {k: v for k, v in DEFAULT_SETTINGS.items() if k in ("theme", "bubbles", "large_text", "linux_target", "token_storage")},
     }
 
 

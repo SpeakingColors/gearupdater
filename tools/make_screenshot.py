@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Renders the REAL window offscreen and saves docs/screenshot.png.
 
-No GitHub access needed: a stub transport replays recorded public GitHub release data and the
+No GitHub access needed: a stub transport replays a checkout of the catalog branch (CATALOG_DIR), or else recorded data and the
 products' own docs/screenshot.png files (tools/screenshot_data). To show every state, a temporary
 fake 'VST3 folder' holds bundles whose moduleinfo.json carries older versions; the real
 installed-version detection reads them. Usage:
-    QT_QPA_PLATFORM=offscreen QT_SCALE_FACTOR=1.5 python3 tools/make_screenshot.py [out.png] [tab] [page]
+    CATALOG_DIR=../catalog-branch python3 tools/make_screenshot.py [out.png] [tab]
 """
-import json
 import os
 import sys
 import tempfile
@@ -21,26 +20,19 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from replay import ReplayTransport  # noqa: E402
+from replay import ReplayTransport, stage  # noqa: E402
 from studio87_updater.gui import app as A  # noqa: E402
 from studio87_updater.service import Service  # noqa: E402
-
-STAGED = {"Hairball": "0.1.0", "Cat Crusher": "0.2.2", "Cat Spacer": "0.2.3", "Fat Cat": "0.2.1", "Whisker Scope": "0.3.0",
-          "Meowximizer": "0.2.0", "Meowbass": "0.2.4", "PunchPaw": "0.1.0", "Furchild": "0.1.0"}
 
 
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "screenshot.png"
     tab = sys.argv[2] if len(sys.argv) > 2 else "updates"
-    page = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     home = Path(tempfile.mkdtemp())
     vst3 = home / "vst3"
-    for name, ver in STAGED.items():
-        res = vst3 / (name + ".vst3") / "Contents" / "Resources"
-        res.mkdir(parents=True)
-        (res / "moduleinfo.json").write_text(json.dumps({"Name": name, "Version": ver}))
-    svc = Service(system="linux", env={"XDG_DATA_HOME": str(home / "d"), "XDG_CACHE_HOME": str(home / "c")}, home=home,
+    svc = Service(system="linux", env={"XDG_DATA_HOME": str(home / ".local" / "share"), "XDG_CACHE_HOME": str(home / ".cache")}, home=home,
                   transport=ReplayTransport(), vst3_dirs=[vst3], flatpak_probe=lambda: ("absent", set()))
+    stage(vst3, svc.products)
     app = QApplication.instance() or QApplication([])
     A.load_fonts()
     win = A.MainWindow(svc)
@@ -57,7 +49,6 @@ def main():
         app.processEvents()
         time.sleep(0.02)
     win.root.tab = tab
-    pass
     win.root.refresh_list()
     for _ in range(10):
         app.processEvents()

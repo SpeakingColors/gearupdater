@@ -591,7 +591,7 @@ class DescribeTests(T):
         self.assertEqual((row.sync, row.action_label), (True, "Update to sync"))
         row.installed = I.InstalledInfo("not-installed")
         self.assertEqual(MD.installed_text(row), "not installed")
-        self.assertEqual(MD.method_text(row, "linux"), "VST3 (native or Flatpak)")
+        self.assertEqual(MD.method_text(row, "linux"), "VST3 or Flatpak")
 
 
 class MigrationTests(T):

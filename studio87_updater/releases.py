@@ -116,6 +116,20 @@ def changelog_text(body, maxlen=260):
     return out[:maxlen].rsplit(" ", 1)[0].rstrip(",.;: ") + "..." if len(out) > maxlen else out
 
 
+_NEW = re.compile(r"(?:what(?:'s| is) new|new in v?\d[\d.]*\d)(?: in [\d.]+)?\s*[:*]*\s*", re.I)
+
+
+def whats_new(body, version="", maxlen=200):
+    """What changed, for the row: the text after 'What is new' or 'New in 1.2.3' (or '1.2.3: ...'). Empty when the
+    notes only describe the download, so the list never repeats the same 'one zip, test build' lines on every row."""
+    text = body or ""
+    m = _NEW.search(text)
+    if m is None and version:
+        m = re.search(r"(?:^|[\s(*,])v?%s\s*:\s*" % re.escape(version), text)
+    out = changelog_text(text[m.end():], maxlen) if m else ""
+    return out if out.split(" ")[0].lower() != out.split(" ")[0] else out[:1].upper() + out[1:]      # keeps "macOS"
+
+
 def notes_since(releases, installed_version, limit=5):
     """Releases newer than the installed version (all up to `limit` if the installed version is unknown)."""
     out = []

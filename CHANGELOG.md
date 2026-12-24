@@ -1,6 +1,18 @@
 # Changelog
 
-## v0.1.3 (test build)
+## v0.2.0 (test build)
+- New look: translucent glass panels over soft light in all three looks, the suite's walnut wood sides, and the new Studio 87 cat head in the window and in the icon. Panels open over a blurred window.
+- The top of the window gives the answer first ("6 updates ready") and shows what is being updated, with a progress bar. One row of tabs instead of two; the list runs to the bottom; the bottom strip is gone and the zoom sits in the header.
+- Every product has a real one-sentence description, and a "New" line when its release notes say what changed. Before, most rows repeated the same "test build, one zip" text.
+- Bigger pictures: narrow ones sit on a blurred copy of themselves instead of black bars. Products without a release show their picture too.
+- Settings redrawn: every choice has a line that says what it does. New: Large text.
+- Keyboard: Page Up, Page Down, Ctrl+Home, Ctrl+End, Ctrl+F, Escape; Tab scrolls the focused button into view.
+- Fixed: the window was always drawn two pixels too small, so text was never quite sharp, even at 100%.
+- Fixed: the result of an update vanished from its row when the list was sorted again.
+- Code: the window is split into small files (theme, widgets, row, panels, app) and unused parts are removed. The mockup is written clean from scratch (`updater-v13.html`, built from `docs/mockup/source`).
+- Not released on its own: everything under v0.1.3 is part of this version.
+
+## v0.1.3 (not released, part of v0.2.0)
 - Fixed: a release with one zip per system (SupurrSaw) always downloaded the first one, the Linux zip, also on Windows and macOS. Each system now gets its own zip, and a zip for another system is never offered.
 - Fixed: installers that sit at the top of the zip (SupurrSaw) or in folders named `Windows`, `macOS` and `Linux` (MultiPaw Compressor, ClawShaper, Purrrstressor) are now found. Before, the app only opened the folder.
 - Fixed: a Linux archive with the plugin one folder down (JPurrr-8000) was refused. Now the one `.vst3` folder is taken and nothing else in the archive is unpacked.

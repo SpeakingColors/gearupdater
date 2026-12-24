@@ -1,8 +1,11 @@
-Studio 87 Gear Updater 0.1.3 (test build). A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
+Studio 87 Gear Updater 0.2.0 (test build). A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
 
 One zip: the Linux Flatpak, the Windows installer (.exe), the macOS package (.pkg), the PDF manual with an interface tour, INSTALL.txt and SHA256SUMS. If the zip holds NO-MACOS.txt instead of a macos folder, this release was built without the macOS package. A separate SHA256SUMS asset lists the zip itself.
 
-New in 0.1.3:
+New in 0.2.0
+- A new window: glass panels over soft light, walnut wood sides and the new Studio 87 cat head. Text is now sharp at every size.
+- The top says how many updates are ready and shows the progress. Every product says what it is and what is new.
+- Large text in Settings, keyboard control, and Settings that explain themselves.
 - SupurrSaw downloads the zip for your system. Before, every system got the Linux zip.
 - MultiPaw Compressor, ClawShaper and Purrrstressor install by themselves on Linux instead of only opening the folder, and Hairball and JPurrr-8000 are no longer refused there.
 - Meowcorder can be installed from the list.

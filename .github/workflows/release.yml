@@ -104,7 +104,7 @@ jobs:
   macos:
     if: ${{ inputs.skip_macos != true }}
     needs: [tests, manual]
-    runs-on: macos-15
+    runs-on: macos-15-intel      # its own pool: the Apple silicon machines are often fully booked
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -119,10 +119,12 @@ jobs:
           ver="${TAGIN:-$GITHUB_REF_NAME}"; ver="${ver#v}"; echo "$ver" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || ver=0.0.0
           sed -i.bak -E "s/^__version__ = \".*\"/__version__ = \"$ver\"/" studio87_updater/__init__.py; rm -f studio87_updater/__init__.py.bak
           pip install pyinstaller PySide6-Essentials keyring
-          pyinstaller --noconfirm --windowed --collect-submodules keyring --paths . --name "Studio 87 Gear Updater" --icon studio87_updater/assets/icon.icns \
+          app() { pyinstaller --noconfirm --windowed --collect-submodules keyring --paths . --name "Studio 87 Gear Updater" --icon studio87_updater/assets/icon.icns "$@" \
             --osx-bundle-identifier io.github.speakingcolors.studio87gearupdater \
             --add-data "studio87_updater/assets:studio87_updater/assets" --add-data "studio87_updater/products.json:studio87_updater" \
-            packaging/launcher.py
+            packaging/launcher.py; }
+          app --target-architecture universal2 || app      # one app for Intel and Apple silicon when Python and Qt allow it
+          echo "::notice::app runs on: $(lipo -archs "dist/Studio 87 Gear Updater.app/Contents/MacOS/Studio 87 Gear Updater")"
           test -d "dist/Studio 87 Gear Updater.app"
           plist="dist/Studio 87 Gear Updater.app/Contents/Info.plist"
           /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" -c "Add :CFBundleURLTypes:0:CFBundleURLName string Studio 87 Gear Updater link" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string studio87" "$plist"
@@ -191,7 +193,7 @@ jobs:
           cp parts/windows/*.exe "$d/windows/"
           if ls parts/macos/*.pkg >/dev/null 2>&1; then cp parts/macos/*.pkg "$d/macos/"; else rmdir "$d/macos"; echo "macOS was skipped in this run" > "$d/NO-MACOS.txt"; fi
           cp parts/flatpak/* "$d/linux/"
-          cp parts/manual/*.pdf "$d/Studio87-GearUpdater-manual.pdf"; cp LICENSE "$d/"
+          cp parts/manual/*.pdf "$d/Studio87-GearUpdater-manual.pdf"; cp LICENSE LOGO.txt "$d/"
           cp INSTALL.txt "$d/INSTALL.txt"
           (cd "$d" && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS)
           zip -r "$d.zip" "$d"

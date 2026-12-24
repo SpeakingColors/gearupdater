@@ -51,12 +51,8 @@ class Row:
         return {UPDATE: "Update", NOT_INSTALLED: "Install", UNKNOWN_INSTALL: "Install"}.get(self.status, "Update")
 
     @property
-    def changelog_line(self):
-        return R.changelog_line(self.latest.body) if self.latest else ""
-
-    @property
-    def changelog_text(self):
-        return R.changelog_text(self.latest.body) if self.latest else ""
+    def whats_new(self):
+        return R.whats_new(self.latest.body, self.latest.version) if self.latest else ""
 
     def notes(self):
         iv = self.installed.version if self.installed else None
@@ -173,12 +169,28 @@ def status_line(row):
     return STATUS_TEXT[s]
 
 
-METHOD_TEXT = {"vst3": "VST3 (native or Flatpak)", "exe": "Windows installer", "pkg": "macOS installer",
-               "flatpak-app": "Flatpak", "guided": "guided: opens the folder", "none": "no installer"}
+METHOD_TEXT = {"vst3": "VST3 or Flatpak", "exe": "Windows installer", "pkg": "macOS installer",
+               "flatpak-app": "Flatpak", "guided": "opens the folder", "none": "no installer"}
 
 
 def method_text(row, system):
     return METHOD_TEXT.get(row.product.method(system), "no installer")
+
+
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def nice_date(iso):
+    """'2026-11-02T10:00:00Z' -> '2 Nov 2026' (the same on every computer, whatever its language)."""
+    try:
+        y, m, d = (int(x) for x in (iso or "")[:10].split("-"))
+        return "%d %s %d" % (d, MONTHS[m - 1], y)
+    except (ValueError, IndexError):
+        return ""
+
+
+def human_size(n):
+    return "%.0f MB" % (n / 1048576) if n >= 1048576 else "%.0f KB" % (n / 1024)
 
 
 # ---- tabs, search, view -----------------------------------------------------
@@ -206,7 +218,7 @@ def matches(row, query):
     if not words:
         return True
     hay = " ".join([row.product.name, row.product.kind_label, CAT_LABEL.get(row.product.cat, ""),
-                    STATUS_TEXT[row.status], status_line(row), installed_text(row)]).lower()
+                    STATUS_TEXT[row.status], status_line(row), installed_text(row), row.product.about]).lower()
     return all(w in hay for w in words)
 
 

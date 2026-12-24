@@ -1,0 +1,271 @@
+<title>Studio 87 Gear Updater Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+/*FONTS*/
+<style>
+/* One app window (wood sides, header, summary, tabs, list) drawn at its design size and scaled as one piece.
+   Every colour comes from the look tokens below; the Qt app uses the same names (gui/theme.py). */
+:root{--W:1047px;--H:1150px;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--page:#d9dbe3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--page:#08090c;color-scheme:dark}}
+:root[data-theme=dark]{--page:#08090c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--page);overflow-x:hidden;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
+#wrap{padding:8px;display:flex;overflow:auto}
+#frame{position:relative;flex:none;margin:0 auto}
+#frame[data-look=purr]{--bg0:#20232b;--bg1:#0e0f13;--glow1:2,235,186;--glow2:108,201,245;--ga:.13;--tint:255,255,255;--solid:#22242b;--text:#fff;--soft:#d3d5dc;--dim:#a9acb8;--title:#fff;--accent:#FFD100;--good:#02EBBA;--info:#6CC9F5;--bad:#FF5C9F;--display:#0a0b0e;--pri:#02EBBA;--pri2:#00cfa4;--pritext:#04201a}
+#frame[data-look=navy]{--bg0:#25256a;--bg1:#0f0f2c;--glow1:255,166,0;--glow2:108,201,245;--ga:.15;--tint:196,200,255;--solid:#24245a;--text:#f3f1ec;--soft:#d8d8ee;--dim:#aeadd2;--title:#E1CBF4;--accent:#FFA600;--good:#02EBBA;--info:#6CC9F5;--bad:#FF6FA9;--display:#05060d;--pri:#FFA600;--pri2:#f08c00;--pritext:#1b1204}
+#frame[data-look=soda]{--bg0:#1f1a2c;--bg1:#09090c;--glow1:164,61,255;--glow2:255,19,131;--ga:.17;--tint:236,226,255;--solid:#1d1a27;--text:#f4f5f7;--soft:#d5d1e0;--dim:#aca8bb;--title:#E1CBF4;--accent:#FFD100;--good:#02EBBA;--info:#CD92FE;--bad:#FF6FA9;--display:#06080a;--pri:#8f2bee;--pri2:#7a18d8;--pritext:#fff}
+#stage{position:absolute;left:0;top:0;width:var(--W);height:var(--H);transform-origin:0 0;overflow:hidden;color:var(--text);font:500 16px/1.1 var(--cond);user-select:none;-webkit-user-select:none;border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.45);--up:0px;
+ background:radial-gradient(520px 420px at 16% 4%,rgba(var(--glow1),var(--ga)),transparent 100%),radial-gradient(640px 560px at 92% 46%,rgba(var(--glow2),var(--ga)),transparent 100%),radial-gradient(560px 420px at 22% 100%,rgba(var(--glow1),calc(var(--ga)*.7)),transparent 100%),linear-gradient(var(--bg0),var(--bg1))}
+#stage.large{--up:2px}
+.cheek{position:absolute;top:0;width:34px;height:100%;z-index:6;background-size:100% 100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 14px rgba(0,0,0,.5)}
+.cheek.l{left:0;background-image:url(/*WOODL*/)}.cheek.r{right:0;background-image:url(/*WOODR*/)}
+.mono{font-family:var(--mono);font-weight:400}
+
+/* glass: a translucent sheet, brighter at the top edge */
+.glass{background:linear-gradient(rgba(var(--tint),.095),rgba(var(--tint),.045));border:1px solid rgba(var(--tint),.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px rgba(0,0,0,.22)}
+.b{height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(var(--tint),.16);background:linear-gradient(rgba(var(--tint),.13),rgba(var(--tint),.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:var(--text);font:600 17px/1 var(--cond);letter-spacing:.02em;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none}
+.b:hover:not(:disabled){background:linear-gradient(rgba(var(--tint),.22),rgba(var(--tint),.12));border-color:rgba(var(--tint),.3)}
+.b:active:not(:disabled){transform:translateY(1px)}
+.b.pri{background:linear-gradient(var(--pri),var(--pri2));color:var(--pritext);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px rgba(0,0,0,.28)}
+.b.pri:hover:not(:disabled){filter:brightness(1.08);background:linear-gradient(var(--pri),var(--pri2))}
+.b:disabled{color:var(--dim);cursor:default;background:rgba(var(--tint),.035);border-color:rgba(var(--tint),.08);box-shadow:none}
+:is(.b,.cb,.tab,.seg button,.tog):focus-visible{outline:2px solid var(--info);outline-offset:2px}
+
+#top{position:absolute;left:34px;top:0;width:calc(var(--W) - 68px);height:64px;border-width:0 0 1px;display:flex;align-items:center;gap:8px;padding:0 12px}
+#top svg{width:46px;height:44px;flex:none}
+#top .tt{margin:0 auto 0 6px;font:italic 700 30px/28px var(--cond);white-space:nowrap}
+#top .tt small{display:block;font:400 11px/14px var(--mono);letter-spacing:.24em;color:var(--dim);margin-top:4px}
+.zoom{display:flex;height:36px;border-radius:10px;overflow:hidden;margin-right:4px;flex:none}
+.zoom button{border:0;background:none;color:var(--text);font:600 18px/1 var(--cond);width:32px;cursor:pointer}
+.zoom button:nth-child(2){width:52px;font:400 13px/1 var(--mono);color:var(--soft)}
+.zoom button:hover{background:rgba(var(--tint),.14)}
+
+#sum{position:absolute;left:46px;top:76px;width:calc(var(--W) - 92px);height:64px;border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 12px 0 18px;overflow:hidden}
+#sum .m{flex:1;min-width:0}
+#sum .m b{display:block;font:700 26px/28px var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sum .m span{display:block;font-size:calc(15px + var(--up));line-height:19px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sum .m b.up{color:var(--accent)}
+#sum .b{height:40px}
+#sum i.all{position:absolute;left:0;bottom:0;height:4px;background:var(--good)}
+.sbox{position:relative;width:196px;flex:none}
+#q{width:100%;height:40px;background:rgba(0,0,0,.32);color:var(--text);border:1px solid rgba(var(--tint),.14);border-radius:10px;padding:0 32px 0 12px;font:500 17px var(--cond);box-shadow:inset 0 1px 4px rgba(0,0,0,.35);user-select:text;-webkit-user-select:text}
+#q::placeholder{color:var(--dim)}#q:focus{outline:none;border-color:var(--info)}
+.sbox button{position:absolute;right:4px;top:5px;width:30px;height:30px;border:0;background:none;color:var(--dim);font:600 20px/1 var(--cond);cursor:pointer}
+
+#bars{position:absolute;left:46px;top:148px;width:calc(var(--W) - 92px)}
+.bar{height:40px;margin-bottom:8px;border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 6px 0 18px;font-size:17px;font-weight:600}
+.bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .b{height:28px;border-radius:8px;font-size:16px}
+.bar.self{border-color:var(--accent);color:var(--accent)}.bar.off{color:var(--bad)}
+
+#tabs{position:absolute;left:46px;top:calc(152px + var(--nb,0)*48px);width:calc(var(--W) - 92px);height:36px;border-radius:12px;display:flex;padding:3px}
+.tab{flex:1 1 auto;border:1px solid transparent;border-radius:9px;background:none;color:var(--soft);font:600 16px/1 var(--cond);cursor:pointer;padding:0 6px;white-space:nowrap}
+.tab em{font-style:normal;font-weight:500;color:var(--dim);margin-left:5px}
+.tab:hover{color:var(--text);background:rgba(var(--tint),.08)}
+.tab.on{background:linear-gradient(rgba(var(--tint),.24),rgba(var(--tint),.13));border-color:rgba(var(--tint),.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);color:var(--text)}
+.tab.on em{color:var(--accent)}
+
+#list{position:absolute;left:46px;top:calc(196px + var(--nb,0)*48px);width:calc(var(--W) - 92px);bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#list::-webkit-scrollbar{display:none}
+#fade{position:absolute;left:34px;right:34px;bottom:0;height:34px;background:linear-gradient(transparent,var(--bg1));pointer-events:none;z-index:2}
+.row{position:relative;height:172px;margin-bottom:8px;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.row:last-child{margin-bottom:12px}
+.row:hover{border-color:rgba(var(--tint),.26)}
+.cb{position:absolute;left:13px;top:75px;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(var(--tint),.38);background:rgba(0,0,0,.3);padding:0;cursor:pointer}
+.cb:disabled{opacity:.3;cursor:default}
+.cb.on{background:var(--good);border-color:var(--good)}
+.cb.on:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #04201a;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.th{position:absolute;left:48px;top:8px;width:310px;height:154px;border-radius:9px;overflow:hidden;background:var(--display)}
+.th img{position:absolute;inset:0;width:100%;height:100%}
+.th .bk{object-fit:cover;filter:blur(14px) brightness(.55);transform:scale(1.15)}.th .fr{object-fit:contain}
+.th:after{content:"";position:absolute;inset:0;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.tx{position:absolute;left:374px;right:154px;top:8px;height:154px;display:flex;flex-direction:column}
+.tx>*{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm{height:30px;font:700 25px/30px var(--cond);color:var(--title)}
+.nm i{display:inline-block;vertical-align:4px;height:19px;padding:0 8px;margin-left:10px;border-radius:10px;border:1px solid var(--info);background:rgba(0,0,0,.2);font:600 11.5px/17px var(--cond);letter-spacing:.09em;color:var(--info)}
+.tx .ab{margin-top:4px;max-height:46px;white-space:normal;text-wrap:balance;font-size:calc(17px + var(--up));line-height:calc(21px + var(--up));color:var(--soft)}
+.st{margin-top:7px;height:22px;display:flex;align-items:center;font-size:17px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;margin-right:8px;flex:none;box-shadow:0 0 8px currentColor;background:currentColor}
+.st .v{margin-left:14px;font:400 14px var(--mono);color:var(--soft)}.st .v b{font-weight:400;color:var(--accent)}.st .v svg{width:18px;height:9px;margin:0 7px;vertical-align:0}
+.nw{margin-top:5px;height:20px;font-size:calc(15px + var(--up));line-height:20px;color:var(--dim)}.nw b{font-weight:600;color:var(--info)}
+.mt{margin-top:auto;height:18px;font-size:14px;line-height:18px;color:var(--dim)}
+.pg{height:8px;flex:0 0 190px;border-radius:4px;background:rgba(0,0,0,.45);margin-right:12px;overflow:hidden}.pg i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--info),var(--good))}
+.bt{position:absolute;right:14px;top:10px;width:124px;display:flex;flex-direction:column;gap:6px}
+.bt .b{height:32px;font-size:16px;padding:0}
+
+.empty{position:absolute;left:0;right:0;top:150px;text-align:center;color:var(--soft);font-size:26px;font-weight:600}
+.empty svg{width:132px;height:125px;display:block;margin:0 auto 22px;opacity:.92}
+.empty .b{margin-top:22px;height:42px;font-size:19px;padding:0 24px}
+
+#ovl{position:absolute;inset:0 34px;z-index:20;background:rgba(6,7,10,.5);display:flex;align-items:center;justify-content:center}
+#ovl[hidden]{display:none}
+#stage.mod>:not(#ovl,.cheek,#bub){filter:blur(12px)}
+.panel{position:relative;background:linear-gradient(rgba(var(--tint),.15),rgba(var(--tint),.07)),color-mix(in srgb,var(--solid) 82%,transparent);border:1px solid rgba(var(--tint),.2);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 70px rgba(0,0,0,.55);padding:20px 24px 72px}
+.panel h3{margin:0;font:700 28px/34px var(--cond)}
+.sub{font-size:calc(16px + var(--up));line-height:21px;color:var(--dim)}
+.panel p{margin:12px 0 0;font-size:calc(17px + var(--up));line-height:23px;color:var(--soft)}
+.panel p.w{color:var(--accent)}
+.pb{position:absolute;left:24px;right:24px;bottom:18px;display:flex;gap:8px}.pb .sp{flex:1}.pb .b{min-width:104px}
+.set{display:flex;align-items:center;min-height:58px;border-top:1px solid rgba(var(--tint),.1);gap:16px}
+.sub+.set{border:0;margin-top:8px}
+.set>div:first-child{flex:1;min-width:0}
+.set b{display:block;font:600 18px/22px var(--cond)}.set span{display:block;font-size:calc(14.5px + var(--up));line-height:18px;color:var(--dim)}
+.seg{display:flex;flex:none;height:36px;padding:3px;border-radius:11px;background:rgba(0,0,0,.28);border:1px solid rgba(var(--tint),.1)}
+.seg button{border:1px solid transparent;border-radius:8px;background:none;color:var(--soft);font:600 16px/1 var(--cond);padding:0 14px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:linear-gradient(rgba(var(--tint),.28),rgba(var(--tint),.15));border-color:rgba(var(--tint),.24);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.tog{width:56px;height:30px;border-radius:15px;border:1px solid rgba(var(--tint),.2);background:rgba(0,0,0,.35);position:relative;cursor:pointer;flex:none}
+.tog:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--dim)}
+.tog.on{background:var(--good)}.tog.on:after{left:29px;background:#fff}
+.log{margin-top:12px;height:400px;overflow-y:auto;scrollbar-width:none;border-radius:12px;background:rgba(0,0,0,.34);border:1px solid rgba(var(--tint),.1);padding:14px 18px;font-size:calc(17px + var(--up));line-height:23px;color:var(--soft);white-space:pre-line}
+.log::-webkit-scrollbar{display:none}.log h4{margin:0 0 6px;font:700 21px/26px var(--cond);color:var(--text)}.log .ok{color:var(--good)}.log .bad{color:var(--bad)}.log hr{border:0;border-top:1px solid rgba(var(--tint),.12);margin:14px 0}
+#bub{position:absolute;z-index:40;max-width:320px;background:color-mix(in srgb,var(--solid) 94%,transparent);border:1px solid rgba(var(--tint),.3);border-radius:10px;padding:8px 12px;font:500 calc(15px + var(--up))/1.25 var(--cond);pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5)}
+.h{position:absolute;z-index:50;touch-action:none}
+.h.n,.h.s{left:14px;right:14px;height:12px;cursor:ns-resize}.h.n{top:-8px}.h.s{bottom:-8px}
+.h.e,.h.w{top:14px;bottom:14px;width:12px;cursor:ew-resize}.h.e{right:-8px}.h.w{left:-8px}
+.h.ne,.h.nw,.h.se,.h.sw{width:18px;height:18px}.h.ne{top:-8px;right:-8px;cursor:nesw-resize}.h.sw{bottom:-8px;left:-8px;cursor:nesw-resize}.h.nw{top:-8px;left:-8px;cursor:nwse-resize}.h.se{bottom:-8px;right:-8px;cursor:nwse-resize}
+</style>
+<div id="wrap"><div id="frame" data-look="purr">
+ <div id="stage">
+  <div class="cheek l"></div><div class="cheek r"></div>
+  <div id="top" class="glass">/*CAT*/<div class="tt">Gear Updater<small>STUDIO 87</small></div>
+   <div class="zoom glass"><button data-act="zoom" data-arg="-1" aria-label="Smaller" data-tip="Smaller. Drag a corner to scale everything; drag a side to change only the width or the height.">&minus;</button><button data-act="fit" id="pct" data-tip="Back to the normal size for this screen. Double click on either wood side does the same."></button><button data-act="zoom" data-arg="1" aria-label="Bigger" data-tip="Bigger.">+</button></div>
+   <button class="b" id="bCheck" data-act="check" data-tip="Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer."></button>
+   <button class="b" data-act="panel" data-arg="settings" data-tip="Look, text size, hover bubbles, install mode and the optional GitHub sign in.">Settings</button>
+   <button class="b" data-act="panel" data-arg="about" data-tip="What this is, what it collects (nothing), and how to remove it.">About</button></div>
+  <div id="sum" class="glass"><div class="m" id="msg"></div>
+   <div class="sbox"><input id="q" placeholder="Search products" aria-label="Search products" autocomplete="off" data-tip="Type to filter the list by name, kind (for example controller) or status (for example update)."><button id="qx" data-act="clear" aria-label="Clear search" hidden>&times;</button></div>
+   <button class="b" id="bSel" data-act="sel" data-tip="Update or install the products you ticked, one after another."></button>
+   <button class="b pri" id="bAll" data-act="all"></button><i class="all" id="allbar"></i></div>
+  <div id="bars"></div><div id="tabs" class="glass"></div><div id="list" tabindex="-1"></div><div id="fade"></div>
+  <div id="ovl" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+  <div id="bub" hidden></div>
+ </div>
+ <div class="h n" data-d="n"></div><div class="h s" data-d="s"></div><div class="h e" data-d="e"></div><div class="h w" data-d="w"></div><div class="h ne" data-d="ne"></div><div class="h nw" data-d="nw"></div><div class="h se" data-d="se"></div><div class="h sw" data-d="sw"></div>
+</div></div>
+<script>
+(function(){
+"use strict";
+/* Real products, versions, dates, sizes and pictures; the installed versions are staged. Filled by tools/make_mockup.py. */
+var P=/*DATA*/[];
+var APP='/*VERSION*/',NEXT='/*NEXT*/',CAT=document.querySelector('#top svg').outerHTML;
+var TABS=[['updates','Updates','Products that have a newer version than the one installed.'],['all','All','Every public Studio 87 product. Updates come first.'],['fx','VST and FX','VST3 effects, analysers, editors and tools.'],['synth','Synths','Synths and instruments.'],['controller','Controllers','Plugins that control a hardware synth or effect unit.'],['apps','Apps and logue','Standalone apps and logue units (minilogue xd, drumlogue).'],['installed','Installed','Products found on this computer.'],['none','Not installed','Products not installed yet. Pick Install on a row.']];
+var LINUX=/linux/i.test(navigator.platform)&&!/android/i.test(navigator.userAgent);
+var S={tab:'updates',q:'',sel:{},busy:{},queue:[],msg:{},prev:{},total:0,done:0,working:false,checking:0,when:'',look:'purr',large:false,bub:true,signed:false,store:'auto',mode:'all',route:'auto',cache:14,kept:0,offline:false,self:false,fail:false,results:[]};
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function by(id){return P.find(function(p){return p.id===id})}
+function pl(n,w){return n+' '+w+(n===1?'':'s')}
+function state(p){return !p.latest?'norel':p.inst===null?'none':p.inst==='?'?'unknown':p.inst===p.latest?'ok':'update'}
+function can(p){return /update|none|unknown/.test(state(p))&&!S.offline}
+function word(p){return{update:'Update',none:'Install',unknown:'Update to sync',ok:'Up to date'}[state(p)]}
+var ST={update:['--accent','Update available'],ok:['--good','Up to date'],none:['--dim','Not installed'],norel:['--dim','No release yet'],unknown:['--info','Installed, version unknown']};
+function inTab(p,t){var s=state(p);return t==='all'||(t==='updates'?s==='update'||!!S.msg[p.id]:t==='installed'?/update|ok|unknown/.test(s):t==='none'?/none|norel/.test(s):p.cat===t)}
+function shown(){var w=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+ return P.filter(function(p){var h=(p.name+' '+p.kind+' '+ST[state(p)][1]+' '+p.about).toLowerCase();return inTab(p,S.tab)&&w.every(function(x){return h.indexOf(x)>=0})})
+ .sort(function(a,b){var x=function(p){return state(p)==='update'||!!S.msg[p.id]};return x(b)-x(a)||a.name.localeCompare(b.name)})}
+function pick(L){var u=L.filter(function(p){return state(p)==='update'}),n=L.filter(function(p){return state(p)==='none'});return S.offline?[]:u.length?u:n}
+function ticked(){return P.filter(function(p){return S.sel[p.id]&&can(p)})}
+var ARW='<svg viewBox="0 0 18 9"><path d="M0 4.5H16M12.5 1 16.3 4.5 12.5 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+function statusHTML(p){var b=S.busy[p.id],s=state(p),c=ST[s];
+ if(b)return '<div class="pg"><i style="width:'+b[1]+'%"></i></div>'+b[0];
+ if(S.msg[p.id])return '<span class="dot" style="color:var(--good)"></span><span style="color:var(--good)">'+esc(S.msg[p.id])+'</span>';
+ var v=s==='update'?p.inst+ARW+'<b>'+p.latest+'</b>':s==='ok'?p.inst:s==='norel'?'':p.latest;
+ return '<span class="dot" style="color:var('+c[0]+')"></span><span style="color:var('+c[0]+')">'+c[1]+'</span><span class="v">'+v+'</span>'}
+function rowHTML(p){var s=state(p),b=!!S.busy[p.id],on=can(p)&&!b&&!S.working,a=' data-arg="'+p.id+'"',none=s==='norel';
+ return '<div class="row glass" data-id="'+p.id+'">'+(none?'':'<button class="cb'+(S.sel[p.id]?' on':'')+'" data-act="tick"'+a+(on?'':' disabled')+' aria-label="Select '+esc(p.name)+'" data-tip="Tick to include this product in the batch button above the list."></button>')+
+ '<div class="th">'+(p.img?'<img class="bk" alt="" src="'+p.img+'"><img class="fr" alt="'+esc(p.name)+' window" src="'+p.img+'">':'')+'</div>'+
+ '<div class="tx"><div class="nm">'+esc(p.name)+'<i>'+p.kind+'</i></div><div class="ab">'+esc(p.about)+'</div><div class="st">'+statusHTML(p)+'</div>'+(p.news?'<div class="nw"><b>New</b> &nbsp;'+esc(p.news)+'</div>':'')+
+ '<div class="mt">'+(none?'Nothing to install yet. The project page shows what it will be.':[p.date,p.size,p.how,p.test?'test build':''].filter(Boolean).join(' &nbsp;&middot;&nbsp; '))+'</div></div>'+
+ '<div class="bt">'+(none?'':'<button class="b'+(on&&s!=='unknown'?' pri':'')+'" data-act="one"'+a+(on?'':' disabled')+' data-tip="Download, verify the SHA256 checksums, then install '+p.latest+'. Installers are not code-signed: Windows or macOS may show a warning. Nothing is installed until you click.">'+word(p)+'</button><button class="b" data-act="log"'+a+' data-tip="Read the release notes for every version newer than the one you have.">Changelog</button>')+
+ '<button class="b" data-tip="Open the project page in your browser." data-act="web" data-arg="'+p.id+'">GitHub</button>'+(S.prev[p.id]?'<button class="b" data-act="back"'+a+' data-tip="Put back version '+S.prev[p.id]+', the one that was installed before the last update. The newer one is removed.">Roll back</button>':'')+'</div></div>'}
+function draw(top){hide();var L=shown(),nu=P.filter(function(p){return state(p)==='update'}).length,ni=P.filter(function(p){return inTab(p,'installed')}).length,l=$('#list'),y=l.scrollTop;
+ $('#tabs').innerHTML=TABS.map(function(t){var n=P.filter(function(p){return t[0]==='updates'?state(p)==='update':inTab(p,t[0])}).length;return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-act="tab" data-arg="'+t[0]+'" data-tip="'+t[2]+'">'+t[1]+'<em>'+n+'</em></button>'}).join('');
+ l.innerHTML=L.length?L.map(rowHTML).join(''):'<div class="empty">'+CAT+(S.q?'Nothing matches your search.':{updates:'Everything is up to date.',installed:'Nothing is installed yet.',none:'Everything is installed.'}[S.tab]||'Nothing here.')+(S.tab==='updates'&&!S.q?'<br><button class="b pri" data-act="tab" data-arg="all">Browse all products</button>':'')+'</div>';l.scrollTop=top?0:y;
+ var h,s;if(S.working){h='Updating '+Math.min(S.done+1,S.total)+' of '+S.total;s=by(S.queue[0]).name+'. You can keep browsing.'}
+ else{h=S.checking?'Checking GitHub...':nu?pl(nu,'update')+' ready':'Everything is up to date';s=S.note||(S.when?(S.offline?'Last checked ':'Checked at ')+S.when+'. ':'')+pl(P.length,'product')+', '+ni+' installed.'}
+ $('#msg').innerHTML='<b'+(nu&&!S.working&&!S.checking?' class="up"':'')+'>'+h+'</b><span>'+esc(s)+'</span>';
+ $('#allbar').style.width=S.working?100*S.done/S.total+'%':0;
+ var t=ticked(),k=pick(L),un=t.filter(function(p){return state(p)!=='none'}).length,bs=$('#bSel'),ba=$('#bAll');
+ bs.hidden=!t.length&&!S.working;bs.dataset.act=S.working?'stop':'sel';bs.textContent=S.working?'Stop after this one':(un===t.length?'Update ':un?'Apply ':'Install ')+t.length+' selected';bs.disabled=S.stop;
+ ba.textContent=(k.length&&state(k[0])==='none'?'Install all ':'Update all ')+'('+k.length+')';ba.disabled=!k.length||S.working||!!S.checking;ba.className='b'+(ba.disabled?'':' pri');
+ ba.dataset.tip=k.length&&state(k[0])==='none'?'Install every product shown that is not installed yet.':'Update every product that has a newer version. Products with an unknown installed version are left alone.';
+ $('#bCheck').textContent=S.checking?'Checking...':'Check for updates';$('#bCheck').disabled=S.working||!!S.checking;$('#qx').hidden=!S.q;
+ $('#bars').innerHTML=(S.self?'<div class="bar self glass"><span>Update the updater first: Studio 87 Gear Updater '+NEXT+' is available (this is '+APP+').</span><button class="b pri" data-act="self" data-tip="Download the newer Studio 87 Gear Updater, check its SHA256, then hand over to its installer. Nothing is replaced until the check passes.">Update the updater</button></div>':'')+(S.offline?'<div class="bar off glass"><span>Offline, showing the saved list from 2026-12-23 14:05.</span></div>':'');
+ $('#stage').style.setProperty('--nb',S.self+S.offline)}
+function clock(){return new Date().toTimeString().slice(0,5)}
+function check(){if(S.checking||S.working)return;S.note='';S.msg={};S.checking=1;draw();setTimeout(function(){S.checking=0;S.when=clock();draw()},1100)}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function live(id){var e=$('.row[data-id="'+id+'"] .st');if(e)e.innerHTML=statusHTML(by(id))}
+async function run(list){if(S.working||!list.length)return;S.queue=list.map(function(p){return p.id});S.total=list.length;S.done=0;S.working=true;S.stop=false;S.results=[];S.note='';
+ list.forEach(function(p){S.busy[p.id]=['Waiting...',0];S.sel[p.id]=false});draw();
+ while(S.queue.length){var p=by(S.queue[0]),v=/none/.test(state(p))?'Installing':'Updating';
+  for(var i=0;i<=100;i+=5){S.busy[p.id]=['Downloading '+i+'%',i];live(p.id);await wait(45)}
+  S.busy[p.id]=['Verifying SHA256',100];live(p.id);await wait(550);S.busy[p.id]=[v+'...',100];live(p.id);await wait(650);
+  if(S.fail&&S.done===1)S.results.push([p.id,0,'Refused: the download was interrupted three times. The part that was downloaded is kept.']);
+  else{if(p.inst&&p.inst!=='?'){S.prev[p.id]=p.inst;S.kept+=9}p.inst=p.latest;S.msg[p.id]=(v==='Installing'?'Installed ':'Updated to ')+p.latest+', SHA256 verified';S.results.push([p.id,1,(v==='Installing'?'Installed ':'Updated to ')+p.latest+', SHA256 verified.'+(S.prev[p.id]?' The previous version is kept for Roll back.':'')])}
+  delete S.busy[p.id];S.queue.shift();S.done++;if(S.stop){S.queue.forEach(function(q){delete S.busy[q];S.results.push([q,0,'Stopped before it started.'])});S.queue=[]}if(S.queue.length)draw()}
+ S.working=S.stop=false;var ok=S.results.filter(function(r){return r[1]}).length;S.note=ok+' of '+S.total+' done at '+clock()+'. Presets were not touched.';draw();if(S.total>1)panel('results')}
+
+function seg(k,o,tip){return '<div class="seg">'+o.map(function(a){return '<button class="'+(S[k]===a[0]?'on':'')+'" data-act="set" data-arg="'+k+':'+a[0]+'" data-tip="'+esc(a[2]||tip||'')+'">'+a[1]+'</button>'}).join('')+'</div>'}
+function set(t,d,c){return '<div class="set"><div><b>'+t+'</b><span>'+d+'</span></div>'+c+'</div>'}
+function sw(k,tip){return '<button class="tog'+(S[k]?' on':'')+'" role="switch" aria-checked="'+!!S[k]+'" data-act="flip" data-arg="'+k+'" data-tip="'+tip+'"></button>'}
+function foot(l,r){return '<div class="pb">'+l+'<span class="sp"></span>'+r+'</div>'}
+function btn(t,a,g,pri,tip){return '<button class="b'+(pri?' pri':'')+'" data-act="'+a+'" data-arg="'+(g||'')+'"'+(tip?' data-tip="'+esc(tip)+'"':'')+'>'+t+'</button>'}
+function panel(k,a){var h='',w=720,done=btn('Done','close','',1);
+ if(k==='settings')h='<h3>Settings</h3><div class="sub">Saved on this computer only.</div>'+
+  set('Look','Changes every colour at once.',seg('look',[['navy','Neon Navy'],['soda','Purple Soda Pop'],['purr','PurrOne']]))+
+  set('Large text','Bigger descriptions and notes.',sw('large','Makes the reading text bigger. The window keeps its size.'))+
+  set('Hover bubbles','Short help after a second on a button.',sw('bub','Switch the info bubbles on or off.'))+
+  (LINUX?set('Linux plugins go to',{auto:'Flatpak extension if one is installed, otherwise ~/.vst3.',native:'Always ~/.vst3, for DAWs that are not Flatpaks.',flatpak:'Always the Flatpak extension, for Flatpak DAWs.'}[S.route],seg('route',[['auto','Automatic'],['native','VST3 folder'],['flatpak','Flatpak DAW']])):
+  set('Install for',S.mode==='all'?'One administrator prompt per batch, never one per plugin.':'Your own plugin folder. No administrator prompt, ever.',seg('mode',[['all','All users'],['me','Just for me']])))+
+  set('GitHub account',S.signed?'Signed in. The hourly limit is 5000 requests.':'Optional. Raises the hourly limit from 60 to 5000 requests.',btn(S.signed?'Sign out':'Sign in','flip','signed',0,'No permissions are requested.'))+
+  set('Keep sign in',S.store==='auto'?'In the system keychain, or a file only you can read.':'In memory only, gone when the app closes.',seg('store',[['auto','On this computer'],['session','This session only']]))+
+  set('Saved list','For offline use: list and pictures, at most 60 MB.',btn('Clear '+S.cache+' MB','zero','cache',0,'Plugins and settings are not touched. The next check downloads the list again.'))+
+  set('Previous versions','Kept for Roll back, at most 600 MB.',btn('Clear '+S.kept+' MB','zero','kept',0,'Installed plugins are not touched.'))+foot('',done);
+ if(k==='about')h='<h3>Studio 87 Gear Updater</h3><div class="sub">Version '+APP+', free and open source (AGPL-3.0-or-later)</div><p>Shows every Studio 87 plugin and app, tells you which have a newer version on GitHub, and updates one, several or all of them.</p><p>It collects nothing: no telemetry, no account, no background checks. It reads public release data when you open it or click Check for updates, and downloads a release only when you ask.</p><p>Every download is checked against its SHA256 before it is used, and refused if it does not match. The last version of each plugin is kept, so Roll back works.</p><p>The installers are not code-signed: Windows may say "unknown publisher", macOS may need Privacy and Security, Open Anyway. Your presets are never touched.</p>'+foot(btn('Ko-fi (optional tip)','none','',0,'Opens the Studio 87 Ko-fi page in your browser. Nothing is locked behind it.')+btn('GitHub','none','',0,'Open the project page of this updater.'),done);
+ if(k==='log'){var p=by(a);h='<h3>'+esc(p.name)+' changelog</h3><div class="sub">'+(p.inst&&p.inst!=='?'?'Installed '+p.inst:'Not installed')+', latest '+p.latest+'</div><div class="log" id="scr">'+p.notes.map(function(n){return '<h4>'+esc(n[0])+' &nbsp;<span style="color:var(--dim);font-weight:500;font-size:16px">'+n[1]+'</span></h4>'+esc(n[2]||'No release notes.')}).join('<hr>')+'</div>'+foot(btn('Page up','page',-1)+btn('Page down','page',1),btn('Open on GitHub','none','',0,'Open this release in your browser.')+done)}
+ if(k==='confirm'){S.ask=a;var up=a.filter(function(p){return state(p)!=='none'}).length,vb=up===a.length?'Update':up?'Apply':'Install';h='<h3>'+vb+' '+pl(a.length,'product')+'?</h3><div class="sub">Each one is downloaded, checked, then installed. A failed check stops only that product.</div><p style="color:var(--text)">'+a.slice(0,12).map(function(p){return esc(p.name)+' '+p.latest}).join(', ')+(a.length>12?' and '+(a.length-12)+' more':'')+'</p><p class="w">The installers are not code-signed, so Windows or macOS may show an "unknown publisher" warning. The code is open on GitHub and the checksum is verified here. Your presets are never touched.</p>'+foot('',btn('Cancel','close')+btn(vb+' '+a.length,'go','',1))}
+ if(k==='results'){var bad=S.results.filter(function(r){return !r[1]});h='<h3>Results</h3><div class="sub">'+(S.results.length-bad.length)+' done'+(bad.length?', '+bad.length+' did not finish':'')+'.</div><div class="log" style="height:340px">'+S.results.map(function(r){return '<b class="'+(r[1]?'ok':'bad')+'">'+(r[1]?'Done':'Failed')+'</b> &nbsp;<b style="color:var(--text)">'+esc(by(r[0]).name)+'</b>\n'+r[2]}).join('<hr>')+'</div>'+foot('',(bad.length?btn('Retry failed ('+bad.length+')','retry','',0,'Run only the products that did not finish again.'):'')+done)}
+ if(k==='hello')w=600,h='<h3>Welcome</h3><div class="sub">Two things to know before the first update.</div><p>'+(LINUX?'Linux never needs administrator rights: plugins go to ~/.vst3 or a user-level Flatpak.':'The app starts as a normal user. When you install for all users it asks for administrator rights once for the whole batch, never once per plugin. Choose Just for me in Settings and it never asks.')+'</p><p>Nothing is installed without your click, and every download is checked against its SHA256.</p>'+foot('',btn('Open Settings','panel','settings')+btn('Got it','close','',1));
+ var e=$('#panel');e.style.width=w+'px';e.innerHTML=h;$('#ovl').hidden=false;stage.classList.add('mod');hide()}
+function close(){$('#ovl').hidden=true;stage.classList.remove('mod');hide()}
+
+var tm,tg;function hide(){clearTimeout(tm);tg=null;$('#bub').hidden=true}
+function bubble(el){if(!S.bub||!el.isConnected||!el.dataset.tip)return;var b=$('#bub'),s=$('#stage').getBoundingClientRect(),r=el.getBoundingClientRect(),z=S.z;b.textContent=el.dataset.tip;b.hidden=false;var x=(r.left-s.left)/z,y=(r.bottom-s.top)/z+6;if(y+b.offsetHeight>H-8)y=(r.top-s.top)/z-b.offsetHeight-6;b.style.left=Math.max(42,Math.min(W-42-b.offsetWidth,x))+'px';b.style.top=y+'px'}
+var stage=$('#stage');
+stage.addEventListener('mouseover',function(e){var t=e.target.closest('[data-tip]');if(t===tg)return;hide();if(t){tg=t;tm=setTimeout(function(){bubble(t)},1000)}});
+stage.addEventListener('mouseleave',hide);stage.addEventListener('pointerdown',hide);$('#list').addEventListener('scroll',hide);
+stage.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(e.target.id==='ovl')return close();if(!t||t.disabled)return;var g=t.dataset.arg,p;
+ switch(t.dataset.act){
+ case 'check':check();break;case 'panel':panel(g);break;case 'close':close();break;
+ case 'tab':S.tab=g;draw(1);break;case 'clear':S.q=$('#q').value='';draw(1);$('#q').focus();break;
+ case 'tick':S.sel[g]=!S.sel[g];draw();break;case 'one':run([by(g)]);break;
+ case 'sel':panel('confirm',ticked());break;case 'all':var k=pick(shown());k.length===1?run(k):panel('confirm',k);break;
+ case 'go':close();run(S.ask);break;case 'stop':S.stop=true;draw();break;case 'retry':close();S.fail=false;run(S.results.filter(function(r){return !r[1]}).map(function(r){return by(r[0])}));break;
+ case 'log':panel('log',g);break;case 'page':var c=$('#scr');c.scrollTop+=g*(c.clientHeight-24);break;
+ case 'back':p=by(g);p.inst=S.prev[g];delete S.prev[g];delete S.msg[g];S.kept=Math.max(0,S.kept-9);S.note='Rolled back '+p.name+' to '+p.inst+'.';draw();break;
+ case 'self':S.self=false;S.note='The updater is verified and hands over to its installer.';draw();break;
+ case 'set':g=g.split(':');S[g[0]]=g[1];look();panel('settings');break;case 'flip':S[g]=!S[g];look();panel('settings');break;
+ case 'zero':S[g]=0;if(g==='kept')S.prev={};draw();panel('settings');break;
+ case 'zoom':size(S.z+g*.1,1);break;case 'fit':reset();break}});
+$('#q').addEventListener('input',function(e){S.q=e.target.value;draw(1)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('#ovl').hidden)close();else if(S.q){S.q=$('#q').value='';draw(1)}}
+ if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();$('#q').focus()}});
+function look(){$('#frame').dataset.look=S.look;stage.classList.toggle('large',S.large)}
+
+/* size: corners scale everything, sides change only the width or the height, double click on the wood resets */
+var DW=1047,DH=1150,W=DW,H=DH;
+function size(z,hand){S.z=z=Math.max(.3,Math.min(2,z));if(hand)S.hand=1;var f=$('#frame').style;stage.style.setProperty('--W',W+'px');stage.style.setProperty('--H',H+'px');f.width=Math.round(W*z)+'px';f.height=Math.round(H*z)+'px';stage.style.transform='scale('+z+')';$('#pct').textContent=Math.round(z*100)+'%';hide()}
+function fit(){return Math.min(1,($('#wrap').clientWidth-16)/DW,Math.max(.5,(innerHeight-32)/DH))}
+function reset(){W=DW;H=DH;S.hand=0;size(fit())}
+document.querySelectorAll('.cheek').forEach(function(c){c.addEventListener('dblclick',reset)});
+document.querySelectorAll('.h').forEach(function(h){h.addEventListener('pointerdown',function(e){e.preventDefault();h.setPointerCapture(e.pointerId);
+ var d=h.dataset.d,x=e.clientX,y=e.clientY,z=S.z,w0=W,h0=H,ux=/e/.test(d)-/w/.test(d),uy=/s/.test(d)-/n/.test(d);
+ function mv(v){var dx=(v.clientX-x)*2*ux,dy=(v.clientY-y)*uy;if(d.length>1){var a=dx/z/w0,b=dy/z/h0;size(z*(1+(Math.abs(a)>Math.abs(b)?a:b)),1)}else{if(ux)W=Math.round(Math.max(960,Math.min(1500,w0+dx/z)));if(uy)H=Math.round(Math.max(760,Math.min(1500,h0+dy/z)));size(z,1)}}
+ function up(){h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)}
+ h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)})});
+addEventListener('resize',function(){size(S.hand?S.z:fit())});
+var hs=location.hash;S.offline=/offline/.test(hs);S.self=/newer/.test(hs);S.fail=/fail/.test(hs);
+look();size(fit());check();if(!/quiet/.test(hs))setTimeout(function(){panel('hello')},500);
+})();
+</script>

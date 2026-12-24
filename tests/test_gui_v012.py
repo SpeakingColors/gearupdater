@@ -207,16 +207,14 @@ class GuiV012(unittest.TestCase):
         self.app.processEvents()
         from studio87_updater.gui.widgets import Btn
         texts = [b.text() for b in root.overlay.holder.findChildren(Btn)]
-        self.assertTrue(any(t.startswith("Clear (") for t in texts))
-        self.assertEqual(sum(1 for t in texts if t.startswith("Clear (")), 2, "one for the saved list, one for kept previous versions")
+        self.assertEqual(sum(1 for t in texts if t.startswith("Clear ")), 2, "one for the saved list, one for kept previous versions")
         self.assertIn("This session only", texts)
-        self.assertTrue(any("Signed in" in i[0] or "Not signed in" in i[0] for i in root.overlay._infos))
+        self.assertIn("GitHub account", [t for t, _, _ in root.overlay.sets])
         self.assertFalse(root.overlay.grab().isNull())
         self.svc.backups.base.mkdir(parents=True, exist_ok=True)
         (self.svc.backups.base / "junk").write_bytes(b"x" * 10)
-        clears = [b for b in root.overlay.holder.findChildren(Btn) if b.text().startswith("Clear (")]
-        for b in clears:
-            b.click()                                   # both clear buttons work and the overlay is rebuilt
+        for i in range(2):                              # both clear buttons work and the panel is shown again
+            [b for b in root.overlay.holder.findChildren(Btn) if b.text().startswith("Clear ")][i].click()
             self.app.processEvents()
         self.assertEqual(self.svc.backups.total_size(), 0)
         self.assertEqual(self.svc.caches.size(), 0)
@@ -261,17 +259,106 @@ class GuiV012(unittest.TestCase):
             root.start_self_update()
             self.assertTrue(self.pump(lambda: getattr(root, "overlay", None) is not None, 10))
             self.assertIn("9.9.9", root.overlay.sub)
-            self.assertIn("flatpak install --user", " ".join(root.overlay.lines))
+            self.assertIn("flatpak install --user", str(root.overlay.lines))
             self.assertFalse(root.self_busy)
         finally:
             SU.prepare = real
 
-    def test_footer_text_has_the_version(self):
-        self.make()
+    def test_about_shows_the_version_and_there_is_no_footer(self):
         from studio87_updater import __version__
-        src = (ROOT / "studio87_updater" / "gui" / "app.py").read_text()
-        self.assertIn('"Studio 87 Gear Updater v%s" % __version__', src)
-        self.assertTrue(__version__)
+        self.make()
+        root = self.open_and_check()
+        root.show_about()
+        self.assertIn(__version__, root.overlay.sub)
+        self.assertEqual(root.scroll.geometry().bottom() + 1, root.H, "the list runs to the bottom of the window")
+
+    # ---- v0.2.0 ----------------------------------------------------------
+    def test_every_panel_fits_the_smallest_window_in_every_look_and_text_size(self):
+        self.make(staged={"Hairball": "0.1.0"})
+        root = self.open_and_check()
+        ups = [r for r in root.rows if r.can_install]
+        for system in ("linux", "windows", "macos"):
+            self.svc.system = system
+            for large in (False, True):
+                self.svc.settings.set("large_text", large)
+                for look in ("navy", "soda", "purr"):
+                    root.set_look(look)
+                    self.win.apply(960, 760, 1.0)
+                    self.svc.settings.set("mode_seen", False)
+                    for show in (root.show_settings, root.show_about, lambda: root.show_confirm(ups * 3), lambda: root.show_changelog(ups[0]), lambda: (root.close_overlay(), root.show_first_run())):
+                        show()
+                        c = root.overlay.card
+                        self.assertTrue(c.top() >= 0 and c.bottom() < root.H and c.left() > root.CHEEK, (root.overlay.title, c))
+                        for b in root.overlay.left + root.overlay.right:
+                            self.assertTrue(0 <= b.x() and b.geometry().right() < root.overlay.w, b.text())
+                    root.close_overlay()
+        self.svc.system = "linux"
+
+    def test_header_summary_and_tabs_never_overlap(self):
+        self.make(staged={"Hairball": "0.1.0"})
+        root = self.open_and_check()
+        root.toggle_select(next(r for r in root.rows if r.can_install), True)
+        for w in (960, 1047, 1500):
+            self.win.apply(w, 900, 1.0)
+            line = [root.b_zoom_out, root.b_zoom_fit, root.b_zoom_in, root.b_check, root.b_set, root.b_about]
+            for group in (line, [root.search, root.b_sel, root.b_all], list(root.tabs.values())):
+                for a, b in zip(group, group[1:]):
+                    self.assertLessEqual(a.geometry().right(), b.x(), (w, b))
+                self.assertLessEqual(group[-1].geometry().right(), w - 46)
+            self.assertGreater(root.head_w, 200)
+            self.assertGreater(root.zoom_box.x(), 46 + 60 + 160, "the title keeps its place")
+            for b in root.tabs.values():
+                self.assertGreaterEqual(b.width(), b.natural(4), b.text())
+
+    def test_keys_scroll_find_and_close(self):
+        self.make()
+        root = self.open_and_check()
+        root.set_tab("all")
+        bar = root.scroll.verticalScrollBar()
+        root.key("pgdn")
+        self.assertGreater(bar.value(), 400)
+        root.key("end")
+        self.assertEqual(bar.value(), bar.maximum())
+        root.key("home")
+        self.assertEqual(bar.value(), 0)
+        root.show_settings()
+        root.key("pgdn")                                # nothing to scroll in there: no error, the list stays
+        self.assertEqual(bar.value(), 0)
+        root.key("escape")
+        self.assertIsNone(root.overlay)
+        root.search.setText("hair")
+        self.assertTrue(root.b_clear.isVisibleTo(root))
+        root.key("escape")
+        self.assertEqual(root.search.text(), "")
+
+    def test_names_and_messages_in_results_are_text_not_html(self):
+        from studio87_updater.batch import ItemResult
+        self.make()
+        root = self.open_and_check()
+        root.last_results = [ItemResult("x", "A<b>", False, "Refused: <img src=x> & co")]
+        root.show_results()
+        self.assertIn("Refused: <img src=x> & co", root.overlay.browser.toPlainText())
+
+    def test_large_text_grows_the_description(self):
+        self.make()
+        root = self.open_and_check()
+        from studio87_updater.gui.theme import THEME
+        self.svc.settings.set("large_text", True)
+        root.apply_look()
+        self.assertEqual(THEME.up, 2)
+        self.assertFalse(self.win.grab().isNull())
+        self.svc.settings.set("large_text", False)
+        root.apply_look()
+        self.assertEqual(THEME.up, 0)
+
+    def test_the_wood_and_the_cat_are_the_suite_ones(self):
+        gui = "".join(f.read_text() for f in (ROOT / "studio87_updater" / "gui").glob("*.py"))
+        for old in ("3d2210", "FF7BB1", "7b4a26"):
+            self.assertNotIn(old, gui)
+        assets = ROOT / "studio87_updater" / "assets"
+        self.assertIn('viewBox="-232 -22 464 440"', (assets / "cat-head.svg").read_text())
+        for side in ("left", "right"):
+            self.assertGreater((assets / ("wood-%s.jpg" % side)).stat().st_size, 20000)
 
 
 if __name__ == "__main__":

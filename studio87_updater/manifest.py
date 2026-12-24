@@ -33,6 +33,7 @@ class Product:
     discovered: bool = False                         # found on GitHub, not in products.json
     owner: str = "SpeakingColors"
     category: str = ""                               # fx | synth | controller | apps ; empty = from kind
+    about: str = ""                                  # one plain line: what it is
 
     @property
     def cat(self):
@@ -43,6 +44,13 @@ class Product:
     @property
     def kind_label(self):
         return KINDS.get(self.kind, KINDS["unknown"])
+
+    @property
+    def tag(self):
+        """The short label beside the name."""
+        if self.kind == "vst3":
+            return "SYNTH" if self.cat == "synth" else "FX"
+        return {"controller": "CONTROLLER", "logue": "LOGUE UNIT", "app": "APP"}.get(self.kind, "PROJECT")
 
     def method(self, system):
         return self.install.get(system, "none")
@@ -112,7 +120,7 @@ def parse_manifest(data):
         _validate_install(repo, install)
         products.append(Product(repo=repo, name=name, kind=kind, install=install,
                                 detect=dict(raw.get("detect", {})), branch=raw.get("branch", "main"), owner=owner,
-                                category=raw.get("category", "")))
+                                category=raw.get("category", ""), about=" ".join(str(raw.get("about") or "").split())[:140]))
     return Manifest(owner=owner, products=products, ignore=[r.lower() for r in data.get("ignore", [])],
                     renamed={str(k): str(v) for k, v in (data.get("renamed") or {}).items()})
 

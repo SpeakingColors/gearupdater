@@ -1,0 +1,5 @@
+The Studio 87 cat head (in the window, the icon, the pictures and the web page) is original artwork by Studio 87.
+Copyright Studio 87, all rights reserved. It is not covered by the AGPL licence of the code.
+You may pass on unmodified copies of Studio 87 Gear Updater with it. If you publish a changed version, please replace the logo with your own.
+
+Files: studio87_updater/assets/cat-head.svg, icon.svg, icon.png, icon.ico, icon.icns, and the pictures in docs/.

@@ -129,8 +129,7 @@ class GuiSmoke(unittest.TestCase):
         self.assertLess(self.A.fit_scale((1366, 768)), 0.7)
         win.zoom(0.1)
         self.assertAlmostEqual(win.s, win.s_fit + 0.1)
-        root.b_zoom_100.click()
-        self.assertEqual(win.s, 1.0)
+        self.assertEqual(root.b_zoom_fit.text(), "%d%%" % round(win.s * 100))
         root.b_zoom_fit.click()
         self.assertEqual(win.s, win.s_fit)
 
@@ -138,18 +137,24 @@ class GuiSmoke(unittest.TestCase):
         self.make(staged={"Hairball": "0.1.0"})
         root = self.open_and_check()
         root.set_tab("all")
-        self.assertEqual((self.A.THUMB_W, self.A.THUMB_H), (310, 162))
-        n1 = len(root.view_rows)
+        from studio87_updater.gui.row import THUMB
+        self.assertEqual((THUMB.width(), THUMB.height()), (310, 154))
         root.win.apply(1500, 1500, 1.0)
         rw = root.allrows[0]
-        self.assertEqual(rw.W, 1500 - 88 - 14)
-        self.assertEqual(rw.H, 172)
+        self.assertEqual((rw.width(), rw.height()), (1500 - 92, 172))
         from PySide6.QtGui import QFontMetrics
-        fm = QFontMetrics(self.A.font(px=17))
-        lines = self.A.wrap_lines("word " * 200, fm, 400, 2)
+        from studio87_updater.gui.widgets import balanced, wrap_lines
+        fm = QFontMetrics(self.A.font(17))
+        lines = wrap_lines("word " * 200, fm, 400, 2)
         self.assertEqual(len(lines), 2)
-        self.assertTrue(lines[1].endswith("\u2026") or lines[1].endswith("..."))
-        self.assertEqual(len(self.A.wrap_lines("short text", fm, 400, 2)), 1)
+        self.assertTrue(lines[1].endswith("\u2026"))
+        self.assertEqual(wrap_lines("short text", fm, 400, 2), ["short text"])
+        self.assertEqual("".join(wrap_lines("x" * 300, fm, 200)), "x" * 300, "a long path is cut into lines, nothing is lost")
+        a, b = balanced("Six operator synth where every operator has twelve modes, from FM to filter.", fm, 427)
+        self.assertGreater(fm.horizontalAdvance(b), 150, "no lonely word on the second line")
+        for p in self.svc.products:
+            self.assertTrue(p.about, p.repo)
+            self.assertLessEqual(len(wrap_lines(p.about, fm, 1047 - 92 - 374 - 154)), 2, p.repo)
 
     def test_no_scrollbars_anywhere_in_main_view(self):
         win = self.make()

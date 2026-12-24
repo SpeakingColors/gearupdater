@@ -19,7 +19,6 @@ from . import backup as B
 from . import checksum as C
 from . import elevation as EL
 from . import installed as I
-from . import version as V
 from .github import HttpError, Offline
 
 

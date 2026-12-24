@@ -784,11 +784,11 @@ class SelfUpdateTests(T):
         for must in ('d="Studio87-Gear-Updater-$tag"', 'mkdir -p "$d/windows" "$d/macos" "$d/linux"', "SHA256SUMS", "outer/SHA256SUMS"):
             self.assertIn(must, wf)
 
-    def test_version_is_in_every_footer_text(self):
+    def test_about_shows_the_real_version(self):
         root = Path(__file__).resolve().parents[1]
         from studio87_updater import __version__
-        app = (root / "studio87_updater/gui/app.py").read_text()
-        self.assertIn('"Studio 87 Gear Updater v%s" % __version__', app)
+        panels = (root / "studio87_updater/gui/panels.py").read_text()
+        self.assertIn('"Version %s, free and open source (AGPL-3.0-or-later)" % __version__', panels)
         self.assertRegex(__version__, r"^\d+\.\d+\.\d+$")
 
 

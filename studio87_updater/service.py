@@ -1,6 +1,5 @@
 """Glue between the pure core and the GUI/CLI. No Qt in here."""
 import json
-import os
 import time
 from pathlib import Path
 
@@ -18,7 +17,7 @@ from .github import GitHubClient, Offline, RateLimited, UrlLibTransport, RAW
 from .install import Installer
 from .auth import Auth, AutoStore, FileStore, KeyringStore
 
-DEFAULT_SETTINGS = {"theme": "purr", "bubbles": True, "linux_target": "auto", "zoom_note_seen": False, "view": "scroll", "tab": "all", "install_mode": "", "mode_seen": False, "token_storage": "auto"}
+DEFAULT_SETTINGS = {"theme": "purr", "bubbles": True, "linux_target": "auto", "large_text": False, "install_mode": "", "mode_seen": False, "token_storage": "auto"}
 THEMES = ("navy", "soda", "purr")
 
 
@@ -35,10 +34,6 @@ class Settings:
                         self.data[k] = d[k]
         except (OSError, ValueError):
             pass
-        if self.data["view"] not in ("pages", "scroll"):
-            self.data["view"] = "scroll"
-        if self.data["tab"] not in ("all", "fx", "synth", "controller", "apps", "installed", "notinstalled", "updates"):
-            self.data["tab"] = "all"
         if self.data["theme"] not in THEMES:
             self.data["theme"] = "purr"
         if self.data["install_mode"] not in ("", "all-users", "just-me"):
@@ -155,6 +150,9 @@ class Service:
             return
         if m.owner != self.manifest.owner or not m.products:
             return
+        built_in = {p.repo: p.about for p in self.manifest.products}
+        for p in m.products:
+            p.about = p.about or built_in.get(p.repo, "")
         self.manifest = m
         self.products = list(m.products)
         self.record.apply_renames(m.renamed)
@@ -242,6 +240,18 @@ class Service:
         except OSError:
             pass
         return sorted(rows, key=MD.sort_key), notice
+
+    def has_picture(self, row):
+        """Is it worth asking for a screenshot? Products without a release have one when the catalog says so."""
+        p = row.product
+        return bool(p.checks_releases and row.latest) or (self.catalog is not None and self.catalog.has_thumb(p.repo))
+
+    def short_path(self, path):
+        """A path for the screen, with ~ for the home folder."""
+        try:
+            return str(Path("~") / Path(path).relative_to(self._home))
+        except ValueError:
+            return str(path)
 
     def _get(self, url, use_network):
         try:
