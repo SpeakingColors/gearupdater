@@ -5,6 +5,7 @@ One zip: the Linux Flatpak, the Windows installer (.exe), the macOS package (.pk
 New in 0.2.0
 - A new window: glass panels over soft light, walnut wood sides and the new Studio 87 cat head. Text is now sharp at every size.
 - The top says how many updates are ready and shows the progress. Every product says what it is and what is new.
+- Safer: an independent review found and fixed weak spots in the administrator step, the downloads and the uninstaller (see CHANGELOG.md).
 - Large text in Settings, keyboard control, and Settings that explain themselves.
 - SupurrSaw downloads the zip for your system. Before, every system got the Linux zip.
 - MultiPaw Compressor, ClawShaper and Purrrstressor install by themselves on Linux instead of only opening the folder, and Hairball and JPurrr-8000 are no longer refused there.

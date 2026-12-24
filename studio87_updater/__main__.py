@@ -2,10 +2,11 @@
    python3 -m studio87_updater --list              prints the list in the terminal (same checks, no GUI)
    python3 -m studio87_updater studio87://open     opens the window (see docs/plugin-link.md); the same link form is what the
                                                    operating system hands over when a plugin's About page opens the updater
-   --elevated-run <job file>                       internal: the one administrator helper of a batch (see elevation.py)"""
+   --elevated-run <job> <sha256>                     internal: the one administrator helper of a batch (see elevation.py)"""
 import sys
 
 from . import APP_NAME, __version__
+from . import link as LK
 from .model import STATUS_TEXT
 from .service import Service
 
@@ -24,6 +25,9 @@ def cli_list():
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    link = LK.find_in_argv(argv)
+    if link:                    # Windows pastes the link text into the command line, so a quote in a link could add options: ignore them all
+        argv = [link]
     if "--version" in argv:
         print("%s %s" % (APP_NAME, __version__))
         return 0

@@ -8,7 +8,11 @@ from PySide6.QtNetwork import QLocalServer, QLocalSocket
 
 def server_name():
     who = os.environ.get("USERNAME") or os.environ.get("USER") or "user"
-    return "studio87-gearupdater-" + hashlib.sha1(who.encode()).hexdigest()[:12]
+    name = "studio87-gearupdater-" + hashlib.sha1(who.encode()).hexdigest()[:12]
+    run = os.environ.get("XDG_RUNTIME_DIR")
+    app = os.environ.get("FLATPAK_ID")                      # inside a Flatpak only this folder is shared between two starts
+    folder = os.path.join(run, "app", app) if run and app else run
+    return os.path.join(folder, name) if folder and os.path.isdir(folder) else name      # Linux: a folder only this account can use
 
 
 def send(message, name=None, timeout=800):
@@ -31,6 +35,7 @@ class Receiver(QObject):
         super().__init__(parent)
         self.name = name or server_name()
         self.server = QLocalServer(self)
+        self.server.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)      # only this account may connect
         QLocalServer.removeServer(self.name)           # a stale socket from a crash
         self.ok = self.server.listen(self.name)
         self.server.newConnection.connect(self._new)

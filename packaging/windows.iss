@@ -59,7 +59,8 @@ Filename: "{app}\Studio87GearUpdater.exe"; Description: "Start Studio 87 Gear Up
 Filename: "{app}\Studio87GearUpdater.exe"; Flags: nowait skipifnotsilent runasoriginaluser
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{app}"
+; the uninstaller already removes every file it installed. Never wipe {app} as a whole: it can be a folder you chose that holds other files
+Type: dirifempty; Name: "{app}"
 
 [Code]
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

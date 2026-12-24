@@ -104,7 +104,7 @@ class RowWidget(QWidget):
         r = self.row
         if r is None:
             return
-        idle = self.busy is None and not self.ui.installing
+        idle = self.busy is None and not self.ui.installing and not self.ui.self_busy
         self.b_main.setText("Up to date" if r.status == MD.CURRENT else
                             r.action_label if r.status in (MD.UPDATE, MD.NOT_INSTALLED, MD.UNKNOWN_INSTALL) else "Unavailable")
         self.b_main.kind = "primary" if r.status in (MD.UPDATE, MD.NOT_INSTALLED) else "normal"

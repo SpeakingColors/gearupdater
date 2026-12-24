@@ -3,13 +3,16 @@
 The updater itself ALWAYS starts as a normal user (no administrator manifest, no relaunch at start). Only when the
 install mode is 'All users' and a batch holds installers that need administrator rights (a Windows Setup.exe, a macOS
 .pkg) does it start ONE elevated helper for the whole batch:
-  Windows: this same program again with `--elevated-run <job file>` through ShellExecute 'runas' (one UAC prompt).
+  Windows: this same program again with `--elevated-run <job file> <its sha256>` through ShellExecute 'runas' (one UAC prompt).
   macOS:   one `osascript ... with administrator privileges` that runs every staged .pkg.
 'Just for me' never prompts. When the app already runs as administrator nothing is prompted at all.
 
 What the helper may do is deliberately tiny, because it runs with rights the app does not otherwise have:
-  - it only reads a job file that sits in the updater's own staging folder, next to the installers it names;
-  - it re-checks the SHA256 of every installer right before it runs it (the staging folder is writable by the user);
+  - the staging folder is writable by the user, so nothing in it is trusted: the job file must match the SHA256 given on
+    the helper's own command line (on macOS the whole script is that command line), so it cannot be changed while the
+    prompt is up;
+  - every installer is first copied into a new folder only an administrator can write to; that copy is checked and run, so
+    it cannot be swapped after the check and no file planted beside it is loaded;
   - the command line of each installer is built here from a fixed list, never taken from the job file (no command
     strings, no extra arguments, no paths outside the staging folder).
 The logic is pure and tested with a fake backend (tests/helpers.py FakeBackend); the thin ctypes and osascript
@@ -18,8 +21,11 @@ launchers at the bottom cannot be exercised off their own operating system.
 import hashlib
 import json
 import os
+import secrets
+import shutil
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -63,6 +69,7 @@ def installer_command(kind, file):
 
 
 def write_job_file(jobs, stage_dir, name="elevated-job.json"):
+    """-> (job file, result file, SHA256 of the job file)"""
     stage_dir = Path(stage_dir)
     stage_dir.mkdir(parents=True, exist_ok=True)
     job_path = stage_dir / name
@@ -74,17 +81,21 @@ def write_job_file(jobs, stage_dir, name="elevated-job.json"):
     data = {"format": 1, "result": result_path.name,
             "jobs": [{"repo": j.repo, "kind": j.kind, "file": Path(j.file).name, "sha256": j.sha256} for j in jobs]}
     tmp = job_path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data), encoding="utf-8")
+    raw = json.dumps(data).encode("utf-8")
+    tmp.write_bytes(raw)
     os.replace(tmp, job_path)
-    return job_path, result_path
+    return job_path, result_path, hashlib.sha256(raw).hexdigest()
 
 
-def read_job_file(job_path):
+def read_job_file(job_path, digest):
     """Validate a job file for the elevated side. Returns (jobs, result_path). Raises ElevationError on anything odd."""
     job_path = Path(job_path).resolve()
     stage = job_path.parent
     try:
-        data = json.loads(job_path.read_text(encoding="utf-8"))
+        raw = job_path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest.lower():
+            raise ElevationError("job file changed after it was written; refused")
+        data = json.loads(raw.decode("utf-8"))
     except (OSError, ValueError):
         raise ElevationError("job file unreadable")
     if not isinstance(data, dict) or data.get("format") != 1 or not isinstance(data.get("jobs"), list) or not data["jobs"]:
@@ -107,35 +118,56 @@ def read_job_file(job_path):
     return jobs, stage / res
 
 
+def private_folder():
+    """A new folder that only this account can write to. In the elevated helper it must not sit in the user's own temp folder
+    (whoever owns the parent can rename it away), so on Windows it goes into the system's one, asked from Windows itself."""
+    base = None
+    if os.name == "nt":
+        import ctypes
+        buf = ctypes.create_unicode_buffer(260)
+        if not ctypes.windll.kernel32.GetSystemWindowsDirectoryW(buf, 260):
+            raise ElevationError("could not find the Windows folder")
+        base = os.path.join(buf.value, "Temp")
+    return Path(tempfile.mkdtemp(prefix="studio87-", dir=base))
+
+
 def run_jobs(jobs, runner=subprocess.run, timeout=1800):
     """Run installers one after another; a failure never stops the rest. Returns [{'repo','ok','message'}]."""
     out = []
     for j in jobs:
+        private = None
         try:
             if not os.path.isfile(j.file):
                 raise ElevationError("installer file is missing")
-            if sha256_of(j.file) != j.sha256.lower():
+            private = private_folder()
+            copy = private / Path(j.file).name
+            shutil.copyfile(j.file, copy)
+            if sha256_of(copy) != j.sha256.lower():
                 raise ElevationError("installer changed after it was verified; refused")
-            r = runner(installer_command(j.kind, j.file), capture_output=True, text=True, timeout=timeout)
+            r = runner(installer_command(j.kind, copy), capture_output=True, text=True, timeout=timeout)
             if r.returncode != 0:
                 tail = ((r.stderr or r.stdout or "").strip().splitlines() or ["no message"])[-1]
                 raise ElevationError("installer failed (code %s): %s" % (r.returncode, tail[:160]))
             out.append({"repo": j.repo, "ok": True, "message": "Installed."})
         except (ElevationError, OSError, subprocess.SubprocessError) as e:
             out.append({"repo": j.repo, "ok": False, "message": str(e)[:200]})
+        finally:
+            if private is not None:
+                shutil.rmtree(private, ignore_errors=True)
     return out
 
 
 def helper_main(argv, runner=subprocess.run):
-    """Entry of the elevated helper: `--elevated-run <job file>`. Writes the result file. Returns an exit code."""
+    """Entry of the elevated helper: `--elevated-run <job file> <sha256 of it>`. Writes the result file. Returns an exit code."""
     try:
         i = argv.index("--elevated-run")
-        jobs, result_path = read_job_file(argv[i + 1])
+        jobs, result_path = read_job_file(argv[i + 1], argv[i + 2])
     except (ValueError, IndexError, ElevationError):
         return 2
     results = run_jobs(jobs, runner)
-    tmp = Path(str(result_path) + ".tmp")
-    tmp.write_text(json.dumps(results), encoding="utf-8")
+    tmp = Path("%s.%s.tmp" % (result_path, secrets.token_hex(8)))        # a new file with a name nobody could plant a link at
+    with open(tmp, "x", encoding="utf-8") as f:
+        json.dump(results, f)
     os.replace(tmp, result_path)
     return 0
 
@@ -176,11 +208,11 @@ class WindowsBackend(Backend):
             return False
 
     def run_batch(self, jobs, stage_dir):
-        job_path, result_path = write_job_file(jobs, stage_dir)
+        job_path, result_path, digest = write_job_file(jobs, stage_dir)
         if getattr(sys, "frozen", False):
-            exe, params = sys.executable, '--elevated-run "%s"' % job_path
+            exe, params = sys.executable, '--elevated-run "%s" %s' % (job_path, digest)
         else:
-            exe, params = sys.executable, '-m studio87_updater --elevated-run "%s"' % job_path
+            exe, params = sys.executable, '-m studio87_updater --elevated-run "%s" %s' % (job_path, digest)
         try:
             ran = self.launcher(exe, params)
         except OSError as e:
@@ -200,46 +232,25 @@ class WindowsBackend(Backend):
 
 
 class MacBackend(Backend):
-    """One osascript prompt runs a small shell script that installs every staged .pkg and records each result."""
+    """One osascript prompt runs a small shell script that installs every staged .pkg and prints each result."""
 
     def __init__(self, runner=subprocess.run):
         self.runner = runner
 
     def run_batch(self, jobs, stage_dir):
-        stage_dir = Path(stage_dir)
-        stage_dir.mkdir(parents=True, exist_ok=True)
-        script, result = stage_dir / "install-batch.sh", stage_dir / "install-batch.result"
         try:
-            result.unlink()
-        except OSError:
-            pass
-        script.write_text(pkg_script(jobs, result), encoding="utf-8")
-        try:
-            r = self.runner(osascript_command(script), capture_output=True, text=True, timeout=3600)
+            r = self.runner(osascript_command(pkg_script(jobs)), capture_output=True, text=True, timeout=3600)
             ran, tail = r.returncode == 0, ((r.stderr or r.stdout or "").strip().splitlines() or ["no message"])[-1][:160]
         except (OSError, subprocess.SubprocessError) as e:
             ran, tail = False, str(e)[:160]
-        lines = []
-        try:
-            lines = result.read_text(encoding="utf-8").splitlines()
-        except OSError:
-            pass
-        for p in (script, result):
-            try:
-                p.unlink()
-            except OSError:
-                pass
         if not ran:
             return {j.repo: (False, "The administrator step failed or was cancelled: %s" % tail) for j in jobs}
-        rc = {}
-        for ln in lines:
-            k, _, v = ln.partition("\t")
-            rc[k] = v.strip()
+        rc = dict(ln.split(None, 1) for ln in r.stdout.splitlines() if len(ln.split()) == 2)
         out = {}
         for i, j in enumerate(jobs):
-            v = rc.get(str(i))
+            v = rc.get(str(i), "unknown").strip()
             out[j.repo] = (True, "Installed (one administrator prompt for the batch).") if v == "0" else \
-                          (False, "installer failed (code %s)" % (v if v is not None else "unknown"))
+                          (False, "installer changed after it was verified; refused" if v == "changed" else "installer failed (code %s)" % v)
         return out
 
 
@@ -247,18 +258,21 @@ def _q(p):
     return "'" + str(p).replace("'", "'\\''") + "'"
 
 
-def pkg_script(jobs, result_path):
-    """Shell script for ONE elevated run: re-check each hash, install, append '<index>\\t<exit code>' to the result file."""
-    lines = ["#!/bin/sh"]
+def pkg_script(jobs):
+    """Shell script (one line) for ONE elevated run. For each .pkg: copy it into a folder only root can write to, check the
+    copy, install the copy, print '<index> <exit code>'. It reads no script and writes no file in the user's folders."""
+    parts = ["d=$(/usr/bin/mktemp -d /private/tmp/studio87.XXXXXXXX) || exit 1"]
     for i, j in enumerate(jobs):
-        lines.append('if [ "$(/usr/bin/shasum -a 256 %s | /usr/bin/cut -d" " -f1)" = "%s" ]; then /usr/sbin/installer -pkg %s -target / >/dev/null 2>&1; rc=$?; else rc=99; fi; printf "%d\\t%%s\\n" "$rc" >> %s'
-                     % (_q(j.file), j.sha256.lower(), _q(j.file), i, _q(result_path)))
-    lines.append("exit 0")
-    return "\n".join(lines) + "\n"
+        parts.append('p="$d/%d.pkg"; /bin/cp %s "$p"; if [ "$(/usr/bin/shasum -a 256 "$p" | /usr/bin/cut -d" " -f1)" = "%s" ]; '
+                     'then /usr/sbin/installer -pkg "$p" -target / >/dev/null 2>&1; rc=$?; else rc=changed; fi; /bin/rm -f "$p"; echo "%d $rc"'
+                     % (i, _q(j.file), j.sha256.lower(), i))
+    parts.append('/bin/rm -rf "$d"; exit 0')
+    return "; ".join(parts)
 
 
-def osascript_command(script_path):
-    return ["osascript", "-e", 'do shell script "/bin/sh %s" with administrator privileges' % str(script_path).replace("\\", "\\\\").replace('"', '\\"')]
+def osascript_command(script):
+    """The script goes in as an argument, so AppleScript quoting never touches it."""
+    return ["osascript", "-e", "on run argv", "-e", "do shell script (item 1 of argv) with administrator privileges", "-e", "end run", script]
 
 
 def windows_runas_and_wait(exe, params):

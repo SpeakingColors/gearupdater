@@ -9,6 +9,13 @@
 - Keyboard: Page Up, Page Down, Ctrl+Home, Ctrl+End, Ctrl+F, Escape; Tab scrolls the focused button into view.
 - Fixed: the window was always drawn two pixels too small, so text was never quite sharp, even at 100%.
 - Fixed: the result of an update vanished from its row when the list was sorted again.
+- Safety, after an independent review of the whole app (each point has a test):
+  - macOS, All users: the administrator step could not work and could have run a planted file; it is rewritten.
+  - Windows, All users: each installer is copied to a protected folder, checked there and run from there, so nothing can be swapped after the check.
+  - Downloads only come from this project's own GitHub releases, also after a redirect, and must match a checksum from outside the zip before it is unpacked.
+  - A tampered product list can no longer reach folders outside the updater's own; a studio87:// link can no longer add program options; release notes never load pictures.
+  - If putting a plugin back fails, the good copy is always kept and restored next time. Closing the window during an install waits for the running product.
+  - The Windows uninstaller removes only what it installed, never other files in the same folder.
 - Code: the window is split into small files (theme, widgets, row, panels, app) and unused parts are removed. The mockup is written clean from scratch (`updater-v13.html`, built from `docs/mockup/source`).
 - Not released on its own: everything under v0.1.3 is part of this version.
 

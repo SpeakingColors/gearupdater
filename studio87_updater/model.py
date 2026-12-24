@@ -110,7 +110,7 @@ def build_rows(client, products, installed_for, use_network=True, on_progress=No
     client.went_offline = False
     for i, p in enumerate(products):
         row = Row(product=p, installed=installed_for(p))
-        cat_rels = catalog.releases(p.repo) if (catalog is not None and p.checks_releases) else None
+        cat_rels = catalog.releases(p.repo, p.owner) if (catalog is not None and p.checks_releases) else None
         if p.checks_releases and cat_rels is not None:
             rels, err, cached = cat_rels, "", False         # answered by the catalog: no API request at all
             if rels == MISSING:

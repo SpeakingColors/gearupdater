@@ -339,6 +339,45 @@ class GuiV012(unittest.TestCase):
         root.show_results()
         self.assertIn("Refused: <img src=x> & co", root.overlay.browser.toPlainText())
 
+    def test_release_notes_never_load_pictures(self):
+        from PySide6.QtCore import QUrl
+        self.make(staged={"Hairball": "0.1.0"})
+        root = self.open_and_check()
+        root.show_changelog(next(r for r in root.rows if r.releases))
+        self.assertIsNone(root.overlay.browser.loadResource(2, QUrl("file://host/share/a.png")))
+
+    def test_a_check_that_breaks_says_so_and_can_be_repeated(self):
+        self.make()
+        root = self.open_and_check()
+        n = len(root.rows)
+        self.svc.check, real = (lambda *a: 1 / 0), self.svc.check
+        root.start_check()
+        self.assertTrue(self.pump(lambda: not root.checking))
+        self.assertIn("The check failed", root.notice)
+        self.assertEqual(len(root.rows), n)
+        self.assertTrue(root.b_check.isEnabled())
+        self.svc.check = real
+
+    def test_closing_during_an_install_waits_for_the_running_product(self):
+        self.make()
+        root = self.open_and_check()
+        root.installing = True
+        self.win.close()
+        self.assertTrue(self.win.isVisible())
+        self.assertTrue(root.cancel_flag)
+        root.on_queue_done([])
+        self.assertTrue(self.pump(lambda: not self.win.isVisible(), 3))
+
+    def test_nothing_starts_while_the_updater_replaces_itself(self):
+        self.make(staged={"Hairball": "0.1.0"})
+        root = self.open_and_check()
+        root.self_busy = "Updating the updater: downloading..."
+        ups = [r for r in root.rows if r.can_install][:1]
+        root.run_queue(ups)
+        root.update_rows(ups)
+        self.assertFalse(root.installing)
+        root.self_busy = ""
+
     def test_large_text_grows_the_description(self):
         self.make()
         root = self.open_and_check()

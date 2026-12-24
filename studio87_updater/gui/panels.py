@@ -31,6 +31,13 @@ def air_out(doc):
         block = block.next()
 
 
+class NotesView(QTextBrowser):
+    """Shows text from releases. Pictures in it are never loaded, not from the network and not from this computer."""
+
+    def loadResource(self, kind, url):
+        return None
+
+
 class Panel(QWidget):
     """A sheet of glass in the middle of the window; the window behind it goes out of focus.
     Text (sub, lines) and settings rows are stacked from the top, buttons sit at the bottom."""
@@ -67,7 +74,7 @@ class Panel(QWidget):
 
     def log(self, h):
         """The scrolling text box (release notes, results). Links are never opened and nothing is loaded from the network."""
-        tb = QTextBrowser(self.holder)
+        tb = NotesView(self.holder)
         tb.setOpenLinks(False)
         tb.setFrameShape(QTextBrowser.Shape.NoFrame)
         tb.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)

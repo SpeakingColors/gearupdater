@@ -91,7 +91,7 @@ class StudioRoot(Panels, QWidget):
         self.last_results, self.queue, self.busy_text = [], [], {}
         self.finished = 0                       # products of this batch that are done
         self.messages = {}                      # repo -> (what happened last, ok), shown on its row
-        self.cancel_flag = self.signin_cancel = False
+        self.cancel_flag = self.signin_cancel = self.quit_after = False
         self.overlay = self._backdrop = None
         self.pool = QThreadPool()
         self.pool.setMaxThreadCount(3)
@@ -240,7 +240,7 @@ class StudioRoot(Panels, QWidget):
             now = next((r for r in self.rows if r.product.repo in self.busy_text and not self.busy_text[r.product.repo][0].startswith("Waiting")), None)
             verb = "Installing" if self.queue and all(r.status in (MD.NOT_INSTALLED, MD.UNKNOWN_INSTALL) for r in self.queue) else "Updating"
             return "%s %d of %d" % (verb, min(self.finished + 1, len(self.queue)), len(self.queue)), "text", (
-                now.product.name + ". " if now else "") + "You can keep browsing.", "dim"
+                now.product.name + ". " if now else "") + ("Closing when this one is finished." if self.quit_after else "You can keep browsing."), "dim"
         small, col = (self.notice, "bad") if self.notice else (self.status, "dim")
         if self.checking or not self.rows:
             return "Checking GitHub..." if self.checking else "Nothing to show yet", "text", small, col
@@ -442,7 +442,10 @@ class StudioRoot(Panels, QWidget):
     # ---- checking -------------------------------------------------------
     def start_open_check(self):
         """On open: show the saved list at once, then check GitHub (the only automatic check)."""
-        self.rows = self.svc.cached_rows()
+        try:
+            self.rows = self.svc.cached_rows()
+        except Exception as e:                  # a damaged saved list must not keep the window from opening
+            print("saved list not used:", e, file=sys.stderr)
         self.refresh_list()
         self.start_check()
 
@@ -458,7 +461,10 @@ class StudioRoot(Panels, QWidget):
         svc, br = self.svc, self.br
 
         def work():
-            rows, notice = svc.check(lambda i, n, row: br.progress.emit(i, n))
+            try:
+                rows, notice = svc.check(lambda i, n, row: br.progress.emit(i, n))
+            except Exception as e:              # never stay on "Checking GitHub..."
+                rows, notice = None, "The check failed: %s" % (e or e.__class__.__name__)
             br.checked.emit(rows, notice)
         self.pool.start(Job(work))
 
@@ -468,6 +474,10 @@ class StudioRoot(Panels, QWidget):
 
     def on_checked(self, rows, notice):
         self.checking = False
+        if rows is None:                        # the check itself broke: keep what is on the screen and say so
+            self.notice = notice
+            self.refresh_list()
+            return
         self.rows = rows
         # keep selection only for rows that still exist
         self.selected &= {r.product.repo for r in rows}
@@ -531,7 +541,7 @@ class StudioRoot(Panels, QWidget):
             self.status = "Nothing was started: %s" % self.blocked(skipped[0])
             self.update()
             return
-        if not rows or self.installing:
+        if not rows or self.installing or self.self_busy:
             return
         if len(rows) == 1:
             self.run_queue(rows)
@@ -540,6 +550,8 @@ class StudioRoot(Panels, QWidget):
 
     def run_queue(self, rows):
         self.close_overlay()
+        if self.installing or self.self_busy:       # the updater is about to replace itself: start nothing new
+            return
         self.installing, self.cancel_flag = True, False
         self.queue, self.finished = list(rows), 0
         self.busy_text = {r.product.repo: ("Waiting...", None) for r in rows}
@@ -620,6 +632,8 @@ class StudioRoot(Panels, QWidget):
     def on_queue_done(self, results):
         self.installing = False
         self.b_stop.setEnabled(True)
+        if self.quit_after and self.win is not None:
+            QTimer.singleShot(0, self.win.close)
         self.last_results = list(results or [])
         by = {r.repo: r for r in self.last_results}
         for repo, r in by.items():
@@ -649,7 +663,7 @@ class StudioRoot(Panels, QWidget):
 
     def roll_back(self, row):
         """One click: put the previous version of this plugin back."""
-        if row is None or self.installing:
+        if row is None or self.installing or self.self_busy:
             return
         ok = True
         try:
@@ -830,6 +844,16 @@ class MainWindow(QMainWindow):
         self.s = self.s_fit
         self.setMinimumSize(1, 1)
         self.apply(DW, DH, self.s_fit)
+
+    def closeEvent(self, e):
+        """Closing in the middle of an install waits until the product that is running is finished."""
+        if self.root.installing:
+            self.root.quit_after = True
+            self.root.stop_queue()
+            self.root.update()
+            e.ignore()
+        else:
+            super().closeEvent(e)
 
     def apply(self, lw, lh, s):
         """Set design size and scale; the window becomes exactly lw*s by lh*s."""

@@ -19,6 +19,7 @@ from . import backup as B
 from . import checksum as C
 from . import elevation as EL
 from . import installed as I
+from . import paths as P
 from .github import HttpError, Offline
 
 
@@ -146,7 +147,8 @@ def _install_bundle(extract, vst3_dir, keep=None, verify=None):
        1. extract the verified archive next to the target (same disk), hash every file;
        2. move the old bundle aside, move the new one in, hash the installed copy and compare (and run `verify`);
        3. on ANY failure put the old bundle back (the installed plugin is never left half replaced);
-       4. only then hand the old bundle to `keep` (the backup) and delete it."""
+       4. only then hand the old bundle to `keep` (the backup) and delete it.
+    A '<name>.vst3.studio87-old' folder therefore always means: a swap that never finished, and this is the last good version."""
     vst3_dir = Path(vst3_dir)
     vst3_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix=".studio87-", dir=vst3_dir))
@@ -157,13 +159,13 @@ def _install_bundle(extract, vst3_dir, keep=None, verify=None):
             raise InstallError("the new bundle is empty; nothing was changed")
         target = vst3_dir / new.name
         old = vst3_dir / (new.name + ".studio87-old")
-        if old.exists() and not target.exists():           # an earlier run was interrupted between the two moves: put it back first
-            os.replace(old, target)
         old_in_place = False
         try:
+            if old.exists():                               # an earlier run was interrupted: put the last good version back first
+                if target.exists():
+                    os.replace(target, tmp / "unfinished")
+                os.replace(old, target)
             if target.exists():
-                if old.exists():
-                    shutil.rmtree(old)
                 os.replace(target, old)
                 old_in_place = True
         except OSError as e:
@@ -175,9 +177,16 @@ def _install_bundle(extract, vst3_dir, keep=None, verify=None):
             if verify is not None:
                 verify(target)
         except BaseException as e:
-            shutil.rmtree(target, ignore_errors=True)
+            try:
+                if target.exists():
+                    os.replace(target, tmp / "failed")     # one move, so nothing half deleted stays behind
+            except OSError:
+                shutil.rmtree(target, ignore_errors=True)
             if old_in_place:
-                os.replace(old, target)
+                try:
+                    os.replace(old, target)
+                except OSError as e2:
+                    raise InstallError("the new copy failed (%s) and the previous version could not be put back (%s). It is safe in %s; close your DAW and install again" % (e, e2, old))
             if isinstance(e, (InstallError, KeyboardInterrupt)):
                 raise
             raise InstallError("the new copy failed its check and the previous version was restored: %s" % e)
@@ -187,7 +196,10 @@ def _install_bundle(extract, vst3_dir, keep=None, verify=None):
                     keep(old)
                 except Exception:
                     pass
-            shutil.rmtree(old, ignore_errors=True)
+            try:
+                os.replace(old, tmp / "replaced")          # finished: from here on the new version is the good one
+            except OSError:
+                shutil.rmtree(old, ignore_errors=True)
         return target
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -234,8 +246,14 @@ def run_plan(plan, system, runner=subprocess.run):
     return "installer finished"
 
 
+def need_address(asset):
+    if not asset.url:
+        raise InstallError("the download address of this version is not a GitHub release of this product, so it was refused")
+
+
 def verify_download(zip_path, release, asset, extract_to):
-    """Check the zip and everything in it. Returns the extracted root. Raises ChecksumError / UnsafeArchive."""
+    """Check the zip and everything in it. Returns the extracted root. Raises ChecksumError / UnsafeArchive.
+    The zip must match a checksum from OUTSIDE it before it is unpacked: the SHA256SUMS inside only proves it is complete."""
     checked = []
     if asset.sha256:
         C.check_digest(zip_path, asset.sha256, "the download (GitHub's own digest)")
@@ -251,14 +269,14 @@ def verify_download(zip_path, release, asset, extract_to):
                 raise C.ChecksumError("the release's SHA256SUMS does not list %s" % asset.name)
             C.check_digest(zip_path, want, "the download (release SHA256SUMS)")
             checked.append("release-sums")
+    if not checked:
+        raise C.ChecksumError("this release has no checksum on GitHub to check the download with, so it is not installed")
     root = C.safe_extract_zip(zip_path, extract_to)
     inner = Path(root) / "SHA256SUMS"
     if inner.is_file():
         sums = C.parse_sums(inner.read_text(encoding="utf-8", errors="replace"))
         C.verify_tree(root, sums)
         checked.append("zip-sums")
-    if not checked:
-        raise C.ChecksumError("this release has no SHA256SUMS to check, so it is not installed")
     return Path(root), checked
 
 
@@ -297,7 +315,7 @@ class Installer:
 
     # -- downloads that survive a bad connection ------------------------------
     def zip_path_for(self, product, release, asset):
-        return self.zip_dir / ("%s-%s" % (product.repo, release.tag)) / asset.name
+        return self.zip_dir / ("%s-%s" % (product.repo, P.safe_part(release.tag))) / P.safe_part(asset.name)
 
     def zip_ready(self, product, release):
         """True when this release's zip is already completely on disk (used offline: install without the network)."""
@@ -311,6 +329,7 @@ class Installer:
             return False
 
     def _fetch_zip(self, product, release, asset, say, cancel):
+        need_address(asset)
         z = self.zip_path_for(product, release, asset)
         z.parent.mkdir(parents=True, exist_ok=True)
         if self.zip_ready(product, release):
@@ -324,6 +343,8 @@ class Installer:
             raise InstallError("could not reach GitHub to download this. The part that was downloaded is kept; use Retry failed when the connection is back")
         except HttpError as e:
             raise InstallError("the download failed (HTTP %s)" % e.status)
+        except InterruptedError:                 # Stop was clicked (this is an OSError too)
+            raise
         except OSError as e:
             raise InstallError("the download was interrupted: %s. The part that was downloaded is kept; use Retry failed" % e)
         return z
@@ -353,7 +374,8 @@ class Installer:
             raise InstallError("this release has no zip for this system")
         asset = rel.zip_asset(self.system)
         say = progress or (lambda *a: None)
-        work = self.work_dir / ("%s-%s" % (p.repo, rel.tag))
+        tag = P.safe_part(rel.tag)
+        work = self.work_dir / ("%s-%s" % (p.repo, tag))
         shutil.rmtree(work, ignore_errors=True)
         work.mkdir(parents=True)
         zip_path = None
@@ -382,7 +404,7 @@ class Installer:
             say("install", 0, 0)
             ver = rel.version
             if plan.method == "guided":
-                dest = self.guided_dir / ("%s %s" % (p.name, rel.tag))
+                dest = self.guided_dir / ("%s %s" % (p.name, tag))
                 shutil.rmtree(dest, ignore_errors=True)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copytree(root, dest)
@@ -410,7 +432,7 @@ class Installer:
                 # All users: stage the verified installer; ONE elevated helper installs the whole batch afterwards.
                 self.stage_dir.mkdir(parents=True, exist_ok=True)
                 kind = "pkg" if plan.method == "pkg" else "exe"
-                keepf = self.stage_dir / ("%s-%s.%s" % (p.repo, rel.tag, kind))
+                keepf = self.stage_dir / ("%s-%s.%s" % (p.repo, tag, kind))
                 shutil.copy2(plan.file, keepf)
                 self.staged.append(Staged(p.repo, p.name, keepf, ver, rel.tag, kind, EL.sha256_of(keepf), zip_path))
                 return {"ok": True, "method": plan.method, "version": ver, "checked": checked, "staged": True,

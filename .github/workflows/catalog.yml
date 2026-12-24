@@ -1,8 +1,8 @@
 name: catalog
 # Builds ONE catalog.json (latest releases of every public product, plus small thumbnails) so the Gear Updater
 # makes one request instead of one per product, and never hits GitHub's 60-requests-per-hour limit.
-# Reads PUBLIC data only. The built-in token is only used to read; contents: write is needed to publish the
-# 'catalog' branch of this repository (a single commit, replaced every run).
+# Reads PUBLIC data only. The job that builds has a read-only token, because it runs packages from PyPI. Only the publish job
+# may write (the 'catalog' branch of this repository, a single commit, replaced every run); it runs nothing but git.
 on:
   schedule:
     - cron: '17 */3 * * *'
@@ -11,7 +11,7 @@ on:
     branches: [main]
     paths: ['studio87_updater/products.json', 'tools/build_catalog.py', '.github/workflows/catalog.yml']
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: catalog
   cancel-in-progress: false
@@ -31,8 +31,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/build_catalog.py pub prev.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog
+          path: pub
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog
+          path: pub
       - name: Publish the catalog branch
         run: |
+          test -s pub/catalog.json
           cd pub
           git init -q -b catalog
           git config user.name "github-actions[bot]"

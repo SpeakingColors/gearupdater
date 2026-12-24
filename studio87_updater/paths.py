@@ -1,11 +1,17 @@
 """Where the updater keeps its own files. Never touches a product's preset or data folders."""
 import os
+import re
 import sys
 from pathlib import Path
 
 BRAND = "Studio 87"
 PRODUCT = "Gear Updater"
 OLD_PRODUCT = "Updater"      # v0.1.0 folder name; migrated on first start
+
+
+def safe_part(text):
+    """A tag or file name that came over the network, as ONE harmless piece of a path (no separators, drive or stream marks)."""
+    return re.sub(r"[^A-Za-z0-9._+-]", "_", str(text))
 
 
 def system_name(platform=None):

@@ -118,8 +118,11 @@ def parse_manifest(data):
         if kind == "unknown":
             install = {}
         _validate_install(repo, install)
+        detect = dict(raw.get("detect", {}))
+        if not all(isinstance(x, str) for v in detect.values() for x in (v if isinstance(v, list) else [v])):
+            raise ManifestError("%s: 'detect' may only hold names" % repo)
         products.append(Product(repo=repo, name=name, kind=kind, install=install,
-                                detect=dict(raw.get("detect", {})), branch=raw.get("branch", "main"), owner=owner,
+                                detect=detect, branch=raw.get("branch", "main"), owner=owner,
                                 category=raw.get("category", ""), about=" ".join(str(raw.get("about") or "").split())[:140]))
     return Manifest(owner=owner, products=products, ignore=[r.lower() for r in data.get("ignore", [])],
                     renamed={str(k): str(v) for k, v in (data.get("renamed") or {}).items()})

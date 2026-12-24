@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import install as INS
+from . import paths as P
 from . import version as V
 from . import __version__
 
@@ -48,8 +49,9 @@ def prepare(client, release, system, folder, progress=None, cancel=lambda: False
     asset = release.zip_asset(system)
     if asset is None:
         raise INS.InstallError("this release has no zip")
+    INS.need_address(asset)
     say = progress or (lambda *a: None)
-    z = folder / asset.name
+    z = folder / P.safe_part(asset.name)
     work = folder / "x"
     shutil.rmtree(work, ignore_errors=True)
     say("download", 0, asset.size)

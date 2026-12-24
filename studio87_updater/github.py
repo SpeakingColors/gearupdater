@@ -12,6 +12,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 from . import USER_AGENT
 
@@ -41,6 +42,29 @@ class HttpError(Exception):
         super().__init__("HTTP %s for %s" % (status, url))
 
 
+class NotGitHub(HttpError):
+    def __init__(self, url):
+        super().__init__(403, url)
+        self.args = ("refused, not a GitHub address: %s" % url,)
+
+
+def allowed_url(url):
+    """https to GitHub itself, nothing else (addresses come from the catalog, and urllib would also open file: and http:)."""
+    try:
+        u = urlsplit(url)
+        host = u.hostname or ""
+    except ValueError:
+        return False
+    return u.scheme == "https" and (host in ("github.com", "api.github.com") or host.endswith(".githubusercontent.com"))
+
+
+class _StayOnGitHub(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not allowed_url(newurl):
+            raise urllib.error.HTTPError(req.full_url, code, "redirect away from GitHub refused", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 @dataclass
 class Response:
     status: int
@@ -54,15 +78,18 @@ class UrlLibTransport:
     def __init__(self, user_agent=USER_AGENT, timeout=20):
         self.user_agent = user_agent
         self.timeout = timeout
+        self._open = urllib.request.build_opener(_StayOnGitHub()).open
 
     def _req(self, url, headers):
+        if not allowed_url(url):
+            raise NotGitHub(url)
         h = {"User-Agent": self.user_agent}
         h.update(headers or {})
         return urllib.request.Request(url, headers=h, method="GET")
 
     def request(self, url, headers=None):
         try:
-            with urllib.request.urlopen(self._req(url, headers), timeout=self.timeout) as r:
+            with self._open(self._req(url, headers), timeout=self.timeout) as r:
                 return Response(r.status, {k.lower(): v for k, v in r.headers.items()}, r.read())
         except urllib.error.HTTPError as e:
             return Response(e.code, {k.lower(): v for k, v in e.headers.items()}, e.read() if e.fp else b"")
@@ -71,7 +98,7 @@ class UrlLibTransport:
 
     def open_stream(self, url, headers=None):
         try:
-            r = urllib.request.urlopen(self._req(url, headers), timeout=self.timeout)
+            r = self._open(self._req(url, headers), timeout=self.timeout)
             return r.status, {k.lower(): v for k, v in r.headers.items()}, r
         except urllib.error.HTTPError as e:
             return e.code, {k.lower(): v for k, v in e.headers.items()}, None
@@ -173,7 +200,7 @@ class GitHubClient:
             headers["Accept"] = accept
         if meta and meta.get("etag") and cached is not None:
             headers["If-None-Match"] = meta["etag"]
-        tok = self.token_provider() if (self.token_provider and url.startswith(API)) else None
+        tok = self.token_provider() if (self.token_provider and url.startswith(API + "/")) else None
         if tok:
             headers["Authorization"] = "Bearer " + tok
         try:

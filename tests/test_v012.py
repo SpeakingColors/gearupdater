@@ -114,8 +114,8 @@ class ElevationTests(T):
         f = stage / "A.exe"
         f.write_bytes(b"MZ")
         job = EL.Job("A", "A", "exe", str(f), EL.sha256_of(f))
-        jp, rp = EL.write_job_file([job], stage)
-        jobs, result = EL.read_job_file(jp)
+        jp, rp, digest = EL.write_job_file([job], stage)
+        jobs, result = EL.read_job_file(jp, digest)
         self.assertEqual((jobs[0].repo, jobs[0].kind, Path(jobs[0].file)), ("A", "exe", f.resolve()))
         self.assertEqual(result, stage / "elevated-result.json")
         for bad in ({"jobs": [{"repo": "a", "kind": "exe", "file": "../evil.exe", "sha256": "0" * 64}]},
@@ -126,11 +126,11 @@ class ElevationTests(T):
             d = {"format": 1, "result": "elevated-result.json"}
             d.update(bad)
             jp.write_text(json.dumps(d))
-            with self.assertRaises(EL.ElevationError):
-                EL.read_job_file(jp)
+            with self.assertRaisesRegex(EL.ElevationError, "bad|unknown|next to"):
+                EL.read_job_file(jp, EL.sha256_of(jp))
         jp.write_text(json.dumps({"format": 1, "result": "../x.json", "jobs": [{"repo": "a", "kind": "exe", "file": "A.exe", "sha256": "0" * 64}]}))
-        with self.assertRaises(EL.ElevationError):
-            EL.read_job_file(jp)
+        with self.assertRaisesRegex(EL.ElevationError, "bad result name"):
+            EL.read_job_file(jp, EL.sha256_of(jp))
 
     def test_helper_rechecks_hash_uses_fixed_commands_and_survives_a_failure(self):
         stage = self.tmp()
@@ -149,8 +149,8 @@ class ElevationTests(T):
             f.write_bytes(b"MZ" + n.encode())
             jobs.append(EL.Job(n, n, "exe", str(f), EL.sha256_of(f)))
         (stage / "C.exe").write_bytes(b"swapped after verification")        # tampered with after the app verified it
-        jp, rp = EL.write_job_file(jobs, stage)
-        self.assertEqual(EL.helper_main(["x", "--elevated-run", str(jp)], runner), 0)
+        jp, rp, digest = EL.write_job_file(jobs, stage)
+        self.assertEqual(EL.helper_main(["x", "--elevated-run", str(jp), digest], runner), 0)
         res = {r["repo"]: r for r in json.loads(rp.read_text())}
         self.assertTrue(res["A"]["ok"])
         self.assertFalse(res["B"]["ok"])
@@ -162,7 +162,7 @@ class ElevationTests(T):
             self.assertEqual(c[1:], ["/SILENT", "/NORESTART", "/SP-"], "the command line is fixed, not read from the job file")
 
     def test_helper_refuses_a_bad_job_file(self):
-        self.assertEqual(EL.helper_main(["--elevated-run", str(self.tmp() / "missing.json")]), 2)
+        self.assertEqual(EL.helper_main(["--elevated-run", str(self.tmp() / "missing.json"), "0" * 64]), 2)
         self.assertEqual(EL.helper_main(["--elevated-run"]), 2)
 
     def test_windows_backend_declined_and_success_with_fake_launcher(self):
@@ -179,8 +179,8 @@ class ElevationTests(T):
 
         def launcher(exe, params):
             seen.append(params)
-            jp = params.split('"')[1]
-            EL.helper_main(["--elevated-run", jp], lambda cmd, **k: Rr())
+            _, jp, digest = params.split('"')
+            EL.helper_main(["--elevated-run", jp, digest.strip()], lambda cmd, **k: Rr())
             return True
         out = EL.WindowsBackend(launcher=launcher).run_batch([job], stage)
         self.assertTrue(out["A"][0])
@@ -196,16 +196,13 @@ class ElevationTests(T):
         calls = []
 
         class Rr:
-            returncode, stdout, stderr = 0, "", ""
+            returncode, stdout, stderr = 0, "0 0\r1 3\n", ""
 
         def runner(cmd, **k):
             calls.append(cmd)
-            script = Path(cmd[2].split("/bin/sh ")[1].rstrip('" ').split(" with ")[0].rstrip('"').strip())
-            body = script.read_text()
+            body = cmd[-1]
             self.assertEqual(body.count("/usr/sbin/installer"), 2)
             self.assertEqual(body.count("shasum -a 256"), 2)
-            res = Path(str(script).replace("install-batch.sh", "install-batch.result"))
-            res.write_text("0\t0\n1\t3\n")
             return Rr()
         out = EL.MacBackend(runner=runner).run_batch(jobs, stage)
         self.assertEqual(len(calls), 1)
