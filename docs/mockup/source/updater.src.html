@@ -95,7 +95,7 @@ body{background:var(--page);overflow-x:hidden;padding:8px max(8px,env(safe-area-
 
 .empty{position:absolute;left:0;right:0;top:150px;text-align:center;color:var(--soft);font-size:26px;font-weight:600}
 .empty svg{width:132px;height:125px;display:block;margin:0 auto 22px;opacity:.92}
-.empty .b{margin-top:22px;height:42px;font-size:19px;padding:0 24px}
+.empty .et{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empty .ew{display:flex;gap:12px;justify-content:center;margin-top:22px}.empty .b{height:42px;font-size:19px;padding:0 24px}
 
 #ovl{position:absolute;inset:0 34px;z-index:20;background:rgba(6,7,10,.5);display:flex;align-items:center;justify-content:center}
 #ovl[hidden]{display:none}
@@ -135,7 +135,7 @@ body{background:var(--page);overflow-x:hidden;padding:8px max(8px,env(safe-area-
    <button class="b" data-act="panel" data-arg="settings" data-tip="Look, text size, hover bubbles, install mode and the optional GitHub sign in.">Settings</button>
    <button class="b" data-act="panel" data-arg="about" data-tip="What this is, what it collects (nothing), and how to remove it.">About</button></div>
   <div id="sum" class="glass"><div class="m" id="msg"></div>
-   <div class="sbox"><input id="q" placeholder="Search products" aria-label="Search products" autocomplete="off" data-tip="Type to filter the list by name, kind (for example controller) or status (for example update)."><button id="qx" data-act="clear" aria-label="Clear search" hidden>&times;</button></div>
+   <div class="sbox"><input id="q" placeholder="Search products" aria-label="Search products" autocomplete="off" data-tip="Search every product, whatever tab is open: by name, maker (korg), type of sound (reverb) or status (update). Small typos are fine."><button id="qx" data-act="clear" aria-label="Clear search" data-tip="Clear the search and go back to the tab you came from. Escape does the same." hidden>&times;</button></div>
    <button class="b" id="bSel" data-act="sel" data-tip="Update or install the products you ticked, one after another."></button>
    <button class="b pri" id="bAll" data-act="all"></button><i class="all" id="allbar"></i></div>
   <div id="bars"></div><div id="tabs" class="glass"></div><div id="list" tabindex="-1"></div><div id="fade"></div>
@@ -152,7 +152,7 @@ var P=/*DATA*/[];
 var APP='/*VERSION*/',NEXT='/*NEXT*/',CAT=document.querySelector('#top svg').outerHTML;
 var TABS=[['updates','Updates','Products that have a newer version than the one installed.'],['all','All','Every public Studio 87 product. Updates come first.'],['fx','VST and FX','VST3 effects, analysers, editors and tools.'],['synth','Synths','Synths and instruments.'],['controller','Controllers','Plugins that control a hardware synth or effect unit.'],['apps','Apps and logue','Standalone apps and logue units (minilogue xd, drumlogue).'],['installed','Installed','Products found on this computer.'],['none','Not installed','Products not installed yet. Pick Install on a row.']];
 var LINUX=/linux/i.test(navigator.platform)&&!/android/i.test(navigator.userAgent);
-var S={tab:'updates',q:'',sel:{},busy:{},queue:[],msg:{},prev:{},total:0,done:0,working:false,checking:0,when:'',look:'purr',large:false,bub:true,signed:false,store:'auto',mode:'all',route:'auto',cache:14,kept:0,offline:false,self:false,fail:false,results:[]};
+var S={tab:'updates',home:null,q:'',sel:{},busy:{},queue:[],msg:{},prev:{},total:0,done:0,working:false,checking:0,when:'',look:'purr',large:false,bub:true,signed:false,store:'auto',mode:'all',route:'auto',cache:14,kept:0,offline:false,self:false,fail:false,results:[]};
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function by(id){return P.find(function(p){return p.id===id})}
@@ -162,9 +162,44 @@ function can(p){return /update|none|unknown/.test(state(p))&&!S.offline}
 function word(p){return{update:'Update',none:'Install',unknown:'Update to sync',ok:'Up to date'}[state(p)]}
 var ST={update:['--accent','Update available'],ok:['--good','Up to date'],none:['--dim','Not installed'],norel:['--dim','No release yet'],unknown:['--info','Installed, version unknown']};
 function inTab(p,t){var s=state(p);return t==='all'||(t==='updates'?s==='update'||!!S.msg[p.id]:t==='installed'?/update|ok|unknown/.test(s):t==='none'?/none|norel/.test(s):p.cat===t)}
-function shown(){var w=S.q.toLowerCase().split(/\s+/).filter(Boolean);
- return P.filter(function(p){var h=(p.name+' '+p.kind+' '+ST[state(p)][1]+' '+p.about).toLowerCase();return inTab(p,S.tab)&&w.every(function(x){return h.indexOf(x)>=0})})
- .sort(function(a,b){var x=function(p){return state(p)==='update'||!!S.msg[p.id]};return x(b)-x(a)||a.name.localeCompare(b.name)})}
+/*SEARCH: the same rules as studio87_updater/search.py. An item is {name,keys,text,miss,upd}*/
+function words(s){return String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/([a-z])\1+/g,'$1').match(/[a-z0-9]+/g)||[]}
+function dist(a,b,lim){if(Math.abs(a.length-b.length)>lim)return lim+1;var bf=null,pv=[],i,j,c,d;for(j=0;j<=b.length;j++)pv.push(j);
+ for(i=1;i<=a.length;i++){c=[i];for(j=1;j<=b.length;j++){d=Math.min(pv[j]+1,c[j-1]+1,pv[j-1]+(a[i-1]!==b[j-1]?1:0));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d=Math.min(d,bf[j-2]+1);c.push(d)}bf=pv;pv=c}
+ return Math.min(pv[b.length],lim+1)}
+function allowed(w){return w.length<4?0:w.length<8?1:2}
+function entry(p){var n=words(p.name);return{name:n,joined:n.join(''),keys:words(p.keys),text:words(p.text),miss:p.miss}}
+function wordScore(e,w,typos){var st=function(x){return x.indexOf(w)===0},n=allowed(w);
+ if(e.name.some(st))return 60;if(w.length>1&&e.joined.indexOf(w)>=0)return 50;if(e.keys.some(st))return 40;
+ if(e.text.some(function(t){return st(t)||(w.length>3&&t.indexOf(w)>=0)}))return 20;
+ return typos&&n&&e.name.concat([e.joined],e.keys).some(function(k){return dist(w,k,n)<=n||(k.length>w.length&&dist(w,k.slice(0,w.length),n)<=n)})?10:0}
+function score(e,q,typos){var ws=words(q),all=ws.join(''),n=allowed(all);if(!ws.length)return 0;
+ if(e.joined.indexOf(all)===0)return 100000+(e.joined===all?1:0);
+ if(e.miss&&ws.indexOf('instaled')>=0&&ws.indexOf('not')<0)return 0;
+ if(all.length>5&&dist(all,e.joined,n)<=n)return 55000;
+ var g=ws.map(function(w){return wordScore(e,w,typos)});
+ if(g.every(Boolean))return Math.min.apply(0,g)*1000+g.reduce(function(a,b){return a+b},0);
+ if(all.length>3&&e.joined.indexOf(all)>=0)return 50000;
+ return typos&&n&&dist(all,e.joined,n)<=n?10000:0}
+function find(L,q){var E=L.map(function(p){return[p,entry(p)]}),t,h;
+ for(t=0;t<2;t++){h=E.map(function(x){return[score(x[1],q,!!t),x[0]]}).filter(function(x){return x[0]});
+  if(h.length)return h.sort(function(a,b){var x=a[1].name.toLowerCase(),y=b[1].name.toLowerCase();return b[0]-a[0]||!!b[1].upd-!!a[1].upd||(x<y?-1:x>y?1:0)}).map(function(x){return x[1]})}
+ return[]}
+function closest(L,q){q=words(q).join('');var best=0,name=null;if(q.length<3)return null;
+ L.forEach(function(p){var e=entry(p);[e.joined].concat(e.name).forEach(function(w){var z=Math.max(q.length,w.length),k=1-dist(q,w,z)/z;if(k>best){best=k;name=p.name}})});return best>=.5?name:null}
+/*END SEARCH*/
+function query(){return S.q.split(/\s+/).filter(Boolean).join(' ')}
+function pool(){if(!query())return P;
+ return find(P.map(function(p){var s=state(p);return{p:p,name:p.name,keys:p.keys,text:p.about+' '+ST[s][1]+(inTab(p,'installed')?' installed':''),miss:inTab(p,'none'),upd:s==='update'}}),query()).map(function(x){return x.p})}
+function shown(){var L=pool().filter(function(p){return inTab(p,S.tab)});
+ return query()?L:L.sort(function(a,b){var x=function(p){return state(p)==='update'||!!S.msg[p.id]};return x(b)-x(a)||a.name.localeCompare(b.name)})}
+function setq(q){S.q=q;if(query()&&S.home===null){S.home=S.tab;S.tab='all'}else if(!query()&&S.home!==null){S.tab=S.home;S.home=null}draw(1)}
+function emptyHTML(){var q=query(),f=q?pool().length:0,near=q&&!f?closest(P,q):null,B=function(c,act,arg,tip,t){return '<button class="b'+c+'" data-act="'+act+'" data-arg="'+esc(arg)+'" data-tip="'+tip+'">'+esc(t)+'</button>'},w='';
+ if(f)w=B(' pri','tab','all','Show the matches from every tab.',f===1?'Show the match':'Show all '+f+' matches');
+ else if(near)w=B(' pri','near',near,'Search for this product instead.','Did you mean '+near+'?');
+ else if(!q&&S.tab==='updates')w=B(' pri','tab','all','Show every public Studio 87 product (the All tab).','Browse all products');
+ if(q)w+=B('','clear','','Clear the search and go back to the tab you came from. Escape does the same.','Clear the search');
+ return '<div class="empty">'+CAT+'<div class="et">'+(f?'No match in '+TABS.filter(function(t){return t[0]===S.tab})[0][1]+'.':q?'Nothing matches \u201c'+esc(q)+'\u201d.':{updates:'Everything is up to date.',installed:'Nothing is installed yet.',none:'Everything is installed.'}[S.tab]||'Nothing here.')+'</div>'+(w?'<div class="ew">'+w+'</div>':'')+'</div>'}
 function pick(L){var u=L.filter(function(p){return state(p)==='update'}),n=L.filter(function(p){return state(p)==='none'});return S.offline?[]:u.length?u:n}
 function ticked(){return P.filter(function(p){return S.sel[p.id]&&can(p)})}
 var ARW='<svg viewBox="0 0 18 9"><path d="M0 4.5H16M12.5 1 16.3 4.5 12.5 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
@@ -180,9 +215,9 @@ function rowHTML(p){var s=state(p),b=!!S.busy[p.id],on=can(p)&&!b&&!S.working,a=
  '<div class="mt">'+(none?'Nothing to install yet. The project page shows what it will be.':[p.date,p.size,p.how,p.test?'test build':''].filter(Boolean).join(' &nbsp;&middot;&nbsp; '))+'</div></div>'+
  '<div class="bt">'+(none?'':'<button class="b'+(on&&s!=='unknown'?' pri':'')+'" data-act="one"'+a+(on?'':' disabled')+' data-tip="Download, verify the SHA256 checksums, then install '+p.latest+'. Installers are not code-signed: Windows or macOS may show a warning. Nothing is installed until you click.">'+word(p)+'</button><button class="b" data-act="log"'+a+' data-tip="Read the release notes for every version newer than the one you have.">Changelog</button>')+
  '<button class="b" data-tip="Open the project page in your browser." data-act="web" data-arg="'+p.id+'">GitHub</button>'+(S.prev[p.id]?'<button class="b" data-act="back"'+a+' data-tip="Put back version '+S.prev[p.id]+', the one that was installed before the last update. The newer one is removed.">Roll back</button>':'')+'</div></div>'}
-function draw(top){hide();var L=shown(),nu=P.filter(function(p){return state(p)==='update'}).length,ni=P.filter(function(p){return inTab(p,'installed')}).length,l=$('#list'),y=l.scrollTop;
- $('#tabs').innerHTML=TABS.map(function(t){var n=P.filter(function(p){return t[0]==='updates'?state(p)==='update':inTab(p,t[0])}).length;return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-act="tab" data-arg="'+t[0]+'" data-tip="'+t[2]+'">'+t[1]+'<em>'+n+'</em></button>'}).join('');
- l.innerHTML=L.length?L.map(rowHTML).join(''):'<div class="empty">'+CAT+(S.q?'Nothing matches your search.':{updates:'Everything is up to date.',installed:'Nothing is installed yet.',none:'Everything is installed.'}[S.tab]||'Nothing here.')+(S.tab==='updates'&&!S.q?'<br><button class="b pri" data-act="tab" data-arg="all">Browse all products</button>':'')+'</div>';l.scrollTop=top?0:y;
+function draw(top){hide();var L=shown(),Q=pool(),nu=P.filter(function(p){return state(p)==='update'}).length,ni=P.filter(function(p){return inTab(p,'installed')}).length,l=$('#list'),y=l.scrollTop;
+ $('#tabs').innerHTML=TABS.map(function(t){var n=Q.filter(function(p){return t[0]==='updates'?state(p)==='update':inTab(p,t[0])}).length;return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-act="tab" data-arg="'+t[0]+'" data-tip="'+t[2]+'">'+t[1]+'<em>'+n+'</em></button>'}).join('');
+ l.innerHTML=L.length?L.map(rowHTML).join(''):emptyHTML();l.scrollTop=top?0:y;
  var h,s;if(S.working){h='Updating '+Math.min(S.done+1,S.total)+' of '+S.total;s=by(S.queue[0]).name+'. You can keep browsing.'}
  else{h=S.checking?'Checking GitHub...':nu?pl(nu,'update')+' ready':'Everything is up to date';s=S.note||(S.when?(S.offline?'Last checked ':'Checked at ')+S.when+'. ':'')+pl(P.length,'product')+', '+ni+' installed.'}
  $('#msg').innerHTML='<b'+(nu&&!S.working&&!S.checking?' class="up"':'')+'>'+h+'</b><span>'+esc(s)+'</span>';
@@ -241,7 +276,7 @@ stage.addEventListener('mouseleave',hide);stage.addEventListener('pointerdown',h
 stage.addEventListener('click',function(e){if(e.target.id==='code')e.target.select();var t=e.target.closest('[data-act]');if(e.target.id==='ovl')return close();if(!t||t.disabled)return;var g=t.dataset.arg,p;
  switch(t.dataset.act){
  case 'check':check();break;case 'panel':panel(g);break;case 'close':close();break;
- case 'tab':S.tab=g;draw(1);break;case 'clear':S.q=$('#q').value='';draw(1);$('#q').focus();break;
+ case 'tab':S.tab=g;draw(1);break;case 'clear':setq($('#q').value='');$('#q').focus();break;case 'near':setq($('#q').value=g);break;
  case 'tick':S.sel[g]=!S.sel[g];draw();break;case 'one':run([by(g)]);break;
  case 'sel':panel('confirm',ticked());break;case 'all':var k=pick(shown());k.length===1?run(k):panel('confirm',k);break;
  case 'go':close();run(S.ask);break;case 'stop':S.stop=true;draw();break;case 'retry':close();S.fail=false;run(S.results.filter(function(r){return !r[1]}).map(function(r){return by(r[0])}));break;
@@ -253,8 +288,8 @@ stage.addEventListener('click',function(e){if(e.target.id==='code')e.target.sele
  case 'copy':var cd=$('#code');cd.select();try{navigator.clipboard.writeText(cd.value).catch(function(){document.execCommand('copy')})}catch(x){document.execCommand('copy')}
   if(g)setTimeout(function(){S.signed=true;panel('settings')},900);else t.textContent='Copied';break;
  case 'zoom':size(S.z+g*.1,1);break;case 'fit':reset();break}});
-$('#q').addEventListener('input',function(e){S.q=e.target.value;draw(1)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('#ovl').hidden)close();else if(S.q){S.q=$('#q').value='';draw(1)}}
+$('#q').addEventListener('input',function(e){setq(e.target.value)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('#ovl').hidden)close();else if(S.q)setq($('#q').value='')}
  if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();$('#q').focus()}});
 function look(){$('#frame').dataset.look=S.look;stage.classList.toggle('large',S.large)}
 

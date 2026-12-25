@@ -288,7 +288,7 @@
    "default": "Fits your screen, at most 100%"
   },
   "Clear search": {
-   "range": "Click; also Escape",
+   "range": "Click; also Escape. Goes back to the tab you started from",
    "default": "Hidden while the box is empty"
   },
   "Large text": {

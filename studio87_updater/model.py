@@ -212,19 +212,8 @@ def in_tab(row, tab):
     return row.product.cat == tab
 
 
-def matches(row, query):
-    """Every word of the query must appear in the name, kind, category or status text (case-insensitive)."""
-    words = (query or "").lower().split()
-    if not words:
-        return True
-    hay = " ".join([row.product.name, row.product.kind_label, CAT_LABEL.get(row.product.cat, ""),
-                    STATUS_TEXT[row.status], status_line(row), installed_text(row), row.product.about]).lower()
-    return all(w in hay for w in words)
-
-
-def filter_rows(rows, tab="all", query=""):
-    return [r for r in rows if in_tab(r, tab) and matches(r, query)]
-
+def filter_rows(rows, tab="all"):
+    return [r for r in rows if in_tab(r, tab)]
 
 
 # ---- contextual bulk buttons: only updates count as updates, fresh installs are installs ----

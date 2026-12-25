@@ -1,4 +1,4 @@
-"""The Qt window, ported from the approved mockup (docs/mockup/updater-v15.html): design size 1047 x 1150, scaled to the window.
+"""The Qt window, ported from the approved mockup (docs/mockup/updater-v16.html): design size 1047 x 1150, scaled to the window.
 row.py paints one product, panels.py holds everything that opens on top, widgets.py the glass, theme.py the colours."""
 import sys
 import time
@@ -11,6 +11,7 @@ from .. import APP_NAME, __version__
 from .. import batch as BA
 from .. import link as LK
 from .. import model as MD
+from .. import search as SR
 from .. import selfupdate as SU
 from ..service import Service
 from .panels import SIGNIN, Panels
@@ -82,6 +83,7 @@ class StudioRoot(Panels, QWidget):
         self.W, self.H = DW, DH
         self.resize(DW, DH)
         self.rows, self.view_rows, self.tab = [], [], "updates"      # always opens on Updates
+        self.found, self.home_tab = [], None                          # search hits, and the tab the search started from
         self.selected, self.installing, self.checking = set(), False, False
         self.thumbs, self.noshot = {}, set()
         self.status, self.notice = "", ""       # the line under the headline; a problem worth its own colour
@@ -128,7 +130,8 @@ class StudioRoot(Panels, QWidget):
         self.b_all = Btn("Update all", self, "primary")
         self.b_sel = Btn("Update selected", self)
         self.b_stop = Btn("Stop after this one", self)
-        self.b_browse = Btn("Browse all products", self, "primary", 19)
+        self.b_browse = Btn("Browse all products", self, "primary", 19)     # the empty screen: the way out of it
+        self.b_unsearch = Btn("Clear the search", self, "normal", 19)
         self.b_self = Btn("Update the updater", self, "primary", 16)
         self.scroll = QScrollArea(self)
         self.scroll.setFrameShape(QScrollArea.Shape.NoFrame)
@@ -141,10 +144,10 @@ class StudioRoot(Panels, QWidget):
         self.scroll.setWidget(self.inner)
         self.fade = Fade(self)
         self.allrows = []
-        for b in (self.b_clear, self.b_sel, self.b_stop, self.b_browse, self.b_self):
+        for b in (self.b_clear, self.b_sel, self.b_stop, self.b_browse, self.b_unsearch, self.b_self):
             b.hide()
         for b, fn in ((self.b_check, self.start_check), (self.b_set, self.show_settings), (self.b_about, self.show_about), (self.b_stop, self.stop_queue),
-                      (self.b_self, self.start_self_update), (self.b_clear, self.search.clear), (self.b_browse, lambda: self.set_tab("all")),
+                      (self.b_self, self.start_self_update), (self.b_clear, self.search.clear), (self.b_browse, self.leave_empty), (self.b_unsearch, self.search.clear),
                       (self.b_all, lambda: self.update_rows(MD.all_targets(self.view_rows))),
                       (self.b_sel, lambda: self.update_rows([r for r in self.rows if r.product.repo in self.selected and r.can_install])),
                       (self.b_zoom_out, lambda: self.win and self.win.zoom(-0.1)), (self.b_zoom_in, lambda: self.win and self.win.zoom(0.1)),
@@ -155,13 +158,15 @@ class StudioRoot(Panels, QWidget):
           self.svc.catalog_text()[0].capitalize())
         B(self.b_set, "Look, text size, hover bubbles, install mode and the optional GitHub sign in.")
         B(self.b_about, "What this is, what it collects (nothing), and how to remove it.")
-        B(self.search, "Type to filter the list by name, kind (for example controller) or status (for example update).")
-        B(self.b_clear, "Empty the search box. Escape does the same.")
+        B(self.search, "Search every product, whatever tab is open: by name, maker (korg), type of sound (reverb) or status (update). Small typos are fine.")
+        B(self.b_clear, "Clear the search and go back to the tab you came from. Escape does the same.")
+        B(self.b_unsearch, "Clear the search and go back to the tab you came from. Escape does the same.")
         B(self.b_all, lambda: "Install every product shown that is not installed yet." if self.b_all.text().startswith("Install") else
           "Update every product that has a newer version. Products with an unknown installed version are left alone.")
         B(self.b_sel, "Update or install the products you ticked, one after another.")
         B(self.b_stop, "Finish the current product, then stop the rest.")
-        B(self.b_browse, "Show every public Studio 87 product (the All tab).")
+        B(self.b_browse, lambda: {"near": "Search for this product instead.", "wider": "Show the matches from every tab."}.get(
+            self.way_out()[1], "Show every public Studio 87 product (the All tab)."))
         B(self.b_self, lambda: "Offline. The update needs the internet to download." if self.svc.offline else
           "Download the newer Studio 87 Gear Updater, check its SHA256, then hand over to its installer. Nothing is replaced until the check passes; the old version keeps working if anything fails.")
         B(self.b_zoom_out, "Smaller. Drag a corner to scale everything; drag a side to change only the width or the height.")
@@ -201,13 +206,17 @@ class StudioRoot(Panels, QWidget):
         self.scroll.setGeometry(X0, ly, cw, max(100, H - ly))
         self.fade.setGeometry(CHEEK, H - 34, W - 2 * CHEEK, 34)
         self.fade.raise_()
-        self.b_browse.raise_()          # it sits where the list is, so it must be above it to get the click
+        self.b_browse.raise_()          # these sit where the list is, so they must be above it to get the click
+        self.b_unsearch.raise_()
         for i, rw in enumerate(self.allrows):
             rw.set_width(cw)
             rw.move(0, i * (ROW_H + ROW_GAP))
         self.inner.resize(cw, max(1, len(self.view_rows)) * (ROW_H + ROW_GAP) + 6)
-        bw = self.b_browse.natural(24)
-        self.b_browse.setGeometry((W - bw) // 2, ly + 360, bw, 42)
+        ways = [b for b in (self.b_browse, self.b_unsearch) if b.isVisibleTo(self)]
+        x = (W - sum(b.natural(24) for b in ways) - 12 * (len(ways) - 1)) // 2
+        for b in ways:
+            b.setGeometry(x, ly + 360, b.natural(24), 42)
+            x += b.width() + 12
         if self.overlay is not None:
             self.overlay.relayout()
         self.update()
@@ -310,8 +319,8 @@ class StudioRoot(Panels, QWidget):
     def empty_text(self):
         if not self.rows:
             return "Checking GitHub..." if self.checking else "Nothing to show yet. Click Check for updates."
-        if self.search.text().strip():
-            return "Nothing matches your search."
+        if self.query():
+            return "No match in %s." % dict(MD.TABS)[self.tab] if self.found else "Nothing matches \u201c%s\u201d." % elide(self.query(), font(26, W600), 420)
         none_yet = not any(MD.in_tab(r, "installed") for r in self.rows)
         return {"updates": "Nothing is installed yet. Pick something nice." if none_yet else "Everything is up to date.", "installed": "Nothing is installed yet.",
                 "notinstalled": "Everything is installed."}.get(self.tab, "Nothing here.")
@@ -350,16 +359,43 @@ class StudioRoot(Panels, QWidget):
         self.refresh_list()
         self.scroll.verticalScrollBar().setValue(0)
 
+    def query(self):
+        return " ".join(self.search.text().split())
+
     def on_search(self, _text):
+        """A search looks through every product, so it opens the All tab; without one you are back where you started."""
         self.focus_repo = None
+        if self.query() and self.home_tab is None:
+            self.home_tab, self.tab = self.tab, "all"
+        elif not self.query() and self.home_tab is not None:
+            self.tab, self.home_tab = self.home_tab, None
         self.refresh_list()
         self.scroll.verticalScrollBar().setValue(0)
+
+    def way_out(self):
+        """(button text, what it does) for an empty list: matches in other tabs, the closest name, or all products."""
+        if not self.rows or self.view_rows:
+            return "", ""
+        if self.found:
+            return ("Show the match" if len(self.found) == 1 else "Show all %d matches" % len(self.found)), "wider"
+        if self.query():
+            near = SR.closest(self.rows, self.query())
+            return ("Did you mean %s?" % near, "near") if near else ("", "")
+        return ("Browse all products", "browse") if self.tab == "updates" else ("", "")
+
+    def leave_empty(self):
+        if self.way_out()[1] == "near":
+            self.search.setText(SR.closest(self.rows, self.query()))
+        else:
+            self.set_tab("all")
 
     def refresh_list(self):
         self.bubbles.hide()
         seen = {rw.row.product.repo: (rw.message, rw.ok) for rw in self.allrows if rw.row is not None and rw.message}
         self.messages.update(seen)
-        self.view_rows = MD.filter_rows(self.rows, self.tab, self.search.text())
+        self.found = SR.search(self.rows, self.query())          # empty without a query
+        pool = self.found if self.query() else self.rows
+        self.view_rows = MD.filter_rows(pool, self.tab)
         while len(self.allrows) < len(self.view_rows):
             self.allrows.append(RowWidget(self, self.inner))
         for i, rw in enumerate(self.allrows):
@@ -373,7 +409,7 @@ class StudioRoot(Panels, QWidget):
                 rw.row, rw.message = None, ""
                 rw.hide()
         for k, b in self.tabs.items():
-            b.count = sum(1 for r in self.rows if MD.in_tab(r, k))
+            b.count = len(MD.filter_rows(pool, k))              # while searching: the matches in that tab
             b.setChecked(k == self.tab)
         targets = [] if self.offline_line else MD.all_targets(self.view_rows)
         self.b_all.setText(MD.all_label(targets) if targets else MD.all_label([]))
@@ -386,7 +422,10 @@ class StudioRoot(Panels, QWidget):
         self.b_clear.setVisible(bool(self.search.text()))
         self.b_self.setVisible(self.self_rel is not None)
         self.b_self.setEnabled(not self.self_busy and not self.installing and not self.svc.offline)
-        self.b_browse.setVisible(bool(self.rows) and not self.view_rows and self.tab == "updates" and not self.search.text())
+        way = self.way_out()[0]
+        self.b_browse.setText(way)
+        self.b_browse.setVisible(bool(way))
+        self.b_unsearch.setVisible(bool(self.rows and self.query()) and not self.view_rows)
         self.relayout(self.W, self.H)
         self.load_visible_thumbs()
 
@@ -757,7 +796,7 @@ class StudioRoot(Panels, QWidget):
         self.search.blockSignals(True)
         self.search.setText("")
         self.search.blockSignals(False)
-        self.tab = "all"
+        self.tab, self.home_tab = "all", None
         self.focus_repo = act.product
         self.refresh_list()
         for i, r in enumerate(self.view_rows):

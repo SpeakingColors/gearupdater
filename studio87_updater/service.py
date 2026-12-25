@@ -153,9 +153,11 @@ class Service:
             return
         if m.owner != self.manifest.owner or not m.products:
             return
-        built_in = {p.repo: p.about for p in self.manifest.products}
+        built_in = {p.repo: p for p in self.manifest.products}
         for p in m.products:
-            p.about = p.about or built_in.get(p.repo, "")
+            if p.repo in built_in:
+                p.about = p.about or built_in[p.repo].about
+                p.keywords = p.keywords or built_in[p.repo].keywords
         self.manifest = m
         self.products = list(m.products)
         self.record.apply_renames(m.renamed)

@@ -34,6 +34,7 @@ class Product:
     owner: str = "SpeakingColors"
     category: str = ""                               # fx | synth | controller | apps ; empty = from kind
     about: str = ""                                  # one plain line: what it is
+    keywords: str = ""                               # extra words the search finds it by (maker, type of sound)
 
     @property
     def cat(self):
@@ -123,7 +124,8 @@ def parse_manifest(data):
             raise ManifestError("%s: 'detect' may only hold names" % repo)
         products.append(Product(repo=repo, name=name, kind=kind, install=install,
                                 detect=detect, branch=raw.get("branch", "main"), owner=owner,
-                                category=raw.get("category", ""), about=" ".join(str(raw.get("about") or "").split())[:140]))
+                                category=raw.get("category", ""), about=" ".join(str(raw.get("about") or "").split())[:140],
+                                keywords=" ".join(str(raw.get("keywords") or "").split())[:200]))
     return Manifest(owner=owner, products=products, ignore=[r.lower() for r in data.get("ignore", [])],
                     renamed={str(k): str(v) for k, v in (data.get("renamed") or {}).items()})
 

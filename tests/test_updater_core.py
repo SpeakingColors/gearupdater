@@ -16,6 +16,7 @@ from studio87_updater import installed as I
 from studio87_updater import install as INS
 from studio87_updater import manifest as M
 from studio87_updater import model as MD
+from studio87_updater import search as SR
 from studio87_updater import releases as R
 from studio87_updater import version as V
 from studio87_updater import paths as P
@@ -637,18 +638,17 @@ class CatalogTests(T):
 
     def test_search_by_name_kind_and_status(self):
         rows = self.rows()
-        names = lambda q: [r.product.name for r in MD.filter_rows(rows, "all", q)]
+        names = lambda q: [r.product.name for r in SR.search(rows, q)]
         self.assertEqual(names("hairball"), ["Hairball"])
         self.assertIn("PunchPaw", names("PUNCH"))
-        got = MD.filter_rows(rows, "all", "logue")
+        got = SR.search(rows, "logue")
         self.assertTrue(got and all(r.product.kind == "logue" or r.product.cat == "apps" or "logue" in r.product.name.lower() for r in got))
         self.assertEqual(names("update available"), ["Hairball"])
         self.assertIn("Furchild", names("not installed"))
         self.assertEqual(names("hairball furchild"), [])
-        self.assertEqual(len(names("   ")), len(rows))
         self.assertEqual(names("hair"), ["Hairball"])
-        self.assertEqual([r.product.name for r in MD.filter_rows(rows, "fx", "hair")], ["Hairball"])
-        self.assertEqual(MD.filter_rows(rows, "synth", "hair"), [])
+        self.assertEqual([r.product.name for r in MD.filter_rows(SR.search(rows, "hair"), "fx")], ["Hairball"])
+        self.assertEqual(MD.filter_rows(SR.search(rows, "hair"), "synth"), [])
 
     def test_exclusions_and_no_private_names(self):
         m = M.load_manifest()

@@ -484,6 +484,60 @@ class GuiV012(unittest.TestCase):
         root.apply_look()
         self.assertEqual(THEME.up, 0)
 
+    def count(self, root):
+        return {k: b.count for k, b in root.tabs.items()}
+
+    def test_a_search_looks_everywhere_and_clearing_it_goes_back(self):
+        self.make(staged={"Hairball": "9.9.9"})                  # installed and newer than the release: nothing to update
+        root = self.open_and_check()
+        before = self.count(root)
+        self.assertEqual((root.tab, root.view_rows), ("updates", []))
+        root.search.setText("h")
+        root.search.setText("hairball")
+        self.assertEqual([r.product.name for r in root.view_rows], ["Hairball"])
+        self.assertTrue(root.tab == "all" and root.tabs["all"].isChecked())
+        self.assertEqual(self.count(root), dict(updates=0, all=1, fx=1, synth=0, controller=0, apps=0, installed=1, notinstalled=0))
+        root.tabs["updates"].click()                              # narrow it: nothing here, but it says where to look
+        self.assertEqual((root.view_rows, root.empty_text(), root.b_browse.text()), ([], "No match in Updates.", "Show the match"))
+        self.reachable(root)
+        root.b_browse.click()
+        self.assertEqual((root.tab, len(root.view_rows)), ("all", 1))
+        root.tabs["installed"].click()
+        self.assertEqual([r.product.name for r in root.view_rows], ["Hairball"])
+        for clear in (root.b_clear.click, lambda: root.key("escape"), lambda: root.search.setText("  ")):
+            clear()
+            self.assertEqual((root.tab, self.count(root)), ("updates", before))
+            root.search.setText("hairball")
+            self.assertEqual(root.tab, "all")
+        root.search.clear()
+        root.set_tab("synth")
+        root.search.setText("reverb")
+        root.search.clear()
+        self.assertEqual(root.tab, "synth")
+
+    def test_an_empty_search_suggests_the_closest_name(self):
+        self.make(staged={})
+        root = self.open_and_check()
+        root.search.setText("pawpoly")
+        self.assertEqual((root.view_rows, root.empty_text(), root.b_browse.text()), ([], "Nothing matches \u201cpawpoly\u201d.", "Did you mean MeowPoly?"))
+        self.assertTrue(root.b_unsearch.isVisibleTo(root))
+        self.reachable(root)
+        root.b_browse.click()
+        self.assertEqual((root.search.text(), root.view_rows[0].product.name), ("MeowPoly", "MeowPoly"))
+        root.search.setText("zzzz")
+        self.assertFalse(root.b_browse.isVisibleTo(root))
+        self.reachable(root)
+        root.b_unsearch.click()
+        self.assertEqual((root.search.text(), root.tab), ("", "updates"))
+        self.assertFalse(root.b_unsearch.isVisibleTo(root))
+        self.assertEqual(root.b_browse.text(), "Browse all products")
+
+    def test_a_long_search_text_stays_inside_the_window(self):
+        self.make(staged={})
+        root = self.open_and_check()
+        root.search.setText("w" * 300)
+        self.assertLess(len(root.empty_text()), 80)
+
     def test_the_wood_and_the_cat_are_the_suite_ones(self):
         gui = "".join(f.read_text() for f in (ROOT / "studio87_updater" / "gui").glob("*.py"))
         for old in ("3d2210", "FF7BB1", "7b4a26"):

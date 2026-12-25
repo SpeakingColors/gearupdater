@@ -50,7 +50,7 @@
       143,
       36
      ],
-     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 19:04",
+     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 18:46",
      "n": 4,
      "range": "Click",
      "default": "Also runs once when the app opens"
@@ -89,7 +89,7 @@
       196,
       40
      ],
-     "tip": "Type to filter the list by name, kind (for example controller) or status (for example update).",
+     "tip": "Search every product, whatever tab is open: by name, maker (korg), type of sound (reverb) or status (update). Small typos are fine.",
      "n": 7,
      "range": "Any text",
      "default": "Empty"
@@ -102,9 +102,9 @@
       30,
       30
      ],
-     "tip": "Empty the search box. Escape does the same.",
+     "tip": "Clear the search and go back to the tab you came from. Escape does the same.",
      "n": 8,
-     "range": "Click; also Escape",
+     "range": "Click; also Escape. Goes back to the tab you started from",
      "default": "Hidden while the box is empty"
     },
     {
@@ -510,7 +510,7 @@
       143,
       36
      ],
-     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 19:04",
+     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 18:46",
      "n": 2,
      "range": "Click",
      "default": "-"
@@ -1248,5 +1248,5 @@
   1047,
   1150
  ],
- "version": "0.2.1"
+ "version": "0.2.2"
 }

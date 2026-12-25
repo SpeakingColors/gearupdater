@@ -36,7 +36,18 @@ MUTATIONS = [
     ("github.py", "h.get(\"x-ratelimit-remaining\") == \"0\"", "False"),
     ("model.py", "return UPDATE if upd else CURRENT", "return CURRENT if upd else UPDATE"),
     ("model.py", "        elif p.checks_releases:\n            try:", "        elif True:\n            try:"),
-    ("model.py", "    return all(w in hay for w in words)", "    return any(w in hay for w in words)"),
+    ("search.py", "        if all(got):", "        if any(got):"),
+    ("search.py", "    for typos in (False, True):", "    for typos in (False,):"),
+    ("search.py", "    for typos in (False, True):", "    for typos in (True,):"),
+    ("search.py", "key=lambda h: (-h[0], ", "key=lambda h: ("),
+    ("search.py", "h[1].status != MD.UPDATE, ", ""),
+    ("search.py", "            return NEAR * 1000", "            return TYPO * 1000"),
+    ("search.py", "    return name if best >= 0.5 else None", "    return name"),
+    ("service.py", "                p.keywords = p.keywords or built_in[p.repo].keywords\n", ""),
+    ("gui/app.py", "self.home_tab, self.tab = self.tab, \"all\"", "self.home_tab = self.tab"),
+    ("gui/app.py", "self.tab, self.home_tab = self.home_tab, None", "self.home_tab = None"),
+    ("gui/app.py", "b.count = len(MD.filter_rows(pool, k))", "b.count = len(MD.filter_rows(self.rows, k))"),
+    ("gui/app.py", "        self.b_unsearch.raise_()\n", ""),
     ("model.py", "    if tab == \"updates\":\n        return row.status == UPDATE", "    if tab == \"updates\":\n        return True"),
     ("model.py", "            if rels == MISSING:", "            if False:"),
     ("manifest.py", "        return {\"controller\": \"controller\", \"logue\": \"apps\"", "        return {\"controller\": \"fx\", \"logue\": \"apps\""),
@@ -95,7 +106,7 @@ MUTATIONS = [
 
 
 def run_tests():
-    return subprocess.run([sys.executable, "-m", "unittest", "discover", "tests"], cwd=ROOT,
+    return subprocess.run([sys.executable, "-m", "unittest", "discover", "-f", "tests"], cwd=ROOT,
                           capture_output=True, text=True).returncode
 
 

@@ -11,6 +11,6 @@
   <launchable type="desktop-id">io.github.speakingcolors.Studio87GearUpdater.desktop</launchable>
   <url type="homepage">https://github.com/SpeakingColors/gearupdater</url>
   <provides><binary>studio87-gearupdater</binary><mediatype>x-scheme-handler/studio87</mediatype></provides>
-  <releases><release version="0.2.1" date="2026-12-24"/></releases>
+  <releases><release version="0.2.2" date="2026-12-25"/></releases>
   <content_rating type="oars-1.1"/>
 </component>

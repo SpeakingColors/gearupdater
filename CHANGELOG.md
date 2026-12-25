@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.2
+- Search looks through every product, whatever tab is open: start typing and the All tab opens with every match. Before, it only searched the open tab, so an up to date product was "not found" on Updates.
+- While you search, the number on each tab is the matches in it, and a click on a tab narrows the result. Clear the search (the cross or Escape) and you are back on the tab you started from.
+- Best match first: names that start with what you typed, then other names, then makers and kinds of sound, then descriptions.
+- Forgiving: spaces, doubled letters and small typos do not matter ("mini logue", "supersaw", "whisker wave", "purstressor").
+- Makers and kinds of sound work: "yamaha", "korg", "novation", "reverb", "compressor".
+- When nothing matches, it offers the closest name ("Did you mean MeowPoly?") and a button to clear the search. When the match is in another tab, it says so and shows it.
+
 ## v0.2.1
 - Sign in with GitHub: the code can be selected and copied. New buttons: Copy code, and Copy and open GitHub. The browser no longer opens by itself on top of the code.
 - Windows: one administrator prompt for the whole batch, also with "Just for me". Every plugin installer used to ask on its own there, because the installers always need administrator rights.

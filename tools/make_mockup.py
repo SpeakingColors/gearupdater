@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 from replay import STAGED  # noqa: E402
-from studio87_updater import __version__, manifest as M, model as MD, releases as R  # noqa: E402
+from studio87_updater import __version__, manifest as M, model as MD, releases as R, search as SR  # noqa: E402
 
 ASSETS, OUT = ROOT / "studio87_updater" / "assets", ROOT / "docs" / "mockup"
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700'
@@ -54,7 +54,7 @@ def products(catalog_dir):
             rels = rels[:1]
         row = MD.Row(product=p, releases=rels)
         inst = STAGED.get(p.repo)
-        d = dict(id=p.repo, name=p.name, cat=p.cat, kind=p.tag, about=p.about, inst=inst, latest=None)
+        d = dict(id=p.repo, name=p.name, cat=p.cat, kind=p.tag, about=p.about, keys=SR.fields(row)[1], inst=inst, latest=None)
         if rels:
             r = rels[0]
             a = r.zip_asset("windows")
@@ -82,7 +82,7 @@ def main(argv):
                      ("/*DATA*/[]", data), ("/*VERSION*/", __version__), ("/*NEXT*/", "%d.%d.%d" % (a, b, c + 1))):
         assert src.count(key) == 1, key
         src = src.replace(key, val)
-    (OUT / "updater-v15.html").write_text(src.replace("/*FONTS*/", FONTS))
+    (OUT / "updater-v16.html").write_text(src.replace("/*FONTS*/", FONTS))
     faces = "".join('@font-face{font-family:"%s";font-style:%s;font-weight:%s;src:url(fonts/%s) format("woff2")}' % f for f in (
         ("Barlow Condensed", "normal", 500, "barlow-condensed-latin-500-normal.woff2"), ("Barlow Condensed", "normal", 600, "barlow-condensed-latin-600-normal.woff2"),
         ("Barlow Condensed", "normal", 700, "barlow-condensed-latin-700-normal.woff2"), ("Barlow Condensed", "italic", 700, "barlow-condensed-latin-700-italic.woff2"),
@@ -90,7 +90,7 @@ def main(argv):
     head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
             '<style>body{margin:0}[hidden]{display:none!important}%s</style>\n' % faces)
     (OUT / "index.html").write_text(head + src.replace("/*FONTS*/", ""))
-    print("mockup v15 written")
+    print("mockup v16 written")
 
 
 if __name__ == "__main__":

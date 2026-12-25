@@ -40,7 +40,8 @@
     "vst3": "PunchPaw",
     "flatpak": "PunchPaw"
    },
-   "about": "Kick and drum limiter with timing that follows the hit. Threshold, compression, output, done."
+   "about": "Kick and drum limiter with timing that follows the hit. Threshold, compression, output, done.",
+   "keywords": "kick drum limiter dynamics"
   },
   {
    "repo": "Furchild",
@@ -50,7 +51,8 @@
     "vst3": "Furchild",
     "flatpak": "Furchild"
    },
-   "about": "Variable-mu tube limiter in the classic stereo style, for smooth, expensive sounding buses."
+   "about": "Variable-mu tube limiter in the classic stereo style, for smooth, expensive sounding buses.",
+   "keywords": "tube limiter compressor bus dynamics"
   },
   {
    "repo": "FetlinePounce",
@@ -60,7 +62,8 @@
     "vst3": "FetlinePounce",
     "flatpak": "FetlinePounce"
    },
-   "about": "FET style limiter: fast, punchy compression for drums, vocals, bass and buses."
+   "about": "FET style limiter: fast, punchy compression for drums, vocals, bass and buses.",
+   "keywords": "fet limiter compressor drums dynamics"
   },
   {
    "repo": "LapCat2A",
@@ -70,7 +73,8 @@
     "vst3": "LapCat2A",
     "flatpak": "LapCat2A"
    },
-   "about": "Optical leveler in the LA-2A spirit. Thickens supersaw leads and pads, kind to vocals."
+   "about": "Optical leveler in the LA-2A spirit. Thickens supersaw leads and pads, kind to vocals.",
+   "keywords": "optical opto compressor leveler vocals dynamics"
   },
   {
    "repo": "Apurrr2500",
@@ -80,7 +84,8 @@
     "vst3": "Apurrr2500",
     "flatpak": "Apurrr2500"
    },
-   "about": "Stereo bus compressor made for gluing a whole mix together."
+   "about": "Stereo bus compressor made for gluing a whole mix together.",
+   "keywords": "bus compressor glue mix dynamics"
   },
   {
    "repo": "Pawltec",
@@ -90,7 +95,8 @@
     "vst3": "Pawltec",
     "flatpak": "Pawltec"
    },
-   "about": "Tube style program EQ: boost and cut the lows at once, open up the highs."
+   "about": "Tube style program EQ: boost and cut the lows at once, open up the highs.",
+   "keywords": "tube eq equalizer equaliser passive"
   },
   {
    "repo": "CatRack",
@@ -100,7 +106,8 @@
     "vst3": "CatRack",
     "flatpak": "CatRack"
    },
-   "about": "A rack for up to 12 of our effects in one window, in any order, with parallel pairs."
+   "about": "A rack for up to 12 of our effects in one window, in any order, with parallel pairs.",
+   "keywords": "rack chain host effects multi effect"
   },
   {
    "repo": "hairball",
@@ -110,7 +117,8 @@
     "vst3": "Hairball",
     "flatpak": "Hairball"
    },
-   "about": "Freeze it, shred it, turn it into something else. A grain based audio transformer."
+   "about": "Freeze it, shred it, turn it into something else. A grain based audio transformer.",
+   "keywords": "granular grain freeze glitch sound design"
   },
   {
    "repo": "catcrusher-vst",
@@ -120,7 +128,8 @@
     "vst3": "Cat Crusher",
     "flatpak": "CatCrusher"
    },
-   "about": "Distortion, compressor and filter in one, with a live view of what the drive does."
+   "about": "Distortion, compressor and filter in one, with a live view of what the drive does.",
+   "keywords": "distortion compressor filter drive bitcrusher saturation"
   },
   {
    "repo": "catspacer",
@@ -130,7 +139,8 @@
     "vst3": "Cat Spacer",
     "flatpak": "CatSpacer"
    },
-   "about": "Spectral sidechain ducker. The kick or vocal carves its own space in the main sound."
+   "about": "Spectral sidechain ducker. The kick or vocal carves its own space in the main sound.",
+   "keywords": "sidechain ducker ducking spectral pump"
   },
   {
    "repo": "FatCat",
@@ -140,7 +150,8 @@
     "vst3": "Fat Cat",
     "flatpak": "FatCat"
    },
-   "about": "Saturator that keeps your dynamics, so it sounds the same at any input level."
+   "about": "Saturator that keeps your dynamics, so it sounds the same at any input level.",
+   "keywords": "saturator saturation drive warmth"
   },
   {
    "repo": "meowbass",
@@ -150,7 +161,8 @@
     "vst3": "Meowbass",
     "flatpak": "Meowbass"
    },
-   "about": "Bass enhancer that adds harmonics, so small speakers suggest deep bass."
+   "about": "Bass enhancer that adds harmonics, so small speakers suggest deep bass.",
+   "keywords": "bass enhancer harmonics low end sub"
   },
   {
    "repo": "Meowximizer",
@@ -160,7 +172,8 @@
     "vst3": "Meowximizer",
     "flatpak": "Meowximizer"
    },
-   "about": "Enhancer, bass booster and exciter in three bands, with an output limiter."
+   "about": "Enhancer, bass booster and exciter in three bands, with an output limiter.",
+   "keywords": "maximizer enhancer exciter limiter loudness"
   },
   {
    "repo": "stretch-cat-vst",
@@ -170,7 +183,8 @@
     "vst3": "Stretch Cat",
     "flatpak": "StretchCat"
    },
-   "about": "Time stretch sampler: change speed or pitch on its own. Comes with a track effect."
+   "about": "Time stretch sampler: change speed or pitch on its own. Comes with a track effect.",
+   "keywords": "time stretch pitch sampler warp"
   },
   {
    "repo": "whiskerscope",
@@ -180,7 +194,8 @@
     "vst3": "Whisker Scope",
     "flatpak": "WhiskerScope"
    },
-   "about": "Scope, spectrum and stereo analyser with a key detector and genre references."
+   "about": "Scope, spectrum and stereo analyser with a key detector and genre references.",
+   "keywords": "analyzer analyser oscilloscope spectrum meter stereo key"
   },
   {
    "repo": "copycat-vst",
@@ -190,7 +205,8 @@
     "vst3": "Copycat",
     "flatpak": "Copycat"
    },
-   "about": "Listens to a sound and tells you its note, chord, tempo, wave, filter and envelope."
+   "about": "Listens to a sound and tells you its note, chord, tempo, wave, filter and envelope.",
+   "keywords": "key detector tempo bpm chord detector sound matching"
   },
   {
    "repo": "SupurrrSaw-VST",
@@ -201,7 +217,8 @@
     "flatpak": "org.studio87.SupurrSaw"
    },
    "category": "synth",
-   "about": "Supersaw, hoover and acid synth for trance, hardstyle and hardcore."
+   "about": "Supersaw, hoover and acid synth for trance, hardstyle and hardcore.",
+   "keywords": "supersaw super saw hard dance hoover acid lead trance hardstyle synthesizer"
   },
   {
    "repo": "KickKitten",
@@ -212,7 +229,8 @@
     "flatpak": "KickKitten"
    },
    "category": "synth",
-   "about": "Kick maker for trance, hardstyle and hardcore, with the tail tuned to your key."
+   "about": "Kick maker for trance, hardstyle and hardcore, with the tail tuned to your key.",
+   "keywords": "kick drum maker hard dance hardstyle trance"
   },
   {
    "repo": "Purrrverb",
@@ -222,7 +240,8 @@
     "vst3": "Purrrverb",
     "flatpak": "Purrrverb"
    },
-   "about": "Nine reverbs with shimmer, a second reverb engine, shimmer delay and modulation."
+   "about": "Nine reverbs with shimmer, a second reverb engine, shimmer delay and modulation.",
+   "keywords": "reverb shimmer delay modulation chorus space"
   },
   {
    "repo": "PurrOne",
@@ -233,7 +252,8 @@
     "flatpak": "PurrOne"
    },
    "category": "synth",
-   "about": "Mono synth with a thick, smooth sound, built for bass and lead."
+   "about": "Mono synth with a thick, smooth sound, built for bass and lead.",
+   "keywords": "mono analog bass lead synthesizer"
   },
   {
    "repo": "purrfect-cut",
@@ -243,7 +263,8 @@
     "vst3": "Purrfect Cut Sampler",
     "flatpak": "PurrfectCutSampler"
    },
-   "about": "Audio editor as a plugin and an app: cut, fade, normalise, tune and save."
+   "about": "Audio editor as a plugin and an app: cut, fade, normalise, tune and save.",
+   "keywords": "audio editor wave cut trim fade"
   },
   {
    "repo": "CATalog",
@@ -253,7 +274,8 @@
     "vst3": "CATalog",
     "flatpak": "CATalog"
    },
-   "about": "Sample manager: scan your folders, search, tag, rate, favourite and listen."
+   "about": "Sample manager: scan your folders, search, tag, rate, favourite and listen.",
+   "keywords": "sample browser manager library samples"
   },
   {
    "repo": "scaredy-cat",
@@ -263,7 +285,8 @@
     "vst3": "Scaredy Cat",
     "flatpak": "ScaredyCat"
    },
-   "about": "Draw your own volume curves in three bands, for pumps, trance gates and chops."
+   "about": "Draw your own volume curves in three bands, for pumps, trance gates and chops.",
+   "keywords": "volume shaper sidechain pump gate trance gate"
   },
   {
    "repo": "scratchcatfx-vst",
@@ -273,7 +296,8 @@
     "vst3": "Scratch Cat FX",
     "flatpak": "ScratchCatFx"
    },
-   "about": "Scratch, brake and backspin the sound coming from your DAW."
+   "about": "Scratch, brake and backspin the sound coming from your DAW.",
+   "keywords": "dj scratch turntable vinyl"
   },
   {
    "repo": "scratchcatduo-vst",
@@ -283,7 +307,8 @@
     "vst3": "Scratch Cat Duo",
     "flatpak": "ScratchCatDuo"
    },
-   "about": "Two DJ decks and a mixer in one plugin, with hot cues, loops and pad effects."
+   "about": "Two DJ decks and a mixer in one plugin, with hot cues, loops and pad effects.",
+   "keywords": "dj decks mixer turntable scratch"
   },
   {
    "repo": "Clawpressor-vst",
@@ -293,7 +318,8 @@
     "vst3": "Clawpressor",
     "flatpak": "Clawpressor"
    },
-   "about": "Multiband compressor and limiter with gain patterns you can draw."
+   "about": "Multiband compressor and limiter with gain patterns you can draw.",
+   "keywords": "multiband compressor limiter dynamics"
   },
   {
    "repo": "JPurrr-8000",
@@ -303,7 +329,8 @@
     "vst3": "JPurrr-8000"
    },
    "category": "synth",
-   "about": "Trance synth in the spirit of the late 90s JP-8000 and JP-8080."
+   "about": "Trance synth in the spirit of the late 90s JP-8000 and JP-8080.",
+   "keywords": "jp8000 jp8080 supersaw super saw trance roland virtual analog synthesizer"
   },
   {
    "repo": "multipawcompressor",
@@ -312,7 +339,8 @@
    "detect": {
     "vst3": "MultiPaw Compressor"
    },
-   "about": "Multiband compressor and multiband sidechain in one plugin, one toggle apart."
+   "about": "Multiband compressor and multiband sidechain in one plugin, one toggle apart.",
+   "keywords": "multiband compressor sidechain dynamics"
   },
   {
    "repo": "clawshaper",
@@ -321,7 +349,8 @@
    "detect": {
     "vst3": "ClawShaper"
    },
-   "about": "Multiband transient shaper with a safety limiter. More snap, or less."
+   "about": "Multiband transient shaper with a safety limiter. More snap, or less.",
+   "keywords": "transient shaper attack punch multiband limiter"
   },
   {
    "repo": "Purrrstressor",
@@ -330,13 +359,15 @@
    "detect": {
     "vst3": "Purrrstressor"
    },
-   "about": "Compressor inspired by a studio favourite, from gentle leveling to full smash."
+   "about": "Compressor inspired by a studio favourite, from gentle leveling to full smash.",
+   "keywords": "compressor limiter dynamics"
   },
   {
    "repo": "AI-Purrformer",
    "name": "AI Purrformer",
    "kind": "vst3",
-   "about": "Sing badly, get a better voice back. Early build: the real AI voice is not in yet."
+   "about": "Sing badly, get a better voice back. Early build: the real AI voice is not in yet.",
+   "keywords": "voice singing vocal autotune"
   },
   {
    "repo": "Whiskerwave-vst",
@@ -347,7 +378,8 @@
     "vst3": "WhiskerWave",
     "flatpak": "WhiskerWave"
    },
-   "about": "Wavetable synth with morphing, layers, effects and your own sampled waves."
+   "about": "Wavetable synth with morphing, layers, effects and your own sampled waves.",
+   "keywords": "wavetable synthesizer"
   },
   {
    "repo": "Meowpoly",
@@ -358,7 +390,8 @@
     "vst3": "MeowPoly",
     "flatpak": "MeowPoly"
    },
-   "about": "Four layer poly synth with a lot of voices, scales, chords and motion lanes."
+   "about": "Four layer poly synth with a lot of voices, scales, chords and motion lanes.",
+   "keywords": "poly polyphonic layers synthesizer"
   },
   {
    "repo": "Meowdulator",
@@ -369,7 +402,8 @@
     "vst3": "Meowdulator",
     "flatpak": "Meowdulator"
    },
-   "about": "Six operator synth where every operator has twelve modes, from FM to filter."
+   "about": "Six operator synth where every operator has twelve modes, from FM to filter.",
+   "keywords": "fm operator synthesizer"
   },
   {
    "repo": "Pawphet-800",
@@ -380,7 +414,8 @@
     "vst3": "Pawphet-800",
     "flatpak": "Pawphet800"
    },
-   "about": "Analog style poly synth in the spirit of the Pro-800 and Prophet-600."
+   "about": "Analog style poly synth in the spirit of the Pro-800 and Prophet-600.",
+   "keywords": "poly polyphonic analog synthesizer"
   },
   {
    "repo": "Meowcorder",
@@ -390,7 +425,8 @@
     "vst3": "Meowcorder",
     "flatpak": "Meowcorder"
    },
-   "about": "Record from a track or input, cut and process it, drop it back in."
+   "about": "Record from a track or input, cut and process it, drop it back in.",
+   "keywords": "recorder recording audio editor"
   },
   {
    "repo": "BlackCat",
@@ -400,7 +436,8 @@
     "vst3": "Black Cat",
     "flatpak": "BlackCat"
    },
-   "about": "Tube saturator and six band tube EQ in one plugin, in any order."
+   "about": "Tube saturator and six band tube EQ in one plugin, in any order.",
+   "keywords": "tube saturator saturation eq equalizer"
   },
   {
    "repo": "NineLives",
@@ -410,37 +447,43 @@
     "vst3": "Nine Lives",
     "flatpak": "NineLives"
    },
-   "about": "Mastering and audio repair with an assistant that matches your reference tracks."
+   "about": "Mastering and audio repair with an assistant that matches your reference tracks.",
+   "keywords": "mastering master repair denoise loudness limiter eq"
   },
   {
    "repo": "TailChaser",
    "name": "Tail Chaser",
    "kind": "vst3",
-   "about": "Finds reverb, delay and room tails and fades them out, so the mix stays tight."
+   "about": "Finds reverb, delay and room tails and fades them out, so the mix stays tight.",
+   "keywords": "reverb remover dereverb tail delay cleaner"
   },
   {
    "repo": "SofterPaws",
    "name": "Softer Paws",
    "kind": "vst3",
-   "about": "Turns harsh, ringing frequencies down only while they ring."
+   "about": "Turns harsh, ringing frequencies down only while they ring.",
+   "keywords": "resonance suppressor harsh deesser smooth"
   },
   {
    "repo": "MeowFlipper",
    "name": "Meow Flipper",
    "kind": "vst3",
-   "about": "Reverse reverb maker: a swell that builds up and lands exactly on your sound."
+   "about": "Reverse reverb maker: a swell that builds up and lands exactly on your sound.",
+   "keywords": "reverse reverb riser swell"
   },
   {
    "repo": "ClipperClaw",
    "name": "Clipper Claw",
    "kind": "vst3",
-   "about": "Clipper that shows what comes off the top, so you set loudness by eye and ear."
+   "about": "Clipper that shows what comes off the top, so you set loudness by eye and ear.",
+   "keywords": "clipper clipping loudness limiter"
   },
   {
    "repo": "phasepaw",
    "name": "PhasePaw",
    "kind": "vst3",
-   "about": "See if your kick and bass work together or fight each other, then fix it."
+   "about": "See if your kick and bass work together or fight each other, then fix it.",
+   "keywords": "phase alignment kick bass low end"
   },
   {
    "repo": "purrrvoicechannel",
@@ -451,7 +494,8 @@
     "vst3": "Purrr Voice Channel",
     "flatpak": "PurrrVoiceChannel"
    },
-   "about": "Tube channel strip: preamp, gate, compressor, de-esser and 4 band EQ."
+   "about": "Tube channel strip: preamp, gate, compressor, de-esser and 4 band EQ.",
+   "keywords": "channel strip vocal voice preamp gate compressor deesser eq"
   },
   {
    "repo": "mx400-vst-linux",
@@ -461,7 +505,8 @@
     "vst3": "MX400 Controller",
     "flatpak": "MX400Controller"
    },
-   "about": "Controls the Lexicon MX400 over USB, both ways, with full backups."
+   "about": "Controls the Lexicon MX400 over USB, both ways, with full backups.",
+   "keywords": "lexicon reverb effects hardware editor"
   },
   {
    "repo": "modxm-controller-vst",
@@ -471,7 +516,8 @@
     "vst3": "MODX M Controller",
     "flatpak": "ModxMController"
    },
-   "about": "Edit, play, automate and store everything in a Yamaha MODX M from your DAW."
+   "about": "Edit, play, automate and store everything in a Yamaha MODX M from your DAW.",
+   "keywords": "yamaha montage hardware synth editor librarian"
   },
   {
    "repo": "linux-ultranova-controller",
@@ -481,7 +527,8 @@
     "vst3": "UltraNova Controller",
     "flatpak": "UltraNovaController"
    },
-   "about": "Controls the Novation UltraNova from your DAW over MIDI."
+   "about": "Controls the Novation UltraNova from your DAW over MIDI.",
+   "keywords": "novation hardware synth editor"
   },
   {
    "repo": "jt4000-vst",
@@ -491,7 +538,8 @@
     "vst3": "JT-4000 Controller",
     "flatpak": "JT4000Controller"
    },
-   "about": "Controls the Behringer JT-4000 from your DAW over MIDI."
+   "about": "Controls the Behringer JT-4000 from your DAW over MIDI.",
+   "keywords": "behringer hardware synth editor"
   },
   {
    "repo": "minilogue-xd-controller",
@@ -501,7 +549,8 @@
     "vst3": "minilogue xd Controller",
     "flatpak": "MinilogueXdController"
    },
-   "about": "Controls the Korg minilogue xd from your DAW over MIDI."
+   "about": "Controls the Korg minilogue xd from your DAW over MIDI.",
+   "keywords": "korg hardware synth editor"
   },
   {
    "repo": "drumlogue-linux-controller",
@@ -511,7 +560,8 @@
     "vst3": "drumlogue Controller",
     "flatpak": "DrumlogueController"
    },
-   "about": "Controls the Korg drumlogue from your DAW over MIDI."
+   "about": "Controls the Korg drumlogue from your DAW over MIDI.",
+   "keywords": "korg drum machine hardware editor"
   },
   {
    "repo": "Cobalt8M-Controller-VST",
@@ -521,7 +571,8 @@
     "vst3": "Cobalt8M Controller",
     "flatpak": "Cobalt8MController"
    },
-   "about": "Your Modal Cobalt8M in your DAW: every knob, both ways, with its presets."
+   "about": "Your Modal Cobalt8M in your DAW: every knob, both ways, with its presets.",
+   "keywords": "modal electronics hardware synth editor"
   },
   {
    "repo": "linux-peak-controller",
@@ -531,7 +582,8 @@
     "vst3": "Peak Controller",
     "flatpak": "PeakController"
    },
-   "about": "Controls the Novation Peak from your DAW over MIDI."
+   "about": "Controls the Novation Peak from your DAW over MIDI.",
+   "keywords": "novation hardware synth editor"
   },
   {
    "repo": "SynthCookBook",
@@ -542,49 +594,57 @@
     "windows": "guided",
     "macos": "guided"
    },
-   "about": "Preset cookbook for hardware synths that cannot save their own sounds."
+   "about": "Preset cookbook for hardware synths that cannot save their own sounds.",
+   "keywords": "behringer preset patch recipes book manual"
   },
   {
    "repo": "provsmini-vst",
    "name": "PRO VS Mini Controller",
    "kind": "controller",
-   "about": "Planned controller for the Behringer PRO VS Mini. Device notes only so far."
+   "about": "Planned controller for the Behringer PRO VS Mini. Device notes only so far.",
+   "keywords": "behringer hardware synth vector"
   },
   {
    "repo": "mwave-fm1-linux-vst",
    "name": "M-VAVE FM-1 Controller",
    "kind": "controller",
-   "about": "Planned controller for the M-VAVE FM-1. Notes and a small tool so far."
+   "about": "Planned controller for the M-VAVE FM-1. Notes and a small tool so far.",
+   "keywords": "mvave fm hardware synth"
   },
   {
    "repo": "hypersaw-xd",
    "name": "HyperSaw (minilogue xd)",
    "kind": "logue",
-   "about": "Three layers of JP-8000 style supersaw in one oscillator."
+   "about": "Three layers of JP-8000 style supersaw in one oscillator.",
+   "keywords": "korg supersaw oscillator"
   },
   {
    "repo": "sawwiden-xd",
    "name": "SawWiden (minilogue xd)",
    "kind": "logue",
-   "about": "Stereo widener that spreads supersaws and stays clean in mono."
+   "about": "Stereo widener that spreads supersaws and stays clean in mono.",
+   "keywords": "korg stereo widener effect"
   },
   {
    "repo": "MegaSaw-XD",
    "name": "MegaSaw XD (minilogue xd)",
    "kind": "logue",
-   "about": "Two supersaw layers, up to 11 voices each, with analog style drift."
+   "about": "Two supersaw layers, up to 11 voices each, with analog style drift.",
+   "keywords": "korg supersaw oscillator"
   },
   {
    "repo": "hypersaw-drumlogue",
    "name": "HyperSaw (drumlogue)",
    "kind": "logue",
-   "about": "Planned supersaw oscillator for the Korg drumlogue. No code yet."
+   "about": "Planned supersaw oscillator for the Korg drumlogue. No code yet.",
+   "keywords": "korg supersaw oscillator"
   },
   {
    "repo": "super-duper-stuff",
    "name": "HYPERSAWX (minilogue xd)",
    "kind": "logue",
-   "about": "Fifteen detuned saws with sub, drift and vibrato in one oscillator."
+   "about": "Fifteen detuned saws with sub, drift and vibrato in one oscillator.",
+   "keywords": "korg supersaw hypersaw oscillator"
   },
   {
    "repo": "whiskermix",
@@ -598,7 +658,8 @@
      "WhiskerMix"
     ]
    },
-   "about": "TotalMix style mixer and studio hub, made for the RME Digiface USB and Pulse 16."
+   "about": "TotalMix style mixer and studio hub, made for the RME Digiface USB and Pulse 16.",
+   "keywords": "rme ferrofish totalmix audio interface mixer routing midi"
   },
   {
    "repo": "Streameowr",
@@ -610,20 +671,23 @@
     ],
     "flatpak": "io.github.SpeakingColors.Streameowr"
    },
-   "about": "A streamer's mixer, sound pad board and picture desk in one window."
+   "about": "A streamer's mixer, sound pad board and picture desk in one window.",
+   "keywords": "streaming stream soundboard mixer obs"
   },
   {
    "repo": "whiskerwaveFM1",
    "name": "WhiskerWave FM1 (firmware)",
    "kind": "unknown",
    "category": "apps",
-   "about": "WhiskerWave as its own firmware for the M-VAVE FM-1 pocket synth."
+   "about": "WhiskerWave as its own firmware for the M-VAVE FM-1 pocket synth.",
+   "keywords": "mvave wavetable hardware"
   },
   {
    "repo": "gearupdater",
    "name": "Studio 87 Gear Updater",
    "kind": "app",
-   "about": "This app. It keeps every Studio 87 plugin and app up to date."
+   "about": "This app. It keeps every Studio 87 plugin and app up to date.",
+   "keywords": "update updater installer"
   }
  ],
  "renamed": {
