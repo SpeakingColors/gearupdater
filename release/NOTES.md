@@ -1,6 +1,11 @@
-Studio 87 Gear Updater 0.2.2. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
+Studio 87 Gear Updater 0.2.3. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
 
 One zip: the Linux Flatpak, the Windows installer (.exe), the macOS package (.pkg), the PDF manual with an interface tour, INSTALL.txt and SHA256SUMS. If the zip holds NO-MACOS.txt instead of a macos folder, this release was built without the macOS package. A separate SHA256SUMS asset lists the zip itself.
+
+New in 0.2.3
+- A release shows up the moment it is out. Before, it could take up to 3 hours and the app said "Up to date" meanwhile.
+- If GitHub cannot confirm the newest releases, the app says so instead of claiming everything is up to date.
+- Without internet it always says it shows the saved list.
 
 New in 0.2.2
 - Search looks through every product, whatever tab is open, with the best match first. The tab numbers show the matches in each tab, and clearing the search brings you back to where you were.

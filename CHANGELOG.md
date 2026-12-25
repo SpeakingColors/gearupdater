@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.3
+- A release shows up the moment it is out. The product list is rebuilt every 3 hours, so a release from the last hours was missing and the app said "Up to date". Now every check also asks GitHub, with one small request, which products changed since the list was built, and looks those up directly.
+- When GitHub cannot answer that (its hourly limit), the line under the headline says the newest releases could not be confirmed and how old the list is.
+- Fixed: without internet the app could say "Checked at" with the current time while it showed the saved list. It now says it is offline.
+
 ## v0.2.2
 - Search looks through every product, whatever tab is open: start typing and the All tab opens with every match. Before, it only searched the open tab, so an up to date product was "not found" on Updates.
 - While you search, the number on each tab is the matches in it, and a click on a tab narrows the result. Clear the search (the cross or Escape) and you are back on the tab you started from.

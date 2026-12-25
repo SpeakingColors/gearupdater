@@ -530,6 +530,8 @@ class StudioRoot(Panels, QWidget):
         built, stale = self.svc.catalog_text()
         self.status = "%s %s. %d products, %d installed.%s" % ("Last checked" if notice == "offline" else "Checked at", when, len(rows), here,
                                                               " " + built.capitalize() + "." if stale else "")
+        if notice != "offline" and self.svc.newest_text():
+            self.status += " " + self.svc.newest_text()
         self.refresh_list()
         if self.pending_link is not None:
             link, self.pending_link = self.pending_link, None

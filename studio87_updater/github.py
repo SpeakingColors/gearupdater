@@ -147,6 +147,10 @@ class GitHubClient:
         with open(k + ".meta", "w", encoding="utf-8") as f:
             json.dump({"url": url, "etag": etag, "saved": self.now(), "status": status}, f)
 
+    def saved_at(self, url):
+        m = self._load_meta(url)
+        return m.get("saved") if m and m.get("status") == 200 else None
+
     def cached_age(self, url):
         m = self._load_meta(url)
         return None if not m else self.now() - m.get("saved", 0)

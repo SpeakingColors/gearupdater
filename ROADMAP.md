@@ -1,5 +1,8 @@
 # Roadmap
 
+## Done in v0.2.3
+- New releases show at once: one request asks which repos changed since the catalog was built, only those are looked up.
+
 ## Done in v0.1.1
 - Window ported from the approved v9 mockup: 1047 x 1150 design size fitted to the screen, corner/side resizing, 310 x 162 thumbnails, two-line descriptions, scrolling list without scrollbars, opens on Updates, All tab sorted updates first.
 - Public-only catalog (`catalog.json` built by a scheduled workflow, ETag), optional GitHub sign in (device flow, keychain), install modes (All users, Just for me), wider installed-version detection, per-repo screenshots with a no-screenshot tile.
@@ -22,7 +25,6 @@
 - [ ] Fill in `detect` hints for every product (bundle and Flatpak names) as each repo is read; classify kinds from each README.
 - [ ] Windows: read the file version of the installed VST3 so detection does not depend on the installed-versions file.
 - [ ] Parse each product's `INSTALL.txt` route instead of the fixed rules (logue units, apps with `install.sh`).
-- [ ] Optional: read the public `releases.atom` feeds, which are not subject to the API limit, so the first check needs fewer API requests.
 - [ ] Optional: let `products.json` update itself from the repo (still read-only public data).
 - [ ] Code signing and notarisation if a certificate is ever worth paying for; until then the installers say they are unsigned.
 - [ ] Linux fallback package for systems without Flatpak.

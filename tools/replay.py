@@ -45,6 +45,8 @@ class ReplayTransport:
             if f.exists():
                 return Response(200, {"etag": '"%s"' % repo, "x-ratelimit-remaining": "55"}, f.read_bytes())
             return Response(500, {}, b"{}")
+        if CATALOG and "/users/SpeakingColors/repos" in url:
+            return Response(200, {}, b"[]")            # nothing changed since the catalog
         if url.startswith("https://raw.githubusercontent.com/"):
             repo = url.split("/")[4]
             if CATALOG and "/catalog/" in url:

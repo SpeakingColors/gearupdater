@@ -2,6 +2,7 @@
 token (see .github/workflows/catalog.yml). The app reads it with a single request to raw.githubusercontent.com,
 which is not subject to the 60-per-hour API limit, instead of one API call per product.
 Pure parsing and decisions only; the fetching lives in service.py. Contains public data only."""
+import calendar
 import json
 import time
 from urllib.parse import unquote
@@ -12,6 +13,8 @@ from . import releases as R
 SCHEMA = 1
 STALE_AFTER = 9 * 3600       # three missed 3-hour runs: say so and keep the per-product refresh in view
 MISSING = "missing-repo"
+CHANGED_MARGIN = 3600        # also look at what changed in the hour before the catalog was built (a tag can come before its release)
+MAX_DIRECT = 30              # at most this many products are asked for directly in one check (the limit is 60 per hour)
 
 
 def catalog_url(raw, owner, repo="gearupdater", branch="catalog"):
@@ -50,6 +53,22 @@ class Catalog:
                     a.url = ""
         return rels
 
+    def newer(self, repo, releases_json):
+        """Put GitHub's own, newer answer in place of the catalog's. It is read like the rest; a malformed one is ignored."""
+        old = self.products.get(repo)
+        if not isinstance(releases_json, list):
+            return False
+        self.products[repo] = {"status": "ok", "thumb": self.has_thumb(repo), "releases": releases_json}
+        try:
+            self.releases(repo)
+            return True
+        except (AttributeError, KeyError, TypeError, ValueError):
+            if old is None:
+                del self.products[repo]
+            else:
+                self.products[repo] = old
+            return False
+
     def has_thumb(self, repo):
         return bool((self.products.get(repo) or {}).get("thumb"))
 
@@ -67,6 +86,20 @@ def _of_owner(url, owner, inside=""):
     if not url.lower().startswith(base.lower()) or ".." in url.split("/"):
         return False
     return url[len(base):].partition("/")[2].startswith(inside)
+
+
+def changed_since(repos_json, since):
+    """Names (lower case) of the repos GitHub says were pushed to after `since` (epoch seconds), the newest first.
+    Publishing a release sets its tag, and that counts as a push, so a new release always shows up here."""
+    out = []
+    for d in repos_json if isinstance(repos_json, list) else []:
+        try:
+            t = calendar.timegm(time.strptime(d["pushed_at"], "%Y-%m-%dT%H:%M:%SZ"))
+            if t > since and not d.get("private"):
+                out.append((t, d["name"].lower()))
+        except (AttributeError, KeyError, TypeError, ValueError):
+            continue
+    return [n for _, n in sorted(out, reverse=True)]
 
 
 def parse_catalog(body):

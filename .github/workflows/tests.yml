@@ -34,6 +34,9 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: python3 tools/mutation_check.py
+      - name: Ask the real GitHub which products changed (information only, the shared runner can hit the hourly limit)
+        continue-on-error: true
+        run: python3 tools/live_check.py
       - name: Render the real window offscreen
         env:
           QT_QPA_PLATFORM: offscreen

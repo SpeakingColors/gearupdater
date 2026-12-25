@@ -14,7 +14,7 @@ from . import model as MD
 from . import paths as P
 from . import shots as S
 from . import catalog as CAT
-from .github import GitHubClient, Offline, RateLimited, UrlLibTransport, RAW
+from .github import GitHubClient, HttpError, Offline, RateLimited, UrlLibTransport, RAW
 from .install import Installer
 from .auth import Auth, AutoStore, FileStore, KeyringStore
 
@@ -80,6 +80,7 @@ class Service:
         self._win, self._pkgs, self._fpv = {}, {}, {}
         self.no_shot = set()
         self.catalog = None
+        self.newest_unsure = False           # True when GitHub could not say what changed since the catalog was built
         self.runner = runner
         self.last_checked = self._load_last()
         self.products = list(self.manifest.products)
@@ -162,9 +163,46 @@ class Service:
         self.products = list(m.products)
         self.record.apply_renames(m.renamed)
 
+    def _newer_than_catalog(self, use_network):
+        """The catalog can be 3 hours old. ONE request asks GitHub which repos changed since it was built, and only those
+        products are then asked for directly (installed ones first). Whatever cannot be asked keeps the catalog's answer."""
+        self.newest_unsure = False
+        if self.catalog is None:
+            return
+        mine = [p for p in self.products if p.checks_releases]
+        for p in mine:                              # answers from an earlier check that are newer than this catalog
+            url = self.client.releases_url(p.owner, p.repo)
+            if (self.client.saved_at(url) or 0) > self.catalog.generated:
+                self.catalog.newer(p.repo, self.client.cached_json(url))
+        if not use_network:
+            return
+        try:
+            data, src = self.client.get_json(self.client.repos_url(self.manifest.owner) + "&sort=pushed")
+            if not isinstance(data, list) or src == "cache":
+                self.newest_unsure = True
+                return
+            order = {n: i for i, n in enumerate(CAT.changed_since(data, self.catalog.generated - CAT.CHANGED_MARGIN))}
+            todo = sorted((p for p in mine if p.repo.lower() in order),
+                          key=lambda p: (self.installed_for(p).state != "installed", order[p.repo.lower()]))
+            self.newest_unsure = len(todo) > CAT.MAX_DIRECT
+            for p in todo[:CAT.MAX_DIRECT]:
+                data, src = self.client.get_json(self.client.releases_url(p.owner, p.repo))
+                if src == "cache":
+                    self.newest_unsure = True
+                    return
+                self.catalog.newer(p.repo, data)
+        except (Offline, RateLimited, HttpError):
+            self.newest_unsure = True
+
     def catalog_text(self):
         """('catalog updated at HH:MM', stale) or ('', False) when no catalog is in use."""
         return CAT.describe(self.catalog) if self.catalog is not None else ("", False)
+
+    def newest_text(self):
+        """A plain warning when a release of the last hours may be missing from the list, else ''."""
+        if not self.newest_unsure or self.catalog is None:
+            return ""
+        return "GitHub could not confirm the newest releases; this list is from %s." % time.strftime("%H:%M", time.localtime(self.catalog.generated))
 
     def refresh_one(self, product):
         """Ask the API directly for one product (counts against the hourly limit). Returns a Row."""
@@ -226,16 +264,24 @@ class Service:
         self.catalog = self._load_catalog(False)
         self._adopt_product_list()
         self._discover(False)
+        self._newer_than_catalog(False)
         rows, _ = MD.build_rows(self.client, self.products, self.installed_for, use_network=False, catalog=self.catalog)
         return sorted(rows, key=MD.sort_key)
 
     def check(self, on_progress=None):
         """The only place that polls GitHub. Called when the app opens and on 'Check for updates'."""
         self.refresh_local()
+        self.client.went_offline = False
         self.catalog = self._load_catalog(True)
+        no_catalog_server = self.client.went_offline
         self._adopt_product_list()
         self._discover(True)
+        self.client.went_offline = False
+        self._newer_than_catalog(True)
+        no_network = no_catalog_server and self.client.went_offline
         rows, notice = MD.build_rows(self.client, self.products, self.installed_for, True, on_progress, catalog=self.catalog)
+        if no_network:                      # everything on the list came from the saved catalog
+            notice = "offline"
         self.offline = notice == "offline"
         if notice != "offline":
             self._save_last()

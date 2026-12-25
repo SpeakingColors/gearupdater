@@ -20,6 +20,8 @@ def cli_list():
               (r.latest.version if r.latest else "-"), STATUS_TEXT[r.status]))
     if notice:
         print("\n" + ("Offline: showing the saved list." if notice == "offline" else notice))
+    elif svc.newest_text():
+        print("\n" + svc.newest_text())
     return 0
 
 
