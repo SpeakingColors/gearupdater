@@ -9,7 +9,7 @@ One window that lists every Studio 87 plugin, VST, FX and app, shows which ones 
 *The screenshot is the real window rendered offscreen with the real GitHub data of the day; the "installed" versions are staged on purpose so every state shows (see Honest status).*
 
 **TLDR**
-- **Product list:** 64 public products. The list comes with the catalog, so a new plugin shows up without updating this app. Old repo names (`catpro1`, `shimmerstuff`) still count as Synth Cook Book and Purrrverb. Products with no release yet have only a GitHub button.
+- **Product list:** 66 public products. The list comes with the catalog, so a new plugin shows up without updating this app. Old repo names (`catpro1`, `shimmerstuff`) still count as Synth Cook Book and Purrrverb. Products with no release yet have only a GitHub button.
 - The top says how many updates are ready. Each row has a big screenshot, what the product is in one sentence, the version you have and the new one, what is new, the date, the size and how it gets installed. Buttons: Update or Install, Changelog, GitHub, and Roll back when there is a previous version.
 - The full public Studio 87 catalog in one scrolling list (mouse wheel, touchpad or keys; no scrollbars). It opens on Updates, with an "Everything is up to date" screen when there is nothing to do. Search filters as you type. Tabs: Updates, All (updates first, then by name), VST and FX, Synths, Controllers, Apps and logue, Installed, Not installed. Private and unavailable repos are never shown.
 - Buttons say what they will do: Update all / Update selected only count real updates; on the Not installed tab it says Install all, and a row says Install; a mixed selection says Apply selected (N updates, M installs).

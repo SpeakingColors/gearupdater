@@ -458,6 +458,20 @@
    "keywords": "reverb remover dereverb tail delay cleaner"
   },
   {
+   "repo": "PurrrEQ",
+   "name": "PurrrEQ",
+   "kind": "vst3", "detect": {"vst3": "PurrrEQ", "flatpak": "PurrrEQ"},
+   "about": "Equaliser with dynamics and saturation in every band.",
+   "keywords": "equaliser equalizer parametric dynamic eq saturation"
+  },
+  {
+   "repo": "HotPaws",
+   "name": "Hot Paws Saturator",
+   "kind": "vst3", "detect": {"vst3": "Hot Paws Saturator", "flatpak": "HotPaws"},
+   "about": "Saturation for up to six ranges, each with its own style.",
+   "keywords": "multiband saturator saturation distortion heat"
+  },
+  {
    "repo": "SofterPaws",
    "name": "Softer Paws",
    "kind": "vst3", "detect": {"vst3": "Softer Paws", "flatpak": "SofterPaws"},
