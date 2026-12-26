@@ -16,6 +16,32 @@ finish-args:
   - --talk-name=org.freedesktop.Flatpak      # lets it run `flatpak install` for Flatpak DAW plugin extensions (flatpak-spawn --host)
   - --env=PYTHONPATH=/app/lib/qt
 modules:
+  - name: krb5                                # Qt's network part does not load without it; the runtime does not have it
+    subdir: src
+    buildsystem: simple
+    build-commands:
+      - autoreconf -fi
+      - ./configure --prefix=/app --libdir=/app/lib --disable-static --disable-rpath --without-system-verto --without-libedit --without-readline --disable-nls
+      - make -j$(nproc)
+      - make install
+    cleanup:
+      - /bin
+      - /sbin
+      - /include
+      - /share
+      - /var
+      - /lib/pkgconfig
+      - /lib/krb5
+      - /lib/libkadm5*
+      - /lib/libkdb5*
+      - /lib/libkrad*
+      - /lib/libgssrpc*
+      - /lib/libverto*
+    sources:
+      - type: git
+        url: https://github.com/krb5/krb5.git
+        tag: krb5-1.22.5-final
+        commit: ea4b8614b484807b1923f989c819c2b5d12fb8d0
   - name: qt
     buildsystem: simple
     build-options:
