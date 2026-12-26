@@ -481,7 +481,7 @@
   {
    "repo": "phasepaw",
    "name": "PhasePaw",
-   "kind": "vst3",
+   "kind": "vst3", "detect": {"vst3": "PhasePaw", "flatpak": "PhasePaw"},
    "about": "See if your kick and bass work together or fight each other, then fix it.",
    "keywords": "phase alignment kick bass low end"
   },
