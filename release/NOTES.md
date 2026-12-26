@@ -1,6 +1,10 @@
-Studio 87 Gear Updater 0.2.3. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
+Studio 87 Gear Updater 0.2.4. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
 
 One zip: the Linux Flatpak, the Windows installer (.exe), the macOS package (.pkg), the PDF manual with an interface tour, INSTALL.txt and SHA256SUMS. If the zip holds NO-MACOS.txt instead of a macos folder, this release was built without the macOS package. A separate SHA256SUMS asset lists the zip itself.
+
+New in 0.2.4
+- Linux: the install no longer stops with "requires the runtime org.kde.Platform 6.9 which was not found".
+- Linux: Gear Updater updates itself with one click and opens again. From 0.2.3 or older you paste the command it shows one last time.
 
 New in 0.2.3
 - A release shows up the moment it is out. Before, it could take up to 3 hours and the app said "Up to date" meanwhile.
@@ -33,4 +37,4 @@ New in 0.2.0
 
 The installers are not code-signed or notarised. Windows may say "unknown publisher" (More info, Run anyway); macOS may need Privacy and Security, Open Anyway. This is not a sign of harm: the code is open and the checksums are in the zip.
 
-The author uses it on Windows to update his own plugins. Nobody has reported from a Mac or from the Linux Flatpak yet. See ROADMAP.md.
+The author uses it on Windows to update his own plugins. Every Linux build is installed and opened on a clean test machine first. Nobody has reported from a Mac yet. See ROADMAP.md.

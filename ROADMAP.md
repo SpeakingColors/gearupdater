@@ -1,6 +1,6 @@
 # Roadmap
 
-## Done in v0.2.3
+## Done in v0.2.4
 - New releases show at once: one request asks which repos changed since the catalog was built, only those are looked up.
 
 ## Done in v0.1.1
@@ -16,7 +16,7 @@
 
 ## Not verified yet (needs a real machine)
 - [ ] Install a plugin with the updater on the author's Bazzite KDE machine (native `~/.vst3` route and the Flatpak DAW extension route).
-- [ ] Flatpak of the updater: sandbox permissions, `flatpak-spawn --host flatpak install`, opening folders and links.
+- [ ] Flatpak of the updater: opening folders and links (install, start and self-update are checked on a clean machine by `packaging/flatpak/check.sh`).
 - [ ] Windows: installer, silent run of product installers, version after install.
 - [ ] macOS: `.pkg`, uninstall app, Installer.app flow for product packages (the updater records nothing for a `.pkg`; the next check reads the bundle).
 - [ ] Which products really put a version into their VST3 bundle (`moduleinfo.json`). Where none does, the updater only knows what it installed itself.
@@ -28,5 +28,4 @@
 - [ ] Optional: let `products.json` update itself from the repo (still read-only public data).
 - [ ] Code signing and notarisation if a certificate is ever worth paying for; until then the installers say they are unsigned.
 - [ ] Linux fallback package for systems without Flatpak.
-- [ ] Self-update of the updater through its own row, tested.
 - [ ] Hardware firmware updates: see `docs/DESIGN.md`; each device protocol must be captured and verified first.

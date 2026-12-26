@@ -230,8 +230,8 @@ def main():
     story += [Paragraph("Troubleshooting", H1)] + body(sec["Troubleshooting"])
     story += [Spacer(1, 4 * mm), Paragraph("Honest status", H2),
               Paragraph("Tested: the pure core, the Qt window offscreen with a stub GitHub, the deliberate bugs that the tests must catch, and CI runs. The author uses it on Windows. "
-                        "Not yet reported from a real machine: the Flatpak (permissions, flatpak-spawn --host), the macOS build and its administrator step. "
-                        "Plugin installs were run for real on a Linux test machine. The macOS package and the Linux Flatpak of the updater have not been tried by anyone. See ROADMAP.md.", B)]
+                        "Not yet reported from a real machine: the macOS build and its administrator step. "
+                        "Plugin installs were run for real on a Linux test machine. The Linux Flatpak is installed, opened and made to update itself on a clean machine before each release. The macOS package has not been tried by anyone. See ROADMAP.md.", B)]
     # under the hood
     story += [CondPageBreak(60 * mm), Paragraph("Under the hood", H1), Paragraph("Facts taken from the source code (studio87_updater) and the repository's workflows, not guesses. Sizes and limits are the real constants.", B)]
     hood = hood_rows(tour["hood"])

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.4
+- Linux: fixed "requires the runtime org.kde.Platform 6.9 which was not found". The file now says itself where its one shared package comes from, so Flatpak fetches it, also on a computer without Flathub.
+- Linux: the app brings its own Qt and needs only the plain Freedesktop runtime, no longer a KDE runtime that has reached its end of life. An update of a shared Qt can no longer break it.
+- Linux: Gear Updater updates itself. Click Update and it installs the new version, closes and opens again; no command to paste. If that fails it still shows the command.
+- Linux: a Flatpak plugin whose exact build is already installed is no longer reported as a failure.
+- Every Linux build is now installed on a clean machine, opened on X11 and Wayland, and made to update itself before it can be released.
+
 ## v0.2.3
 - A release shows up the moment it is out. The product list is rebuilt every 3 hours, so a release from the last hours was missing and the app said "Up to date". Now every check also asks GitHub, with one small request, which products changed since the list was built, and looks those up directly.
 - When GitHub cannot answer that (its hourly limit), the line under the headline says the newest releases could not be confirmed and how old the list is.

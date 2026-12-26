@@ -9,7 +9,10 @@ About the "unknown publisher" warnings
 Linux (Bazzite, Fedora, Ubuntu and others with Flatpak)
   1. Double click linux/Studio87-GearUpdater.flatpak (it opens in your software centre, for example Discover), then Install.
      Terminal alternative:  flatpak install --user linux/Studio87-GearUpdater.flatpak
-     It needs the KDE runtime and PySide base app from Flathub; Flatpak fetches them for you the first time if they are missing
+     Choose "this user only" when it asks: no password, and updates go to the same place.
+     "Not found" error in the software centre? In a terminal type  flatpak install --user  and a space, drag the .flatpak
+     file into the terminal window, press Enter.
+     It needs the Freedesktop runtime from Flathub; Flatpak fetches it for you the first time if it is missing
      (that is Flatpak talking to Flathub, not this app).
   2. Start "Studio 87 Gear Updater" from your application menu.
   Remove: flatpak uninstall --user io.github.speakingcolors.Studio87GearUpdater
@@ -30,7 +33,7 @@ Using it
   Previous versions: when the updater copies a plugin folder itself, it keeps the version you had so Roll back can put it back (last version per product, 600 MB cap). A Setup.exe, .pkg or Flatpak cannot be rolled back by the updater.
   A failed update restores the old version. Update all keeps going after one failure and ends with a result list and Retry failed.
   Offline: the list is shown from the saved copy with a bar "Offline, showing saved list from ..."; Install and Update wait until you are online, unless the installer was already downloaded.
-  If a newer Studio 87 Gear Updater exists, "A newer Gear Updater is ready" appears at the top. On Linux (Flatpak) it shows the command to run; it never replaces itself silently.
+  If a newer Studio 87 Gear Updater exists, "A newer Gear Updater is ready" appears at the top. On Linux (Flatpak) it installs the new version when you click Update, closes and opens again.
   Plugin link: studio87://open?product=NAME opens this app. Plugins use it for an "Open Studio 87 Gear Updater" button; it sends nothing and runs nothing.
   Tick products and click "Update selected" or "Install selected" (or "Apply selected" for a mix), click "Update all" / "Install all", or press Update or Install on a single row. Nothing is installed without a click.
   Every download is checked against SHA256SUMS before it is installed; on a mismatch it is refused and nothing is changed.
@@ -43,4 +46,4 @@ Where it keeps its own files
   macOS   : ~/Library/Application Support/Studio 87/Gear Updater and ~/Library/Caches/Studio 87/Gear Updater
 
 Manual: Studio87-GearUpdater-manual.pdf. Checksums: SHA256SUMS. Licence: AGPL-3.0-or-later (see LICENSE).
-The author uses it on Windows to update his own plugins. Nobody has reported from a Mac or from the Linux Flatpak yet. See ROADMAP.md.
+The author uses it on Windows to update his own plugins. Every Linux build is installed and opened on a clean test machine first. Nobody has reported from a Mac yet. See ROADMAP.md.
