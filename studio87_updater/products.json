@@ -460,7 +460,7 @@
   {
    "repo": "SofterPaws",
    "name": "Softer Paws",
-   "kind": "vst3",
+   "kind": "vst3", "detect": {"vst3": "Softer Paws", "flatpak": "SofterPaws"},
    "about": "Turns harsh, ringing frequencies down only while they ring.",
    "keywords": "resonance suppressor harsh deesser smooth"
   },
