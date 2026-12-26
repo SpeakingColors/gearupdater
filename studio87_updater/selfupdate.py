@@ -26,7 +26,7 @@ from . import __version__
 SELF_REPO = "gearupdater"
 APP_ID = "io.github.speakingcolors.Studio87GearUpdater"
 # waits (at most 20 seconds) until this copy has closed, because a second start only brings the running one to the front
-REOPEN = 'for i in $(seq 40); do flatpak ps --columns=application | grep -qx %s || break; sleep 0.5; done; exec flatpak run %s' % (APP_ID, APP_ID)
+REOPEN = '(for i in $(seq 40); do flatpak ps --columns=application | grep -qx %s || break; sleep 0.5; done; exec flatpak run %s) >/dev/null 2>&1 </dev/null &' % (APP_ID, APP_ID)
 
 
 @dataclass
@@ -152,7 +152,8 @@ def launch(plan, system, popen=subprocess.Popen, runner=subprocess.run):
         popen([str(plan.file), "/SILENT", "/NORESTART", "/CLOSEAPPLICATIONS", "/RESTARTAPPLICATIONS"], creationflags=flags, close_fds=True)
         return True
     if plan.action == "restart" and system == "linux":
-        popen(["flatpak-spawn", "--host", "sh", "-c", REOPEN], start_new_session=True, close_fds=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # waits for the hand-over: when this app closes first, its sandbox takes the request down with it
+        runner(["flatpak-spawn", "--host", "setsid", "sh", "-c", REOPEN], timeout=30, check=True, stdin=subprocess.DEVNULL)
         return True
     if plan.action == "open" and system == "macos":
         runner(["open", str(plan.file)])

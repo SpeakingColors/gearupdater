@@ -789,10 +789,10 @@ class SelfUpdateTests(T):
         self.assertEqual(ran[-1], ["flatpak-spawn", "--host", "flatpak", "install", "--user", "-y", "--noninteractive", "--reinstall", str(plan.file)])
         self.assertFalse(plan.file.exists())
         started = []
-        self.assertTrue(SU.launch(good, "linux", popen=lambda cmd, **k: started.append(cmd)))
+        self.assertTrue(SU.launch(good, "linux", runner=lambda cmd, **k: started.append(cmd), popen=lambda *a, **k: self.fail("it must wait for the hand-over")))
         self.assertEqual(started[0][:2], ["flatpak-spawn", "--host"])
         self.assertIn("flatpak ps", started[0][-1])                    # the old one must be gone, or the new start only focuses it
-        self.assertTrue(started[0][-1].endswith("exec flatpak run " + SU.APP_ID))
+        self.assertTrue(started[0][-1].endswith("exec flatpak run %s) >/dev/null 2>&1 </dev/null &" % SU.APP_ID))
         plan.file.write_bytes(b"x")
         SU.install_flatpak(plan, runner, sandbox=True, where="--system")
         self.assertIn("--system", ran[-1])
