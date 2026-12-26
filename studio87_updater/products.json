@@ -453,7 +453,7 @@
   {
    "repo": "TailChaser",
    "name": "Tail Chaser",
-   "kind": "vst3",
+   "kind": "vst3", "detect": {"vst3": "Tail Chaser", "flatpak": "TailChaser"},
    "about": "Finds reverb, delay and room tails and fades them out, so the mix stays tight.",
    "keywords": "reverb remover dereverb tail delay cleaner"
   },
@@ -467,14 +467,14 @@
   {
    "repo": "MeowFlipper",
    "name": "Meow Flipper",
-   "kind": "vst3",
+   "kind": "vst3", "detect": {"vst3": "Meow Flipper", "flatpak": "MeowFlipper"},
    "about": "Reverse reverb maker: a swell that builds up and lands exactly on your sound.",
    "keywords": "reverse reverb riser swell"
   },
   {
    "repo": "ClipperClaw",
    "name": "Clipper Claw",
-   "kind": "vst3",
+   "kind": "vst3", "detect": {"vst3": "Clipper Claw", "flatpak": "ClipperClaw"},
    "about": "Clipper that shows what comes off the top, so you set loudness by eye and ear.",
    "keywords": "clipper clipping loudness limiter"
   },
