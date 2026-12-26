@@ -50,7 +50,7 @@
       143,
       36
      ],
-     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 01:15",
+     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 04:13",
      "n": 4,
      "range": "Click",
      "default": "Also runs once when the app opens"
@@ -510,7 +510,7 @@
       143,
       36
      ],
-     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 01:15",
+     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 04:13",
      "n": 2,
      "range": "Click",
      "default": "-"
@@ -1248,5 +1248,5 @@
   1047,
   1150
  ],
- "version": "0.2.4"
+ "version": "0.2.5"
 }
