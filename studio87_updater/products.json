@@ -651,12 +651,13 @@
    "name": "WhiskerMix",
    "kind": "app",
    "install": {
-    "linux": "guided"
+    "linux": "flatpak-app"
    },
    "detect": {
     "names": [
      "WhiskerMix"
-    ]
+    ],
+    "flatpak": "io.github.speakingcolors.WhiskerMix"
    },
    "about": "TotalMix style mixer and studio hub, made for the RME Digiface USB and Pulse 16.",
    "keywords": "rme ferrofish totalmix audio interface mixer routing midi"
