@@ -38,7 +38,11 @@ cat s.log
 [ "$(running | wc -l)" -ge 1 ] && kill -0 "$old" || fail "the open window died during the update"
 [ "$(commit)" != "$was" ] || fail "still the old build after the update"
 flatpak kill $id; sleep 15; new=$(running)
-[ -n "$new" ] && [ "$new" != "$old" ] || fail "the new version did not open by itself (was $old, now '$new'); the computer says: $(flatpak run --command=flatpak-spawn $id --host sh -c 'echo "screen $DISPLAY"; timeout 10 flatpak run --command=true '$id 2>&1 | tail -n 4 | tr '\n' ' ')"; }
+[ -n "$new" ] && [ "$new" != "$old" ] || fail "the new version did not open by itself (was $old, now '$new'); the computer says: $(flatpak run --command=flatpak-spawn $id --host sh -c 'echo "screen $DISPLAY"; timeout 10 flatpak run --command=true '$id 2>&1 | tail -n 4 | tr '\n' ' ')"
+flatpak kill $id; sleep 1; unset DISPLAY
+weston --backend=headless --width=1400 --height=1300 --socket=wl-test > w.log 2>&1 & sleep 3
+WAYLAND_DISPLAY=wl-test XDG_SESSION_TYPE=wayland flatpak run --env=QT_QPA_PLATFORM=wayland $id > wl.log 2>&1 & sleep 12
+[ -n "$(running)" ] || { cat wl.log w.log; fail "does not start on Wayland: $(tail -n 3 wl.log w.log | tr '\n' ' ')"; }
 cat x.log wl.log; flatpak kill $id
 echo "::notice::installed without a store, opened on X11 and Wayland, replaced itself while open and opened again"
 exit 0
