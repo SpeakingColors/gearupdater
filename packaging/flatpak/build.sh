@@ -1,7 +1,7 @@
 #!/bin/bash
-# Builds the Flatpak: bash packaging/flatpak/build.sh OUT.flatpak   (used by release.yml and flatpak-check.yml)
+# Builds the Flatpak: bash packaging/flatpak/build.sh OUT.flatpak [OLDER.flatpak]   (used by release.yml and flatpak-check.yml)
 set -ex
-out=$(realpath -m "$1"); cd "$(dirname "$0")/../.."
+out=$(realpath -m "$1"); older=${2:+$(realpath -m "$2")}; cd "$(dirname "$0")/../.."
 QT=6.12.1
 hub=https://dl.flathub.org/repo/flathub.flatpakrepo
 id=io.github.speakingcolors.Studio87GearUpdater
@@ -16,5 +16,9 @@ flatpak-builder --user --force-clean --install-deps-from=flathub --repo=repo bui
 test -f build-dir/files/bin/studio87-gearupdater
 mkdir -p "$(dirname "$out")"
 # --runtime-repo: the file itself says where the shared package comes from, so a computer without Flathub can fetch it
+if [ -n "$older" ]; then       # the same app as an earlier build, so check.sh has something to update from
+  mkdir -p "$(dirname "$older")"; flatpak build-bundle --runtime-repo=$hub repo "$older" $id
+  sleep 1; flatpak build-export --subject="newer build" repo build-dir
+fi
 flatpak build-bundle --runtime-repo=$hub repo "$out" $id
 ls -la "$out"

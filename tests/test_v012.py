@@ -778,6 +778,12 @@ class SelfUpdateTests(T):
         self.assertEqual((bad.action, bad.command), ("instruct", plan.command))
         self.assertIn("error: no runtime", bad.text)
         self.assertTrue(plan.file.exists(), "the file stays for the command")
+        result[:] = [1, "error: Failed to install bundle x: x already installed"]
+        keep = plan.file.read_bytes()
+        self.assertEqual(SU.install_flatpak(plan, runner, sandbox=True, where="--user").action, "restart")
+        plan.file.write_bytes(keep)
+        result[:] = [1, "error: x is already installed from another remote"]
+        self.assertEqual(SU.install_flatpak(plan, runner, sandbox=True, where="--user").action, "instruct")
         result[:] = [0, ""]
         good = SU.install_flatpak(plan, runner, sandbox=True, where="--user")
         self.assertEqual(ran[-1], ["flatpak-spawn", "--host", "flatpak", "install", "--user", "-y", "--noninteractive", "--reinstall", str(plan.file)])

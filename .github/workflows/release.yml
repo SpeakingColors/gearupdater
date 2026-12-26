@@ -158,7 +158,7 @@ jobs:
           ver="${TAGIN:-$GITHUB_REF_NAME}"; ver="${ver#v}"; echo "$ver" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || ver=0.0.0
           sed -i -E "s/^__version__ = \".*\"/__version__ = \"$ver\"/" studio87_updater/__init__.py
           sed -i -E "s/<release version=\"[0-9.]+\"/<release version=\"$ver\"/" packaging/flatpak/io.github.speakingcolors.Studio87GearUpdater.metainfo.xml
-          bash packaging/flatpak/build.sh out/Studio87-GearUpdater.flatpak
+          bash packaging/flatpak/build.sh out/Studio87-GearUpdater.flatpak older/older.flatpak
           ) 2>&1 | tee flatpak.log
       - name: Show errors
         if: failure()
@@ -168,6 +168,10 @@ jobs:
         with:
           name: flatpak
           path: "out/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: older-flatpak          # only for the check below, not in the zip
+          path: "older/*"
 
   linux-install-check:          # a computer that has never seen Flathub: install, open, self-update
     needs: linux-flatpak
@@ -179,7 +183,11 @@ jobs:
         with:
           name: flatpak
           path: out
-      - run: bash packaging/flatpak/check.sh out/Studio87-GearUpdater.flatpak
+      - uses: actions/download-artifact@v4
+        with:
+          name: older-flatpak
+          path: older
+      - run: bash packaging/flatpak/check.sh out/Studio87-GearUpdater.flatpak older/older.flatpak
 
   package:
     permissions:

@@ -131,7 +131,7 @@ def install_flatpak(plan, runner=subprocess.run, sandbox=None, where=None):
     cmd = ["flatpak-spawn", "--host", "flatpak", "install", where, "-y"] + (["--noninteractive"] if where == "--user" else []) + ["--reinstall", str(plan.file)]
     try:
         r = runner(cmd, capture_output=True, text=True, timeout=1800, stdin=subprocess.DEVNULL)
-        problem = "" if r.returncode == 0 else ((r.stderr or r.stdout or "").strip().splitlines() or ["code %s" % r.returncode])[-1][:200]
+        problem = "" if r.returncode == 0 or INS.same_version_there(r) else ((r.stderr or r.stdout or "").strip().splitlines() or ["code %s" % r.returncode])[-1][:200]
     except (OSError, subprocess.SubprocessError) as e:
         problem = str(e)[:200]
     if problem:

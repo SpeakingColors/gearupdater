@@ -214,6 +214,12 @@ def _host(cmd):
     return ["flatpak-spawn", "--host"] + cmd if in_flatpak_sandbox() else cmd
 
 
+def same_version_there(result):
+    """Flatpak refuses to install a file whose exact build is already in place: nothing to do, not a failure."""
+    last = ((result.stderr or result.stdout or "").strip().splitlines() or [""])[-1]
+    return result.returncode != 0 and last.rstrip(" .").endswith("already installed")
+
+
 def open_folder(path, system, runner=subprocess.run):
     if system == "windows":
         os.startfile(str(path))      # noqa: only reached on Windows
@@ -241,6 +247,8 @@ def run_plan(plan, system, runner=subprocess.run):
         raise InstallError("could not start the installer: %s" % e)
     if r.returncode != 0 and plan.method == "exe":
         raise InstallError(EL.BLOCKED % r.returncode)
+    if plan.method in ("flatpak-ext", "flatpak-app") and same_version_there(r):
+        return "installer finished"
     if r.returncode != 0:
         tail = ((r.stderr or r.stdout or "").strip().splitlines() or ["no message"])[-1]
         raise InstallError("installer failed (code %s): %s" % (r.returncode, tail[:200]))

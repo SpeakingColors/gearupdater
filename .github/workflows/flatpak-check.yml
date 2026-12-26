@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build
-        run: set -o pipefail; bash packaging/flatpak/build.sh out/Studio87-GearUpdater.flatpak 2>&1 | tee b.log || { tail -n 8 b.log | while IFS= read -r l; do echo "::error::${l:0:300}"; done; exit 1; }
+        run: set -o pipefail; bash packaging/flatpak/build.sh out/Studio87-GearUpdater.flatpak out/older.flatpak 2>&1 | tee b.log || { tail -n 8 b.log | while IFS= read -r l; do echo "::error::${l:0:300}"; done; exit 1; }
         shell: bash
       - uses: actions/upload-artifact@v4
         with:
@@ -33,4 +33,4 @@ jobs:
         with:
           name: flatpak
           path: out
-      - run: bash packaging/flatpak/check.sh out/Studio87-GearUpdater.flatpak
+      - run: bash packaging/flatpak/check.sh out/Studio87-GearUpdater.flatpak out/older.flatpak
