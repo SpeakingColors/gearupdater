@@ -1,0 +1,2221 @@
+[
+ {
+  "repo": "PunchPaw",
+  "name": "PunchPaw",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "PunchPaw-Setup.exe",
+  "plugins": [
+   {
+    "file": "PunchPaw.vst3",
+    "stage": "done",
+    "name": "PunchPaw",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 12,
+    "latency": 0,
+    "cpu_percent": 0.121893749999799,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 570,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 572,
+    "colours": 4969
+   }
+  ]
+ },
+ {
+  "repo": "Furchild",
+  "name": "Furchild",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "Furchild-Setup.exe",
+  "plugins": [
+   {
+    "file": "Furchild.vst3",
+    "stage": "done",
+    "name": "Furchild",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 14,
+    "latency": 0,
+    "cpu_percent": 0.395081249998839,
+    "peak": 0.130075842142105,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 574,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 576,
+    "colours": 4478
+   }
+  ]
+ },
+ {
+  "repo": "FetlinePounce",
+  "name": "FetlinePounce",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "FetlinePounce-Setup.exe",
+  "plugins": [
+   {
+    "file": "FetlinePounce.vst3",
+    "stage": "done",
+    "name": "FetlinePounce",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 11,
+    "latency": 0,
+    "cpu_percent": 0.875221874999624,
+    "peak": 0.220879897475243,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 556,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 558,
+    "colours": 7561
+   }
+  ]
+ },
+ {
+  "repo": "LapCat2A",
+  "name": "LapCat2A",
+  "problems": [],
+  "tag": "v0.1.1",
+  "test": true,
+  "installer": "LapCat2A-Setup.exe",
+  "plugins": [
+   {
+    "file": "LapCat2A.vst3",
+    "stage": "done",
+    "name": "LapCat2A",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 10,
+    "latency": 0,
+    "cpu_percent": 2.815621875000943,
+    "peak": 0.20469743013382,
+    "nan": false,
+    "generic": false,
+    "w": 1100,
+    "h": 596,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1102,
+    "h2": 598,
+    "colours": 8650
+   }
+  ]
+ },
+ {
+  "repo": "Apurrr2500",
+  "name": "Apurrr2500",
+  "problems": [],
+  "tag": "v0.1.2",
+  "test": true,
+  "installer": "Apurrr2500-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "stage": "done",
+    "name": "Apurrr2500",
+    "version": "0.1.2",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 20,
+    "latency": 0,
+    "cpu_percent": 0.184415625000838,
+    "peak": 0.10441155731678,
+    "nan": false,
+    "generic": false,
+    "w": 1360,
+    "h": 616,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1362,
+    "h2": 618,
+    "colours": 5896
+   }
+  ]
+ },
+ {
+  "repo": "Pawltec",
+  "name": "Pawltec",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.1",
+  "test": true,
+  "installer": "Pawltec-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "stage": "done",
+    "name": "Pawltec",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 12,
+    "latency": 0,
+    "cpu_percent": 0.189487500001633,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 588,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 590,
+    "colours": 4491
+   }
+  ]
+ },
+ {
+  "repo": "CatRack",
+  "name": "CatRack",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.4",
+  "test": true,
+  "installer": "CatRack-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "stage": "done",
+    "name": "CatRack",
+    "version": "0.1.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 279,
+    "latency": 0,
+    "cpu_percent": 0.071099999999205,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 640,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 642,
+    "colours": 4011
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "hairball",
+  "name": "Hairball",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.1",
+  "test": true,
+  "installer": "Hairball-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Hairball FX.vst3",
+    "stage": "done",
+    "name": "Hairball FX",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2139,
+    "latency": 0,
+    "cpu_percent": 0.3318468749967,
+    "peak": 0.09999780356884,
+    "nan": false,
+    "generic": false,
+    "w": 1240,
+    "h": 926,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1242,
+    "h2": 928,
+    "colours": 4490
+   },
+   {
+    "file": "Hairball.vst3",
+    "stage": "done",
+    "name": "Hairball",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2139,
+    "latency": 0,
+    "cpu_percent": 0.186928124994665,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1240,
+    "h": 926,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1242,
+    "h2": 928,
+    "colours": 4058
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "catcrusher-vst",
+  "name": "Cat Crusher",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.4",
+  "test": true,
+  "installer": "CatCrusher-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "Cat Crusher.vst3",
+    "stage": "done",
+    "name": "Cat Crusher",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 16,
+    "latency": 0,
+    "cpu_percent": 2.617856249999022,
+    "peak": 0.598171293735504,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 453,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 455,
+    "colours": 5673
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "catspacer",
+  "name": "Cat Spacer",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.4",
+  "test": true,
+  "installer": "CatSpacer-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "Cat Spacer.vst3",
+    "stage": "done",
+    "name": "Cat Spacer",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 20,
+    "latency": 0,
+    "cpu_percent": 2.820318750000297,
+    "peak": 0.083083562552929,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 483,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 485,
+    "colours": 5952
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "FatCat",
+  "name": "Fat Cat",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.4",
+  "test": true,
+  "installer": "FatCat-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Fat Cat.vst3",
+    "stage": "done",
+    "name": "Fat Cat",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 12,
+    "latency": 0,
+    "cpu_percent": 1.421334375001607,
+    "peak": 0.285678327083588,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 423,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 425,
+    "colours": 5689
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "meowbass",
+  "name": "Meowbass",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.4",
+  "test": true,
+  "installer": "Meowbass-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Meowbass.vst3",
+    "stage": "done",
+    "name": "Meowbass",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 13,
+    "latency": 0,
+    "cpu_percent": 0.428671875000873,
+    "peak": 0.272967129945755,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 453,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 455,
+    "colours": 6507
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "Meowximizer",
+  "name": "Meowximizer",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.4",
+  "test": true,
+  "installer": "Meowximizer-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Meowximizer.vst3",
+    "stage": "done",
+    "name": "Meowximizer",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 20,
+    "latency": 0,
+    "cpu_percent": 2.299462500002846,
+    "peak": 0.271639198064804,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 453,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 455,
+    "colours": 5952
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "stretch-cat-vst",
+  "name": "Stretch Cat",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.3.0",
+  "test": true,
+  "installer": "StretchCat-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Stretch Cat Track Effect.vst3",
+    "stage": "done",
+    "name": "Stretch Cat Track Effect",
+    "version": "0.3.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 16,
+    "latency": 0,
+    "cpu_percent": 0.065512500001205,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1400,
+    "h": 830,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1402,
+    "h2": 832,
+    "colours": 3159
+   },
+   {
+    "file": "Stretch Cat.vst3",
+    "stage": "done",
+    "name": "Stretch Cat",
+    "version": "0.3.0",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2114,
+    "latency": 0,
+    "cpu_percent": 0.061546875003842,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1400,
+    "h": 940,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1402,
+    "h2": 942,
+    "colours": 3285
+   }
+  ]
+ },
+ {
+  "repo": "whiskerscope",
+  "name": "Whisker Scope",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.3.1",
+  "test": true,
+  "installer": "WhiskerScope-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Whisker Scope.vst3",
+    "stage": "done",
+    "name": "Whisker Scope",
+    "version": "0.3.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 44,
+    "latency": 0,
+    "cpu_percent": 0.174740624999686,
+    "peak": 0.09999967366457,
+    "nan": false,
+    "generic": false,
+    "w": 1348,
+    "h": 912,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1350,
+    "h2": 914,
+    "colours": 11883
+   }
+  ]
+ },
+ {
+  "repo": "copycat-vst",
+  "name": "Copycat",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.0",
+  "test": true,
+  "installer": "Copycat-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Copycat.vst3",
+    "stage": "done",
+    "name": "Copycat",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 1,
+    "latency": 0,
+    "cpu_percent": 0.050428124999598,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 780,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 782,
+    "colours": 2610
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "SupurrrSaw-VST",
+  "name": "SupurrSaw",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.3.32",
+  "test": false,
+  "installer": "SupurrSaw-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "SupurrSaw.vst3",
+    "stage": "done",
+    "name": "SupurrSaw",
+    "version": "0.3.32",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2081,
+    "latency": 0,
+    "cpu_percent": 4.72909687500578,
+    "peak": 0.751378774642944,
+    "nan": false,
+    "generic": false,
+    "w": 1180,
+    "h": 700,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1182,
+    "h2": 702,
+    "colours": 5683
+   }
+  ]
+ },
+ {
+  "repo": "KickKitten",
+  "name": "Kick Kitten",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Kick Kitten.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.1",
+  "test": true,
+  "installer": "KickKitten-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Kick Kitten.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "Purrrverb",
+  "name": "Purrrverb",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin",
+   "Purrrverb.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.4.1",
+  "test": true,
+  "installer": "Purrrverb-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Purrrverb.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "PurrOne",
+  "name": "PurrOne",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.7.1",
+  "test": true,
+  "installer": "PurrOne-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "PurrOne.vst3",
+    "stage": "done",
+    "name": "PurrOne",
+    "version": "0.7.1",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2275,
+    "latency": 0,
+    "cpu_percent": 8.055787499997678,
+    "peak": 0.849719166755676,
+    "nan": false,
+    "generic": false,
+    "w": 1360,
+    "h": 662,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1361,
+    "h2": 664,
+    "colours": 7101
+   }
+  ]
+ },
+ {
+  "repo": "purrfect-cut",
+  "name": "Purrfect Cut",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.0",
+  "test": true,
+  "installer": "PurrfectCutSampler-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Purrfect Cut Sampler.vst3",
+    "stage": "done",
+    "name": "Purrfect Cut Sampler",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2146,
+    "latency": 0,
+    "cpu_percent": 0.137503124999057,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 820,
+    "h": 640,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 822,
+    "h2": 642,
+    "colours": 3066
+   }
+  ]
+ },
+ {
+  "repo": "CATalog",
+  "name": "CATalog",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "CATalog-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CATalog.vst3",
+    "stage": "done",
+    "name": "CATalog",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 1,
+    "latency": 0,
+    "cpu_percent": 0.025771874996281,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 820,
+    "h": 560,
+    "resizable": false,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 822,
+    "h2": 562,
+    "colours": 1034
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "scaredy-cat",
+  "name": "Scaredy Cat",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.5",
+  "test": true,
+  "installer": "ScaredyCat-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Scaredy Cat.vst3",
+    "stage": "done",
+    "name": "Scaredy Cat",
+    "version": "0.2.5",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 35,
+    "latency": 0,
+    "cpu_percent": 1.85967187499773,
+    "peak": 0.210469976067543,
+    "nan": false,
+    "generic": false,
+    "w": 708,
+    "h": 514,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 711,
+    "h2": 516,
+    "colours": 14422
+   }
+  ]
+ },
+ {
+  "repo": "scratchcatfx-vst",
+  "name": "Scratch Cat FX",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.0",
+  "test": true,
+  "installer": "ScratchCatFx-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Scratch Cat FX.vst3",
+    "stage": "done",
+    "name": "Scratch Cat FX",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 61,
+    "latency": 0,
+    "cpu_percent": 0.324421875004191,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 900,
+    "h": 476,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 902,
+    "h2": 478,
+    "colours": 5097
+   }
+  ]
+ },
+ {
+  "repo": "scratchcatduo-vst",
+  "name": "Scratch Cat Duo",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.3.1",
+  "test": true,
+  "installer": "ScratchCatDuo-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Scratch Cat Duo.vst3",
+    "stage": "done",
+    "name": "Scratch Cat Duo",
+    "version": "0.3.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2134,
+    "latency": 0,
+    "cpu_percent": 0.469518749992858,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 800,
+    "h": 651,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 802,
+    "h2": 653,
+    "colours": 5431
+   }
+  ]
+ },
+ {
+  "repo": "Clawpressor-vst",
+  "name": "Clawpressor",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.0",
+  "test": true,
+  "installer": "Clawpressor-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Clawpressor.vst3",
+    "stage": "done",
+    "name": "Clawpressor",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 153,
+    "latency": 0,
+    "cpu_percent": 2.377518749999581,
+    "peak": 0.47675883769989,
+    "nan": false,
+    "generic": false,
+    "w": 1360,
+    "h": 1000,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1362,
+    "h2": 1002,
+    "colours": 8901
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "JPurrr-8000",
+  "name": "JPurrr-8000",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.3.4",
+  "test": true,
+  "installer": "JPurrr-8000-0.3.4-Windows-x64-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "JPurrr-8000.vst3",
+    "stage": "done",
+    "name": "JPurrr-8000",
+    "version": "0.3.4",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2322,
+    "latency": 0,
+    "cpu_percent": 3.680887499991513,
+    "peak": 0.78030127286911,
+    "nan": false,
+    "generic": false,
+    "w": 1880,
+    "h": 711,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1881,
+    "h2": 713,
+    "colours": 10885
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "multipawcompressor",
+  "name": "MultiPaw Compressor",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.1",
+  "test": true,
+  "installer": "MultiPawCompressor-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "MultiPaw Compressor.vst3",
+    "stage": "done",
+    "name": "MultiPaw Compressor",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2216,
+    "latency": 0,
+    "cpu_percent": 2.225109375001921,
+    "peak": 0.190619260072708,
+    "nan": false,
+    "generic": false,
+    "w": 1280,
+    "h": 680,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1282,
+    "h2": 682,
+    "colours": 11711
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "clawshaper",
+  "name": "ClawShaper",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "ClawShaper-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "ClawShaper.vst3",
+    "stage": "done",
+    "name": "ClawShaper",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 57,
+    "latency": 0,
+    "cpu_percent": 1.18718437500138,
+    "peak": 0.2202158421278,
+    "nan": false,
+    "generic": false,
+    "w": 1280,
+    "h": 680,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1282,
+    "h2": 682,
+    "colours": 11885
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "Purrrstressor",
+  "name": "Purrrstressor",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "Purrrstressor-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Purrrstressor.vst3",
+    "stage": "done",
+    "name": "Purrrstressor",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 16,
+    "latency": 0,
+    "cpu_percent": 0.404456250002113,
+    "peak": 0.541959941387177,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 544,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 546,
+    "colours": 3875
+   }
+  ]
+ },
+ {
+  "repo": "AI-Purrformer",
+  "name": "AI Purrformer",
+  "problems": [
+   "no zip for windows"
+  ],
+  "tag": "v0.1-cpu",
+  "test": false
+ },
+ {
+  "repo": "Whiskerwave-vst",
+  "name": "Whiskerwave",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.9.8",
+  "test": true,
+  "installer": "WhiskerWave-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "WhiskerWave.vst3",
+    "stage": "done",
+    "name": "WhiskerWave",
+    "version": "0.9.8",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 3425,
+    "latency": 0,
+    "cpu_percent": 1.326721874993382,
+    "peak": 0.194093197584152,
+    "nan": false,
+    "generic": false,
+    "w": 1689,
+    "h": 1055,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1691,
+    "h2": 1058,
+    "colours": 9905
+   }
+  ]
+ },
+ {
+  "repo": "Meowpoly",
+  "name": "MeowPoly",
+  "problems": [
+   "installer code 124: took longer than 240 seconds",
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.8.0",
+  "test": false,
+  "installer": "MeowPoly-0.8.0-Windows-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "Meowdulator",
+  "name": "Meowdulator",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.6.6",
+  "test": true,
+  "installer": "Meowdulator-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Meowdulator.vst3",
+    "stage": "done",
+    "name": "Meowdulator",
+    "version": "0.6.6",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2901,
+    "latency": 0,
+    "cpu_percent": 2.837784375005867,
+    "peak": 0.216848835349083,
+    "nan": false,
+    "generic": false,
+    "w": 1400,
+    "h": 860,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1402,
+    "h2": 862,
+    "colours": 12817
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "Pawphet-800",
+  "name": "Pawphet-800",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.6",
+  "test": true,
+  "installer": "Pawphet-800-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawphet-800.vst3",
+    "stage": "done",
+    "name": "Pawphet-800",
+    "version": "0.1.6",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2319,
+    "latency": 0,
+    "cpu_percent": 1.900303124995844,
+    "peak": 0.129106119275093,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 540,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 542,
+    "colours": 16804
+   }
+  ]
+ },
+ {
+  "repo": "Meowcorder",
+  "name": "Meowcorder",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.1",
+  "test": true,
+  "installer": "Meowcorder-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Meowcorder.vst3",
+    "stage": "done",
+    "name": "Meowcorder",
+    "version": "0.2.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 7,
+    "latency": 0,
+    "cpu_percent": 0.038493750005728,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 800,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 802,
+    "colours": 3884
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "BlackCat",
+  "name": "Black Cat",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "Black Cat.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v1.0.3",
+  "test": true,
+  "installer": "BlackCat-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "Black Cat.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "NineLives",
+  "name": "Nine Lives",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "NineLives-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Nine Lives.vst3",
+    "stage": "done",
+    "name": "Nine Lives",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 197,
+    "latency": 0,
+    "cpu_percent": 2.937028124993958,
+    "peak": 0.212039142847061,
+    "nan": false,
+    "generic": false,
+    "w": 1280,
+    "h": 752,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1282,
+    "h2": 754,
+    "colours": 7073
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "TailChaser",
+  "name": "Tail Chaser",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin",
+   "Tail Chaser.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "TailChaser-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Tail Chaser.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "SofterPaws",
+  "name": "Softer Paws",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin",
+   "Softer Paws.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "SofterPaws-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Softer Paws.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "MeowFlipper",
+  "name": "Meow Flipper",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Meow Flipper.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "MeowFlipper-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Meow Flipper.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "ClipperClaw",
+  "name": "Clipper Claw",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Clipper Claw.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "ClipperClaw-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Clipper Claw.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "phasepaw",
+  "name": "PhasePaw",
+  "problems": [],
+  "skip": "no release"
+ },
+ {
+  "repo": "purrrvoicechannel",
+  "name": "Purrr Voice Channel",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin",
+   "Purrr Voice Channel.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.8",
+  "test": true,
+  "installer": "PurrrVoiceChannel-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Purrr Voice Channel.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "mx400-vst-linux",
+  "name": "MX400 Controller",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.3",
+  "test": true,
+  "installer": "MX400Controller-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "MX400 Controller.vst3",
+    "stage": "done",
+    "name": "MX400 Controller",
+    "version": "0.2.3",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2179,
+    "latency": 0,
+    "cpu_percent": 0.056981250010722,
+    "peak": 0.09999967366457,
+    "nan": false,
+    "generic": false,
+    "w": 1500,
+    "h": 940,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1502,
+    "h2": 942,
+    "colours": 8809
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "modxm-controller-vst",
+  "name": "MODX M Controller",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.3.7",
+  "test": true,
+  "installer": "ModxMController-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "MODX M Controller.vst3",
+    "stage": "done",
+    "name": "MODX M Controller",
+    "version": "0.3.7",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2797,
+    "latency": 0,
+    "cpu_percent": 0.090750000010303,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1508,
+    "h": 870,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1510,
+    "h2": 872,
+    "colours": 9077
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "linux-ultranova-controller",
+  "name": "UltraNova Controller",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.8.4",
+  "test": true,
+  "installer": "UltraNovaController-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "UltraNova Controller.vst3",
+    "stage": "done",
+    "name": "UltraNova Controller",
+    "version": "0.8.4",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2567,
+    "latency": 0,
+    "cpu_percent": 0.08318437498383,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1348,
+    "h": 852,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1350,
+    "h2": 854,
+    "colours": 14505
+   }
+  ]
+ },
+ {
+  "repo": "jt4000-vst",
+  "name": "JT-4000 Controller",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.2.0",
+  "test": true,
+  "installer": "JT4000Controller-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "JT-4000 Controller.vst3",
+    "stage": "done",
+    "name": "JT-4000 Controller",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2104,
+    "latency": 0,
+    "cpu_percent": 0.028321874997346,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1180,
+    "h": 720,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1182,
+    "h2": 722,
+    "colours": 9553
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "minilogue-xd-controller",
+  "name": "minilogue xd Controller",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "MinilogueXdController-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "minilogue xd Controller.vst3",
+    "stage": "done",
+    "name": "minilogue xd Controller",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2136,
+    "latency": 0,
+    "cpu_percent": 0.046443749990431,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 760,
+    "h": 560,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 762,
+    "h2": 562,
+    "colours": 2337
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "drumlogue-linux-controller",
+  "name": "drumlogue Controller",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "DrumlogueController-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "drumlogue Controller.vst3",
+    "stage": "done",
+    "name": "drumlogue Controller",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2147,
+    "latency": 0,
+    "cpu_percent": 0.034312499992666,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 760,
+    "h": 560,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 762,
+    "h2": 562,
+    "colours": 2331
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "Cobalt8M-Controller-VST",
+  "name": "Cobalt8M Controller",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.4.4",
+  "test": true,
+  "installer": "Cobalt8MController-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Cobalt8M Controller.vst3",
+    "stage": "done",
+    "name": "Cobalt8M Controller",
+    "version": "0.4.4",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2229,
+    "latency": 0,
+    "cpu_percent": 0.046584374991653,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 818,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 820,
+    "colours": 6553
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   }
+  ]
+ },
+ {
+  "repo": "linux-peak-controller",
+  "name": "Peak Controller",
+  "problems": [
+   "Apurrr2500.vst3 is an empty folder without the plugin",
+   "CatRack.vst3 is an empty folder without the plugin",
+   "Pawltec.vst3 is an empty folder without the plugin"
+  ],
+  "tag": "v0.1.0",
+  "test": true,
+  "installer": "PeakController-Setup.exe",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "empty": true
+   },
+   {
+    "file": "CatRack.vst3",
+    "empty": true
+   },
+   {
+    "file": "Pawltec.vst3",
+    "empty": true
+   },
+   {
+    "file": "Peak Controller.vst3",
+    "stage": "done",
+    "name": "Peak Controller",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2227,
+    "latency": 0,
+    "cpu_percent": 0.038793749998149,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 760,
+    "h": 560,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 762,
+    "h2": 562,
+    "colours": 2407
+   }
+  ]
+ },
+ {
+  "repo": "provsmini-vst",
+  "name": "PRO VS Mini Controller",
+  "problems": [],
+  "skip": "no release"
+ },
+ {
+  "repo": "mwave-fm1-linux-vst",
+  "name": "M-VAVE FM-1 Controller",
+  "problems": [],
+  "skip": "no release"
+ }
+]

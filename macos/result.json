@@ -1,0 +1,1827 @@
+[
+ {
+  "repo": "PunchPaw",
+  "name": "PunchPaw",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "PunchPaw-macOS.pkg",
+  "plugins": [
+   {
+    "file": "PunchPaw.vst3",
+    "stage": "done",
+    "name": "PunchPaw",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 12,
+    "latency": 0,
+    "cpu_percent": 0.56273793750006,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 570,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 572,
+    "colours": 5075
+   }
+  ]
+ },
+ {
+  "repo": "Furchild",
+  "name": "Furchild",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Furchild-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Furchild.vst3",
+    "stage": "done",
+    "name": "Furchild",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 14,
+    "latency": 0,
+    "cpu_percent": 0.94735518750349,
+    "peak": 0.130075842142105,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 574,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 576,
+    "colours": 4430
+   }
+  ]
+ },
+ {
+  "repo": "FetlinePounce",
+  "name": "FetlinePounce",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "FetlinePounce-macOS.pkg",
+  "plugins": [
+   {
+    "file": "FetlinePounce.vst3",
+    "stage": "done",
+    "name": "FetlinePounce",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 11,
+    "latency": 0,
+    "cpu_percent": 2.517808406249969,
+    "peak": 0.220879897475243,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 556,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 558,
+    "colours": 7842
+   }
+  ]
+ },
+ {
+  "repo": "LapCat2A",
+  "name": "LapCat2A",
+  "problems": [],
+  "tag": "v0.1.1",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "LapCat2A-macOS.pkg",
+  "plugins": [
+   {
+    "file": "LapCat2A.vst3",
+    "stage": "done",
+    "name": "LapCat2A",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 10,
+    "latency": 0,
+    "cpu_percent": 3.888194250001106,
+    "peak": 0.20469743013382,
+    "nan": false,
+    "generic": false,
+    "w": 1100,
+    "h": 596,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1102,
+    "h2": 598,
+    "colours": 9410
+   }
+  ]
+ },
+ {
+  "repo": "Apurrr2500",
+  "name": "Apurrr2500",
+  "problems": [],
+  "tag": "v0.1.2",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Apurrr2500-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Apurrr2500.vst3",
+    "stage": "done",
+    "name": "Apurrr2500",
+    "version": "0.1.2",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 20,
+    "latency": 0,
+    "cpu_percent": 0.380160000000615,
+    "peak": 0.10441155731678,
+    "nan": false,
+    "generic": false,
+    "w": 1360,
+    "h": 616,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1362,
+    "h2": 618,
+    "colours": 6032
+   }
+  ]
+ },
+ {
+  "repo": "Pawltec",
+  "name": "Pawltec",
+  "problems": [],
+  "tag": "v0.1.1",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Pawltec-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Pawltec.vst3",
+    "stage": "done",
+    "name": "Pawltec",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 12,
+    "latency": 0,
+    "cpu_percent": 0.507750374999887,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 588,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 590,
+    "colours": 3952
+   }
+  ]
+ },
+ {
+  "repo": "CatRack",
+  "name": "CatRack",
+  "problems": [],
+  "tag": "v0.1.4",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "CatRack-macOS.pkg",
+  "plugins": [
+   {
+    "file": "CatRack.vst3",
+    "stage": "done",
+    "name": "CatRack",
+    "version": "0.1.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 279,
+    "latency": 0,
+    "cpu_percent": 0.145646625005611,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 640,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 642,
+    "colours": 4046
+   }
+  ]
+ },
+ {
+  "repo": "hairball",
+  "name": "Hairball",
+  "problems": [],
+  "tag": "v0.1.1",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Hairball-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Hairball FX.vst3",
+    "stage": "done",
+    "name": "Hairball FX",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2139,
+    "latency": 0,
+    "cpu_percent": 0.494745937499829,
+    "peak": 0.09999780356884,
+    "nan": false,
+    "generic": false,
+    "w": 1240,
+    "h": 926,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1242,
+    "h2": 928,
+    "colours": 4364
+   },
+   {
+    "file": "Hairball.vst3",
+    "stage": "done",
+    "name": "Hairball",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2139,
+    "latency": 0,
+    "cpu_percent": 0.289188656246552,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1240,
+    "h": 926,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1242,
+    "h2": 928,
+    "colours": 4167
+   }
+  ]
+ },
+ {
+  "repo": "catcrusher-vst",
+  "name": "Cat Crusher",
+  "problems": [],
+  "tag": "v0.2.4",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "CatCrusher-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Cat Crusher.vst3",
+    "stage": "done",
+    "name": "Cat Crusher",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 16,
+    "latency": 0,
+    "cpu_percent": 4.272862499994517,
+    "peak": 0.598171532154083,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 453,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 455,
+    "colours": 5832
+   }
+  ]
+ },
+ {
+  "repo": "catspacer",
+  "name": "Cat Spacer",
+  "problems": [],
+  "tag": "v0.2.4",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "CatSpacer-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Cat Spacer.vst3",
+    "stage": "done",
+    "name": "Cat Spacer",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 20,
+    "latency": 0,
+    "cpu_percent": 3.117704531247,
+    "peak": 0.083083562552929,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 483,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 485,
+    "colours": 6089
+   }
+  ]
+ },
+ {
+  "repo": "FatCat",
+  "name": "Fat Cat",
+  "problems": [],
+  "tag": "v0.2.4",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "FatCat-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Fat Cat.vst3",
+    "stage": "done",
+    "name": "Fat Cat",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 12,
+    "latency": 0,
+    "cpu_percent": 3.746629031251359,
+    "peak": 0.285678327083588,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 423,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 425,
+    "colours": 5129
+   }
+  ]
+ },
+ {
+  "repo": "meowbass",
+  "name": "Meowbass",
+  "problems": [],
+  "tag": "v0.2.4",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Meowbass-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Meowbass.vst3",
+    "stage": "done",
+    "name": "Meowbass",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 13,
+    "latency": 0,
+    "cpu_percent": 1.505513531246834,
+    "peak": 0.27294585108757,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 453,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 455,
+    "colours": 6715
+   }
+  ]
+ },
+ {
+  "repo": "Meowximizer",
+  "name": "Meowximizer",
+  "problems": [],
+  "tag": "v0.2.4",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Meowximizer-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Meowximizer.vst3",
+    "stage": "done",
+    "name": "Meowximizer",
+    "version": "0.2.4",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 20,
+    "latency": 0,
+    "cpu_percent": 4.714876968755561,
+    "peak": 0.271639198064804,
+    "nan": false,
+    "generic": false,
+    "w": 1000,
+    "h": 453,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1002,
+    "h2": 455,
+    "colours": 6209
+   }
+  ]
+ },
+ {
+  "repo": "stretch-cat-vst",
+  "name": "Stretch Cat",
+  "problems": [],
+  "tag": "v0.3.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "StretchCat-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Stretch Cat Track Effect.vst3",
+    "stage": "done",
+    "name": "Stretch Cat Track Effect",
+    "version": "0.3.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 16,
+    "latency": 0,
+    "cpu_percent": 0.159482718758227,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1400,
+    "h": 830,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1402,
+    "h2": 832,
+    "colours": 2715
+   },
+   {
+    "file": "Stretch Cat.vst3",
+    "stage": "done",
+    "name": "Stretch Cat",
+    "version": "0.3.0",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2114,
+    "latency": 0,
+    "cpu_percent": 0.13651087499602,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1400,
+    "h": 940,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1402,
+    "h2": 942,
+    "colours": 3234
+   }
+  ]
+ },
+ {
+  "repo": "whiskerscope",
+  "name": "Whisker Scope",
+  "problems": [
+   "Whisker Scope.vst3: crashed at 'open' (code -11) "
+  ],
+  "tag": "v0.3.1",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "WhiskerScope-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Whisker Scope.vst3",
+    "stage": "open",
+    "name": "Whisker Scope",
+    "version": "0.3.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 44,
+    "latency": 0,
+    "cpu_percent": 0.515369906250271,
+    "peak": 0.09999967366457,
+    "nan": false,
+    "generic": false,
+    "w": 1257,
+    "h": 850,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1259,
+    "h2": 852,
+    "colours": 3749
+   }
+  ]
+ },
+ {
+  "repo": "copycat-vst",
+  "name": "Copycat",
+  "problems": [],
+  "tag": "v0.2.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Copycat-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Copycat.vst3",
+    "stage": "done",
+    "name": "Copycat",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 1,
+    "latency": 0,
+    "cpu_percent": 0.124075593746966,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 780,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 782,
+    "colours": 2483
+   }
+  ]
+ },
+ {
+  "repo": "SupurrrSaw-VST",
+  "name": "SupurrSaw",
+  "problems": [],
+  "tag": "v0.3.32",
+  "test": false,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "SupurrSaw-macOS.pkg",
+  "plugins": [
+   {
+    "file": "SupurrSaw.vst3",
+    "stage": "done",
+    "name": "SupurrSaw",
+    "version": "0.3.32",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2081,
+    "latency": 0,
+    "cpu_percent": 9.459362343754037,
+    "peak": 0.751378774642944,
+    "nan": false,
+    "generic": false,
+    "w": 1180,
+    "h": 700,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1182,
+    "h2": 702,
+    "colours": 19418
+   }
+  ]
+ },
+ {
+  "repo": "KickKitten",
+  "name": "Kick Kitten",
+  "problems": [
+   "no Mac installer"
+  ],
+  "tag": "v0.2.1",
+  "test": true,
+  "leftovers": []
+ },
+ {
+  "repo": "Purrrverb",
+  "name": "Purrrverb",
+  "problems": [],
+  "tag": "v0.4.1",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Purrrverb-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Purrrverb.vst3",
+    "stage": "done",
+    "name": "Purrrverb",
+    "version": "0.4.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 217,
+    "latency": 0,
+    "cpu_percent": 5.431150781252654,
+    "peak": 0.094598203897476,
+    "nan": false,
+    "generic": false,
+    "w": 1360,
+    "h": 924,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1362,
+    "h2": 926,
+    "colours": 6566
+   }
+  ]
+ },
+ {
+  "repo": "PurrOne",
+  "name": "PurrOne",
+  "problems": [],
+  "tag": "v0.7.1",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "PurrOne-macOS.pkg",
+  "plugins": [
+   {
+    "file": "PurrOne.vst3",
+    "stage": "done",
+    "name": "PurrOne",
+    "version": "0.7.1",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2275,
+    "latency": 0,
+    "cpu_percent": 16.71617390625397,
+    "peak": 0.854653477668762,
+    "nan": false,
+    "generic": false,
+    "w": 1360,
+    "h": 662,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1361,
+    "h2": 664,
+    "colours": 6524
+   }
+  ]
+ },
+ {
+  "repo": "purrfect-cut",
+  "name": "Purrfect Cut",
+  "problems": [],
+  "tag": "v0.2.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "PurrfectCutSampler-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Purrfect Cut Sampler.vst3",
+    "stage": "done",
+    "name": "Purrfect Cut Sampler",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2146,
+    "latency": 0,
+    "cpu_percent": 0.294006281248585,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 820,
+    "h": 640,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 822,
+    "h2": 642,
+    "colours": 3099
+   }
+  ]
+ },
+ {
+  "repo": "CATalog",
+  "name": "CATalog",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "CATalog-macOS.pkg",
+  "plugins": [
+   {
+    "file": "CATalog.vst3",
+    "stage": "done",
+    "name": "CATalog",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 1,
+    "latency": 0,
+    "cpu_percent": 0.086281875006534,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 820,
+    "h": 560,
+    "resizable": false,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 822,
+    "h2": 562,
+    "colours": 1093
+   }
+  ]
+ },
+ {
+  "repo": "scaredy-cat",
+  "name": "Scaredy Cat",
+  "problems": [],
+  "tag": "v0.2.5",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "ScaredyCat-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Scaredy Cat.vst3",
+    "stage": "done",
+    "name": "Scaredy Cat",
+    "version": "0.2.5",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 35,
+    "latency": 0,
+    "cpu_percent": 3.246105187499779,
+    "peak": 0.210469976067543,
+    "nan": false,
+    "generic": false,
+    "w": 708,
+    "h": 514,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 711,
+    "h2": 516,
+    "colours": 14010
+   }
+  ]
+ },
+ {
+  "repo": "scratchcatfx-vst",
+  "name": "Scratch Cat FX",
+  "problems": [],
+  "tag": "v0.2.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "ScratchCatFx-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Scratch Cat FX.vst3",
+    "stage": "done",
+    "name": "Scratch Cat FX",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 61,
+    "latency": 0,
+    "cpu_percent": 0.572742093747365,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 900,
+    "h": 476,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 902,
+    "h2": 478,
+    "colours": 4996
+   }
+  ]
+ },
+ {
+  "repo": "scratchcatduo-vst",
+  "name": "Scratch Cat Duo",
+  "problems": [],
+  "tag": "v0.3.1",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "ScratchCatDuo-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Scratch Cat Duo.vst3",
+    "stage": "done",
+    "name": "Scratch Cat Duo",
+    "version": "0.3.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2134,
+    "latency": 0,
+    "cpu_percent": 0.640517343756073,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 800,
+    "h": 651,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 802,
+    "h2": 653,
+    "colours": 4486
+   }
+  ]
+ },
+ {
+  "repo": "Clawpressor-vst",
+  "name": "Clawpressor",
+  "problems": [],
+  "tag": "v0.2.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Clawpressor-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Clawpressor.vst3",
+    "stage": "done",
+    "name": "Clawpressor",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 153,
+    "latency": 0,
+    "cpu_percent": 3.933325125002738,
+    "peak": 0.47675883769989,
+    "nan": false,
+    "generic": false,
+    "w": 1360,
+    "h": 1000,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1362,
+    "h2": 1002,
+    "colours": 7928
+   }
+  ]
+ },
+ {
+  "repo": "JPurrr-8000",
+  "name": "JPurrr-8000",
+  "problems": [],
+  "tag": "v0.3.4",
+  "test": true,
+  "leftovers": [],
+  "installer": "JPurrr-8000-0.3.4-macOS.pkg",
+  "plugins": [
+   {
+    "file": "JPurrr-8000.vst3",
+    "stage": "done",
+    "name": "JPurrr-8000",
+    "version": "0.3.4",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2322,
+    "latency": 0,
+    "cpu_percent": 6.243811781248951,
+    "peak": 0.78030127286911,
+    "nan": false,
+    "generic": false,
+    "w": 1880,
+    "h": 711,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1881,
+    "h2": 713,
+    "colours": 11409
+   }
+  ]
+ },
+ {
+  "repo": "multipawcompressor",
+  "name": "MultiPaw Compressor",
+  "problems": [],
+  "tag": "v0.1.1",
+  "test": true,
+  "leftovers": [],
+  "installer": "MultiPawCompressor-macOS.pkg",
+  "plugins": [
+   {
+    "file": "MultiPaw Compressor.vst3",
+    "stage": "done",
+    "name": "MultiPaw Compressor",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2216,
+    "latency": 0,
+    "cpu_percent": 5.534424749999744,
+    "peak": 0.190619260072708,
+    "nan": false,
+    "generic": false,
+    "w": 1280,
+    "h": 680,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1282,
+    "h2": 682,
+    "colours": 10929
+   }
+  ]
+ },
+ {
+  "repo": "clawshaper",
+  "name": "ClawShaper",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [],
+  "installer": "ClawShaper-macOS.pkg",
+  "plugins": [
+   {
+    "file": "ClawShaper.vst3",
+    "stage": "done",
+    "name": "ClawShaper",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 57,
+    "latency": 0,
+    "cpu_percent": 2.194329656245827,
+    "peak": 0.2202158421278,
+    "nan": false,
+    "generic": false,
+    "w": 1280,
+    "h": 680,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1282,
+    "h2": 682,
+    "colours": 11495
+   }
+  ]
+ },
+ {
+  "repo": "Purrrstressor",
+  "name": "Purrrstressor",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [],
+  "installer": "Purrrstressor-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Purrrstressor.vst3",
+    "stage": "done",
+    "name": "Purrrstressor",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 16,
+    "latency": 0,
+    "cpu_percent": 1.04143659373949,
+    "peak": 0.541959941387177,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 544,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 546,
+    "colours": 4831
+   }
+  ]
+ },
+ {
+  "repo": "AI-Purrformer",
+  "name": "AI Purrformer",
+  "problems": [
+   "no zip for macos"
+  ],
+  "tag": "v0.1-cpu",
+  "test": false
+ },
+ {
+  "repo": "Whiskerwave-vst",
+  "name": "Whiskerwave",
+  "problems": [],
+  "tag": "v0.9.8",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "WhiskerWave-macOS.pkg",
+  "plugins": [
+   {
+    "file": "WhiskerWave.vst3",
+    "stage": "done",
+    "name": "WhiskerWave",
+    "version": "0.9.8",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 3425,
+    "latency": 0,
+    "cpu_percent": 3.223715999993146,
+    "peak": 0.194093197584152,
+    "nan": false,
+    "generic": false,
+    "w": 1408,
+    "h": 880,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1410,
+    "h2": 882,
+    "colours": 10578
+   }
+  ]
+ },
+ {
+  "repo": "Meowpoly",
+  "name": "MeowPoly",
+  "problems": [
+   "no Mac installer"
+  ],
+  "tag": "v0.8.0",
+  "test": false,
+  "leftovers": []
+ },
+ {
+  "repo": "Meowdulator",
+  "name": "Meowdulator",
+  "problems": [],
+  "tag": "v0.6.6",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Meowdulator-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Meowdulator.vst3",
+    "stage": "done",
+    "name": "Meowdulator",
+    "version": "0.6.6",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2901,
+    "latency": 0,
+    "cpu_percent": 5.29883934375539,
+    "peak": 0.216848850250244,
+    "nan": false,
+    "generic": false,
+    "w": 1389,
+    "h": 853,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1391,
+    "h2": 855,
+    "colours": 12422
+   }
+  ]
+ },
+ {
+  "repo": "Pawphet-800",
+  "name": "Pawphet-800",
+  "problems": [],
+  "tag": "v0.1.6",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Pawphet-800-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Pawphet-800.vst3",
+    "stage": "done",
+    "name": "Pawphet-800",
+    "version": "0.1.6",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2319,
+    "latency": 0,
+    "cpu_percent": 2.947320750005019,
+    "peak": 0.129106119275093,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 540,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 542,
+    "colours": 15543
+   }
+  ]
+ },
+ {
+  "repo": "Meowcorder",
+  "name": "Meowcorder",
+  "problems": [],
+  "tag": "v0.2.1",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "Meowcorder-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Meowcorder.vst3",
+    "stage": "done",
+    "name": "Meowcorder",
+    "version": "0.2.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 7,
+    "latency": 0,
+    "cpu_percent": 0.081949968764093,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1200,
+    "h": 800,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1202,
+    "h2": 802,
+    "colours": 4121
+   }
+  ]
+ },
+ {
+  "repo": "BlackCat",
+  "name": "Black Cat",
+  "problems": [],
+  "tag": "v1.0.3",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "BlackCat-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Black Cat.vst3",
+    "stage": "done",
+    "name": "Black Cat",
+    "version": "1.0.3",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 51,
+    "latency": 0,
+    "cpu_percent": 11.792597343752277,
+    "peak": 0.188456431031227,
+    "nan": false,
+    "generic": false,
+    "w": 1204,
+    "h": 696,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1206,
+    "h2": 698,
+    "colours": 7728
+   }
+  ]
+ },
+ {
+  "repo": "NineLives",
+  "name": "Nine Lives",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [],
+  "installer": "NineLives-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Nine Lives.vst3",
+    "stage": "done",
+    "name": "Nine Lives",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 197,
+    "latency": 0,
+    "cpu_percent": 5.558818875004363,
+    "peak": 0.212039142847061,
+    "nan": false,
+    "generic": false,
+    "w": 1280,
+    "h": 752,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1282,
+    "h2": 754,
+    "colours": 6717
+   }
+  ]
+ },
+ {
+  "repo": "TailChaser",
+  "name": "Tail Chaser",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "TailChaser-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Tail Chaser.vst3",
+    "stage": "done",
+    "name": "Tail Chaser",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 29,
+    "latency": 0,
+    "cpu_percent": 1.787021718737378,
+    "peak": 0.099994860589504,
+    "nan": false,
+    "generic": false,
+    "w": 1360,
+    "h": 760,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1362,
+    "h2": 762,
+    "colours": 5770
+   }
+  ]
+ },
+ {
+  "repo": "SofterPaws",
+  "name": "Softer Paws",
+  "problems": [],
+  "tag": "v0.1.1",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "SofterPaws-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Softer Paws.vst3",
+    "stage": "done",
+    "name": "Softer Paws",
+    "version": "0.1.1",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 76,
+    "latency": 0,
+    "cpu_percent": 2.110159968746302,
+    "peak": 0.100282721221447,
+    "nan": false,
+    "generic": false,
+    "w": 1300,
+    "h": 696,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1302,
+    "h2": 698,
+    "colours": 8439
+   }
+  ]
+ },
+ {
+  "repo": "MeowFlipper",
+  "name": "Meow Flipper",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "MeowFlipper-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Meow Flipper.vst3",
+    "stage": "done",
+    "name": "Meow Flipper",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 44,
+    "latency": 0,
+    "cpu_percent": 0.150419250014238,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1344,
+    "h": 732,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1346,
+    "h2": 734,
+    "colours": 8128
+   }
+  ]
+ },
+ {
+  "repo": "ClipperClaw",
+  "name": "Clipper Claw",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "ClipperClaw-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Clipper Claw.vst3",
+    "stage": "done",
+    "name": "Clipper Claw",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 10,
+    "latency": 0,
+    "cpu_percent": 1.522897031238244,
+    "peak": 0.099997811019421,
+    "nan": false,
+    "generic": false,
+    "w": 1176,
+    "h": 698,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1177,
+    "h2": 700,
+    "colours": 8308
+   }
+  ]
+ },
+ {
+  "repo": "phasepaw",
+  "name": "PhasePaw",
+  "problems": [],
+  "skip": "no release"
+ },
+ {
+  "repo": "purrrvoicechannel",
+  "name": "Purrr Voice Channel",
+  "problems": [],
+  "tag": "v0.1.8",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "PurrrVoiceChannel-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Purrr Voice Channel.vst3",
+    "stage": "done",
+    "name": "Purrr Voice Channel",
+    "version": "0.1.8",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 54,
+    "latency": 0,
+    "cpu_percent": 3.560248687514104,
+    "peak": 0.177012383937836,
+    "nan": false,
+    "generic": false,
+    "w": 1540,
+    "h": 700,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1542,
+    "h2": 702,
+    "colours": 8244
+   }
+  ]
+ },
+ {
+  "repo": "mx400-vst-linux",
+  "name": "MX400 Controller",
+  "problems": [],
+  "tag": "v0.2.3",
+  "test": true,
+  "leftovers": [
+   "clap.pkg",
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "MX400Controller-macOS.pkg",
+  "plugins": [
+   {
+    "file": "MX400 Controller.vst3",
+    "stage": "done",
+    "name": "MX400 Controller",
+    "version": "0.2.3",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2179,
+    "latency": 0,
+    "cpu_percent": 0.171599718756624,
+    "peak": 0.09999967366457,
+    "nan": false,
+    "generic": false,
+    "w": 1500,
+    "h": 940,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1502,
+    "h2": 942,
+    "colours": 8316
+   }
+  ]
+ },
+ {
+  "repo": "modxm-controller-vst",
+  "name": "MODX M Controller",
+  "problems": [],
+  "tag": "v0.3.8",
+  "test": true,
+  "leftovers": [
+   "clap.pkg",
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "ModxMController-macOS.pkg",
+  "plugins": [
+   {
+    "file": "MODX M Controller.vst3",
+    "stage": "done",
+    "name": "MODX M Controller",
+    "version": "0.3.8",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2797,
+    "latency": 0,
+    "cpu_percent": 0.192148312489735,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1508,
+    "h": 870,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1510,
+    "h2": 872,
+    "colours": 8912
+   }
+  ]
+ },
+ {
+  "repo": "linux-ultranova-controller",
+  "name": "UltraNova Controller",
+  "problems": [],
+  "tag": "v0.8.4",
+  "test": true,
+  "leftovers": [
+   "clap.pkg",
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "UltraNovaController-macOS.pkg",
+  "plugins": [
+   {
+    "file": "UltraNova Controller.vst3",
+    "stage": "done",
+    "name": "UltraNova Controller",
+    "version": "0.8.4",
+    "maker": "Studio 87",
+    "synth": true,
+    "params": 2567,
+    "latency": 0,
+    "cpu_percent": 0.130612218752503,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1348,
+    "h": 852,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1350,
+    "h2": 854,
+    "colours": 14123
+   }
+  ]
+ },
+ {
+  "repo": "jt4000-vst",
+  "name": "JT-4000 Controller",
+  "problems": [],
+  "tag": "v0.2.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "JT4000Controller-macOS.pkg",
+  "plugins": [
+   {
+    "file": "JT-4000 Controller.vst3",
+    "stage": "done",
+    "name": "JT-4000 Controller",
+    "version": "0.2.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2104,
+    "latency": 0,
+    "cpu_percent": 0.064268531241396,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 1180,
+    "h": 720,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 1182,
+    "h2": 722,
+    "colours": 9421
+   }
+  ]
+ },
+ {
+  "repo": "minilogue-xd-controller",
+  "name": "minilogue xd Controller",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "MinilogueXdController-macOS.pkg",
+  "plugins": [
+   {
+    "file": "minilogue xd Controller.vst3",
+    "stage": "done",
+    "name": "minilogue xd Controller",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2136,
+    "latency": 0,
+    "cpu_percent": 0.060092437495769,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 760,
+    "h": 560,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 762,
+    "h2": 562,
+    "colours": 2573
+   }
+  ]
+ },
+ {
+  "repo": "drumlogue-linux-controller",
+  "name": "drumlogue Controller",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "DrumlogueController-macOS.pkg",
+  "plugins": [
+   {
+    "file": "drumlogue Controller.vst3",
+    "stage": "done",
+    "name": "drumlogue Controller",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2147,
+    "latency": 0,
+    "cpu_percent": 0.069325500015111,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 760,
+    "h": 560,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 762,
+    "h2": 562,
+    "colours": 2575
+   }
+  ]
+ },
+ {
+  "repo": "Cobalt8M-Controller-VST",
+  "name": "Cobalt8M Controller",
+  "problems": [
+   "no Mac installer"
+  ],
+  "tag": "v0.4.4",
+  "test": true,
+  "leftovers": []
+ },
+ {
+  "repo": "linux-peak-controller",
+  "name": "Peak Controller",
+  "problems": [],
+  "tag": "v0.1.0",
+  "test": true,
+  "leftovers": [
+   "app.pkg",
+   "doc.pkg",
+   "vst3.pkg"
+  ],
+  "installer": "PeakController-macOS.pkg",
+  "plugins": [
+   {
+    "file": "Peak Controller.vst3",
+    "stage": "done",
+    "name": "Peak Controller",
+    "version": "0.1.0",
+    "maker": "Studio 87",
+    "synth": false,
+    "params": 2227,
+    "latency": 0,
+    "cpu_percent": 0.065785968748969,
+    "peak": 0.0,
+    "nan": false,
+    "generic": false,
+    "w": 760,
+    "h": 560,
+    "resizable": true,
+    "screen": "0 0 1920 1080",
+    "scale": 1.0,
+    "w2": 762,
+    "h2": 562,
+    "colours": 2688
+   }
+  ]
+ },
+ {
+  "repo": "provsmini-vst",
+  "name": "PRO VS Mini Controller",
+  "problems": [],
+  "skip": "no release"
+ },
+ {
+  "repo": "mwave-fm1-linux-vst",
+  "name": "M-VAVE FM-1 Controller",
+  "problems": [],
+  "skip": "no release"
+ }
+]
