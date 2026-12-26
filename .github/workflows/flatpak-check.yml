@@ -1,0 +1,36 @@
+# Builds the Flatpak and tries it on a clean machine whenever its packaging or the self-update changes.
+name: flatpak-check
+on:
+  push:
+    branches: [main]
+    paths: ['packaging/flatpak/**', 'studio87_updater/selfupdate.py', '.github/workflows/flatpak-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: flatpak-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: set -o pipefail; bash packaging/flatpak/build.sh out/Studio87-GearUpdater.flatpak 2>&1 | tee b.log || { tail -n 8 b.log | while IFS= read -r l; do echo "::error::${l:0:300}"; done; exit 1; }
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flatpak
+          path: out/*
+  clean-machine:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: flatpak
+          path: out
+      - run: bash packaging/flatpak/check.sh out/Studio87-GearUpdater.flatpak

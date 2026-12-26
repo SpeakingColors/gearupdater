@@ -5,3 +5,7 @@ build/
 dist/
 *.egg-info/
 work/
+packaging/flatpak/_qt/
+build-dir/
+repo/
+.flatpak-builder/

@@ -748,6 +748,9 @@ class StudioRoot(Panels, QWidget):
                     else:
                         br.selfupd.emit("progress", "Updating the updater: checking SHA256...")
                 plan = SU.prepare(svc.client, rel, system, svc.self_update_folder(), progress=prog)
+                if plan.action == "instruct":
+                    br.selfupd.emit("progress", "Updating the updater: installing...")
+                    plan = SU.install_flatpak(plan)
                 br.selfupd.emit("ready", plan)
             except Exception as e:
                 br.selfupd.emit("error", str(e) or e.__class__.__name__)

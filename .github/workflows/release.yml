@@ -158,14 +158,7 @@ jobs:
           ver="${TAGIN:-$GITHUB_REF_NAME}"; ver="${ver#v}"; echo "$ver" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || ver=0.0.0
           sed -i -E "s/^__version__ = \".*\"/__version__ = \"$ver\"/" studio87_updater/__init__.py
           sed -i -E "s/<release version=\"[0-9.]+\"/<release version=\"$ver\"/" packaging/flatpak/io.github.speakingcolors.Studio87GearUpdater.metainfo.xml
-          sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder
-          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          sed -e "s/@QT@/6.9/g" packaging/flatpak/io.github.speakingcolors.Studio87GearUpdater.yml > app.yml
-          cp app.yml packaging/flatpak/_build.yml
-          flatpak-builder --user --force-clean --install-deps-from=flathub --repo=repo build-dir packaging/flatpak/_build.yml
-          test -f build-dir/files/bin/studio87-gearupdater
-          mkdir -p out
-          flatpak build-bundle repo out/Studio87-GearUpdater.flatpak io.github.speakingcolors.Studio87GearUpdater
+          bash packaging/flatpak/build.sh out/Studio87-GearUpdater.flatpak
           ) 2>&1 | tee flatpak.log
       - name: Show errors
         if: failure()
@@ -176,11 +169,23 @@ jobs:
           name: flatpak
           path: "out/*"
 
+  linux-install-check:          # a computer that has never seen Flathub: install, open, self-update
+    needs: linux-flatpak
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: flatpak
+          path: out
+      - run: bash packaging/flatpak/check.sh out/Studio87-GearUpdater.flatpak
+
   package:
     permissions:
       contents: write
-    needs: [manual, windows, macos, linux-flatpak]
-    if: ${{ !cancelled() && needs.manual.result == 'success' && needs.windows.result == 'success' && needs.linux-flatpak.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped') }}
+    needs: [manual, windows, macos, linux-flatpak, linux-install-check]
+    if: ${{ !cancelled() && needs.manual.result == 'success' && needs.windows.result == 'success' && needs.linux-flatpak.result == 'success' && needs.linux-install-check.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

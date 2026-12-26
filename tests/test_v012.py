@@ -764,11 +764,47 @@ class SelfUpdateTests(T):
         self.assertFalse(SU.launch(plan, "macos", runner=lambda cmd, **k: ran.append(cmd)))
         self.assertEqual(ran[0][0], "open")
 
-    def test_linux_flatpak_is_instructed_not_replaced(self):
+    def test_linux_flatpak_installs_itself_and_reopens(self):
+        plan, *_ = self.prepare("linux")
+        ran, result = [], [0, ""]
+
+        def runner(cmd, **k):
+            ran.append(cmd)
+            return type("R", (), {"returncode": result[0], "stderr": result[1], "stdout": ""})()
+        self.assertIs(SU.install_flatpak(plan, runner, sandbox=False), plan, "outside Flatpak nothing is run")
+        self.assertEqual(ran, [])
+        result[:] = [1, "warning\nerror: no runtime"]
+        bad = SU.install_flatpak(plan, runner, sandbox=True, where="--user")
+        self.assertEqual((bad.action, bad.command), ("instruct", plan.command))
+        self.assertIn("error: no runtime", bad.text)
+        self.assertTrue(plan.file.exists(), "the file stays for the command")
+        result[:] = [0, ""]
+        good = SU.install_flatpak(plan, runner, sandbox=True, where="--user")
+        self.assertEqual(ran[-1], ["flatpak-spawn", "--host", "flatpak", "install", "--user", "-y", "--noninteractive", "--reinstall", str(plan.file)])
+        self.assertFalse(plan.file.exists())
+        started = []
+        self.assertTrue(SU.launch(good, "linux", popen=lambda cmd, **k: started.append(cmd)))
+        self.assertEqual(started[0][:2], ["flatpak-spawn", "--host"])
+        self.assertIn("flatpak ps", started[0][-1])                    # the old one must be gone, or the new start only focuses it
+        self.assertTrue(started[0][-1].endswith("exec flatpak run " + SU.APP_ID))
+        plan.file.write_bytes(b"x")
+        SU.install_flatpak(plan, runner, sandbox=True, where="--system")
+        self.assertIn("--system", ran[-1])
+        self.assertNotIn("--noninteractive", ran[-1])                  # the desktop must be able to ask for the password
+
+    def test_the_update_goes_where_the_app_is_installed(self):
+        f = self.tmp() / "info"
+        for path, want in (("/home/me/.local/share/flatpak/app/x/files", "--user"), ("/var/home/me/.local/share/flatpak/app/x/files", "--user"),
+                           ("/var/lib/flatpak/app/x/files", "--system")):
+            f.write_text("[Application]\nname=x\n[Instance]\napp-path=%s\n" % path)
+            self.assertEqual(SU.scope(f), want)
+        self.assertEqual(SU.scope(f.parent / "none"), "--user")
+
+    def test_linux_outside_flatpak_shows_the_command(self):
         plan, *_ = self.prepare("linux")
         self.assertEqual(plan.action, "instruct")
         self.assertTrue(plan.command.startswith("flatpak install --user --reinstall "))
-        self.assertIn("running Flatpak cannot replace itself", plan.text)
+        self.assertIn("run the command below", plan.text)
         self.assertFalse(SU.launch(plan, "linux", popen=lambda *a, **k: self.fail("nothing is run on Linux")))
 
     def test_corrupt_download_is_refused_and_nothing_is_left(self):

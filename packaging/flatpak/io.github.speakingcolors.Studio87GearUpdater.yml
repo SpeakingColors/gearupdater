@@ -1,11 +1,10 @@
 # Linux package of the updater itself: a Flatpak (double click the .flatpak file in the software centre).
-# Qt comes from the KDE runtime plus the PySide base app, so no Qt is bundled twice.
+# Build it with packaging/flatpak/build.sh. Qt is bundled (trimmed to what the app uses): the only shared package it needs is
+# the plain Freedesktop runtime, and a Qt update of a shared runtime can never break it.
 app-id: io.github.speakingcolors.Studio87GearUpdater
-runtime: org.kde.Platform
-runtime-version: '@QT@'
-sdk: org.kde.Sdk
-base: io.qt.PySide.BaseApp
-base-version: '@QT@'
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
 command: studio87-gearupdater
 finish-args:
   - --share=ipc
@@ -15,7 +14,18 @@ finish-args:
   - --device=dri
   - --filesystem=~/.vst3:create              # where plugins for native DAWs are installed
   - --talk-name=org.freedesktop.Flatpak      # lets it run `flatpak install` for Flatpak DAW plugin extensions (flatpak-spawn --host)
+  - --env=PYTHONPATH=/app/lib/qt
 modules:
+  - name: qt
+    buildsystem: simple
+    build-options:
+      strip: false
+      no-debuginfo: true
+    build-commands:
+      - mkdir -p /app/lib/qt && cp -r PySide6 shiboken6 *.dist-info /app/lib/qt/
+    sources:
+      - type: dir
+        path: _qt
   - name: studio87-gearupdater
     buildsystem: simple
     build-commands:

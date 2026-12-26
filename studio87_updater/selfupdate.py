@@ -7,8 +7,9 @@ extra request). When a newer one exists the window shows 'A newer Gear Updater i
      folders cannot remove it), then hands over:
        Windows: starts the new Setup.exe detached (silent, closes this app, restarts it afterwards) and the app exits.
        macOS:   opens the .pkg in Installer; the app stays open until you finish the installer, then reopen it.
-       Linux:   a running Flatpak cannot replace itself safely, and this copy is not on Flathub so `flatpak update` would not
-                find it. The verified .flatpak is saved and the exact command to run is shown; nothing is run for you.
+       Linux:   the verified .flatpak is installed over this one with `flatpak install` on the computer (Flatpak keeps the
+                running copy intact until it closes), then the app exits and the new version opens. When that fails, or outside
+                Flatpak, the file is saved and the exact command to run is shown.
 A failed download or a failed check changes nothing and the old version keeps working.
 """
 import os
@@ -23,11 +24,14 @@ from . import version as V
 from . import __version__
 
 SELF_REPO = "gearupdater"
+APP_ID = "io.github.speakingcolors.Studio87GearUpdater"
+# waits (at most 20 seconds) until this copy has closed, because a second start only brings the running one to the front
+REOPEN = 'for i in $(seq 40); do flatpak ps --columns=application | grep -qx %s || break; sleep 0.5; done; exec flatpak run %s' % (APP_ID, APP_ID)
 
 
 @dataclass
 class SelfPlan:
-    action: str          # 'launch' (Windows), 'open' (macOS), 'instruct' (Linux)
+    action: str          # 'launch' (Windows), 'open' (macOS), 'restart' (Linux, installed), 'instruct' (Linux, by hand)
     file: Path
     version: str
     text: str = ""
@@ -98,8 +102,8 @@ def prepare(client, release, system, folder, progress=None, cancel=lambda: False
             raise INS.InstallError("this release has no Flatpak")
         dst = folder / ("Studio87-GearUpdater-%s.flatpak" % ver)
         shutil.copy2(src, dst)
-        cmd = 'flatpak install --user --reinstall "%s"' % dst
-        return SelfPlan("instruct", dst, ver, "Verified and saved. A running Flatpak cannot replace itself: close this window, run the command below in a terminal, then start the updater again.", cmd)
+        cmd = 'flatpak install %s --reinstall "%s"' % (scope(), dst)
+        return SelfPlan("instruct", dst, ver, "Verified and saved. Close this window, run the command below in a terminal, then start the updater again.", cmd)
     finally:
         shutil.rmtree(work, ignore_errors=True)
         try:
@@ -108,13 +112,47 @@ def prepare(client, release, system, folder, progress=None, cancel=lambda: False
             pass
 
 
+def scope(info="/.flatpak-info"):
+    """'--system' when this app was installed for everyone, else '--user': an update must go where the app is, not beside it."""
+    try:
+        text = Path(info).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return "--user"
+    path = next((ln.split("=", 1)[1] for ln in text.splitlines() if ln.startswith("app-path=")), "")
+    return "--user" if "/.local/share/flatpak/" in path or not path else "--system"
+
+
+def install_flatpak(plan, runner=subprocess.run, sandbox=None, where=None):
+    """Linux, in a worker thread: install the verified Flatpak over this one. A problem gives back the plan with the command."""
+    if plan.action != "instruct" or not (INS.in_flatpak_sandbox() if sandbox is None else sandbox):
+        return plan
+    where = where or scope()
+    # for everyone: the desktop asks for the password itself, which --noninteractive would forbid
+    cmd = ["flatpak-spawn", "--host", "flatpak", "install", where, "-y"] + (["--noninteractive"] if where == "--user" else []) + ["--reinstall", str(plan.file)]
+    try:
+        r = runner(cmd, capture_output=True, text=True, timeout=1800, stdin=subprocess.DEVNULL)
+        problem = "" if r.returncode == 0 else ((r.stderr or r.stdout or "").strip().splitlines() or ["code %s" % r.returncode])[-1][:200]
+    except (OSError, subprocess.SubprocessError) as e:
+        problem = str(e)[:200]
+    if problem:
+        return SelfPlan("instruct", plan.file, plan.version, "It could not be installed from here (%s). Close this window, run the command below in a terminal, then start the updater again." % problem, plan.command)
+    try:
+        plan.file.unlink()
+    except OSError:
+        pass
+    return SelfPlan("restart", plan.file, plan.version, "Installed. This window closes and the new version opens.")
+
+
 def launch(plan, system, popen=subprocess.Popen, runner=subprocess.run):
-    """Hand over to the new installer. Returns True when the app should exit now (Windows only)."""
+    """Hand over to the new installer. Returns True when the app should exit now."""
     if plan.action == "launch" and system == "windows":
         flags = 0
         if os.name == "nt":
             flags = getattr(subprocess, "DETACHED_PROCESS", 0x8) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x200)
         popen([str(plan.file), "/SILENT", "/NORESTART", "/CLOSEAPPLICATIONS", "/RESTARTAPPLICATIONS"], creationflags=flags, close_fds=True)
+        return True
+    if plan.action == "restart" and system == "linux":
+        popen(["flatpak-spawn", "--host", "sh", "-c", REOPEN], start_new_session=True, close_fds=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return True
     if plan.action == "open" and system == "macos":
         runner(["open", str(plan.file)])
