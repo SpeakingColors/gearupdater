@@ -29,7 +29,7 @@ class InstallError(Exception):
 
 @dataclass
 class Plan:
-    method: str          # 'vst3-tarball' | 'flatpak-ext' | 'flatpak-app' | 'exe' | 'pkg' | 'guided'
+    method: str          # 'linux-setup' | 'vst3-tarball' | 'flatpak-ext' | 'flatpak-app' | 'exe' | 'pkg' | 'guided'
     file: Path = None
     folder: Path = None
     reason: str = ""
@@ -99,6 +99,9 @@ def choose_plan(product, system, root, linux_target="auto", ext_installed=False,
         f = _glob1(here, "*.flatpak")
         return Plan("flatpak-app", f) if f else Plan("guided", folder=root, reason="no Flatpak in this release")
     if system == "linux" and m == "vst3":
+        setup = _glob1(here, "*-Setup")
+        if setup and linux_target == "auto":      # the product's own double click installer: every place at once, app and menu entry too
+            return Plan("linux-setup", setup)
         tar = _glob1(here, "*-linux-vst3.tar.gz") or _glob1(here, "*.tar.gz")
         fp = _glob1(here, "*.flatpak")
         folders = [p for p in sorted(here.glob("*.vst3")) if p.is_dir()]
@@ -233,6 +236,9 @@ def run_plan(plan, system, runner=subprocess.run):
     """Run the chosen installer. Returns a short result text; raises InstallError on failure."""
     if plan.method == "flatpak-ext" or plan.method == "flatpak-app":
         cmd = _host(["flatpak", "install", "--user", "-y", "--noninteractive", "--reinstall", str(plan.file)])
+    elif plan.method == "linux-setup":
+        os.chmod(plan.file, 0o755)
+        cmd = _host([str(plan.file), "--install"])
     elif plan.method == "exe":
         cmd = EL.installer_command("exe", plan.file)
     elif plan.method == "pkg-user":
@@ -376,6 +382,17 @@ class Installer:
             self.backups.put(p.repo, old, self._prev_version(p.repo, old), rec.get("tag"), plan_method, Path(target_dir) / real, name=real)
         return keep
 
+    def _keep_current(self, p, plan_method):
+        """Keep a copy of the plugin that is about to be replaced by the product's own installer, for Roll back."""
+        keep = self._keeper(p, plan_method, self.vst3_dir)
+        now = Path(self.vst3_dir) / ((p.detect or {}).get("vst3", p.name) + ".vst3")
+        if keep is None or not now.is_dir():
+            return
+        try:
+            keep(now)
+        except Exception:
+            pass
+
     def install(self, row, ext_installed=False, progress=None, cancel=lambda: False):
         """Returns a result dict {ok, message, method, version}. Raises on refusal (ChecksumError etc.)."""
         p, rel = row.product, row.latest
@@ -446,6 +463,8 @@ class Installer:
                 self.staged.append(Staged(p.repo, p.name, keepf, ver, rel.tag, kind, EL.sha256_of(keepf), zip_path))
                 return {"ok": True, "method": plan.method, "version": ver, "checked": checked, "staged": True,
                         "message": "Verified. Waiting for the one administrator prompt."}
+            if plan.method == "linux-setup":
+                self._keep_current(p, plan.method)
             run_plan(plan, self.system, self.runner)
             self.record.set(p.repo, ver, rel.tag, plan.method, [])
             self._drop_zip(zip_path)

@@ -39,6 +39,10 @@ cat s.log
 [ "$(commit)" != "$was" ] || fail "still the old build after the update"
 flatpak kill $id; sleep 15; new=$(running)
 [ -n "$new" ] && [ "$new" != "$old" ] || fail "the new version did not open by itself (was $old, now '$new'); the computer says: $(flatpak run --command=flatpak-spawn $id --host sh -c 'echo "screen $DISPLAY"; timeout 10 flatpak run --command=true '$id 2>&1 | tail -n 4 | tr '\n' ' ')"
+# a plugin's own installer (linux/NAME-Setup) must start on the computer itself, not inside the sandbox
+printf '#!/bin/sh\n[ "$1" = --install ] && [ ! -e /.flatpak-info ] && touch "%s/ran"\n' "$HOME" > "$d/X-Setup"
+flatpak run --command=python3 $id -c "from pathlib import Path; from studio87_updater import install as I; print(I.run_plan(I.Plan('linux-setup', Path('$d/X-Setup')), 'linux'))" || fail "could not run a plugin installer"
+[ -e "$HOME/ran" ] || fail "the plugin installer did not run on the computer"
 flatpak kill $id; sleep 1; unset DISPLAY
 weston --backend=headless --width=1400 --height=1300 --socket=wl-test > w.log 2>&1 & sleep 3
 WAYLAND_DISPLAY=wl-test XDG_SESSION_TYPE=wayland flatpak run --env=QT_QPA_PLATFORM=wayland $id > wl.log 2>&1 & sleep 12

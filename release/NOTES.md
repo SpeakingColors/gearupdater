@@ -1,6 +1,9 @@
-Studio 87 Gear Updater 0.2.4. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
+Studio 87 Gear Updater 0.2.5. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
 
 One zip: the Linux Flatpak, the Windows installer (.exe), the macOS package (.pkg), the PDF manual with an interface tour, INSTALL.txt and SHA256SUMS. If the zip holds NO-MACOS.txt instead of a macos folder, this release was built without the macOS package. A separate SHA256SUMS asset lists the zip itself.
+
+New in 0.2.5
+- Linux: a plugin with its own installer (first one: Purrrverb 0.4.1) now goes in every place at once: DAWs installed as a Flatpak, normal DAWs, and the app with its menu entry.
 
 New in 0.2.4
 - Linux: the install no longer stops with "requires the runtime org.kde.Platform 6.9 which was not found".

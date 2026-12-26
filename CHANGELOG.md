@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.5
+- Linux: when a plugin comes with its own installer (NAME-Setup, first one: Purrrverb 0.4.1), Gear Updater runs that. The plugin goes everywhere it is needed in one go: DAWs installed as a Flatpak, normal DAWs, and the app with its menu entry.
+
 ## v0.2.4
 - Linux: fixed "requires the runtime org.kde.Platform 6.9 which was not found". The file now says itself where its one shared package comes from, so Flatpak fetches it, also on a computer without Flathub.
 - Linux: the app brings its own Qt and needs only the plain Freedesktop runtime, no longer a KDE runtime that has reached its end of life. An update of a shared Qt can no longer break it.

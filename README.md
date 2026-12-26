@@ -65,7 +65,7 @@ CATALOG_DIR=../catalog-branch python3 tools/make_tour.py         # re-shoots doc
 python3 tools/make_mockup.py ../catalog-branch                   # rebuilds the interactive mockup from docs/mockup/source
 python3 tools/make_manual.py Studio87-GearUpdater-manual.pdf  # builds the PDF manual from docs/manual.txt and docs/tour
 ```
-Releases: run the `release` workflow by hand with a tag (`inputs[tag]=v0.2.4`). It builds the Flatpak, the Windows installer, the macOS package and the PDF manual, and publishes one zip plus a separate `SHA256SUMS` asset as a release.
+Releases: run the `release` workflow by hand with a tag (`inputs[tag]=v0.2.5`). It builds the Flatpak, the Windows installer, the macOS package and the PDF manual, and publishes one zip plus a separate `SHA256SUMS` asset as a release.
 
 ## Honest status
 Verified: the unit and GUI smoke tests, the deliberate-bug check, CI runs, and the offscreen render of the real window. For this version the install route of every real release was checked against its real zip for Windows, macOS and Linux, and every plugin with a Linux build was downloaded, verified and installed for real into a VST3 folder on a Linux test machine (not opened in a DAW).

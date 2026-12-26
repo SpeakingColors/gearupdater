@@ -492,6 +492,20 @@ class InstallTests(T):
         self.assertEqual(rec.get("PunchPaw")["version"], "0.2.0")
         self.assertFalse((d / "work" / "PunchPaw-v0.2.0").exists(), "work folder cleaned")
 
+    def test_linux_setup_keeps_the_previous_version(self):
+        d, ins, row, rec, _ = self.installer(make_release_zip(files={"linux/PunchPaw-Setup": b"setup"}), backups=True)
+        now = d / "vst3" / "PunchPaw.vst3" / "Contents"
+        now.mkdir(parents=True)
+        (now / "x").write_text("old")
+
+        class R:
+            returncode, stdout, stderr = 0, "done", ""
+        ins.runner = lambda cmd, **k: R()
+        res = ins.install(row)
+        self.assertEqual((res["ok"], res["method"]), (True, "linux-setup"))
+        self.assertEqual(rec.get("PunchPaw")["version"], "0.2.0")
+        self.assertTrue(ins.can_rollback("PunchPaw"))
+
     def test_corrupt_file_inside_zip_is_refused_and_nothing_installed(self):
         d, ins, row, rec, _ = self.installer(make_release_zip(corrupt="linux/PunchPaw-linux-vst3.tar.gz"))
         with self.assertRaises(C.ChecksumError):
@@ -868,6 +882,21 @@ class InstallModeTests(T):
             with self.assertRaises(INS.InstallError) as e:
                 INS.run_plan(INS.Plan(method, Path("x")), system, lambda cmd, **k: R())
             self.assertIn(says, str(e.exception), method)
+
+    def test_linux_setup_is_preferred_and_run_without_a_window(self):
+        root = self.tree(["linux/A-linux-vst3.tar.gz", "linux/A-flatpak-25.08.flatpak", "linux/A-Setup"])
+        for ext in (False, True):
+            self.assertEqual(INS.choose_plan(self.prod(), "linux", root, "auto", ext_installed=ext).method, "linux-setup")
+        self.assertEqual(INS.choose_plan(self.prod(), "linux", root, "native").method, "vst3-tarball")
+        self.assertEqual(INS.choose_plan(self.prod(), "linux", root, "flatpak").method, "flatpak-ext")
+        calls = []
+
+        class R:
+            returncode, stdout, stderr = 0, "done", ""
+        plan = INS.choose_plan(self.prod(), "linux", root)
+        INS.run_plan(plan, "linux", lambda cmd, **k: (calls.append(cmd), R())[1])
+        self.assertEqual(calls[0][-2:], [str(plan.file), "--install"])
+        self.assertTrue(plan.file.stat().st_mode & 0o100, "can be started")
 
     def test_user_commands_need_no_admin(self):
         calls = []
