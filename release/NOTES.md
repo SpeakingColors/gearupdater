@@ -36,7 +36,7 @@ New in 0.2.0
 - MultiPaw Compressor, ClawShaper and Purrrstressor install by themselves on Linux instead of only opening the folder, and Hairball and JPurrr-8000 are no longer refused there.
 - Meowcorder can be installed from the list.
 - New products appear without updating this app: the list now comes with the catalog.
-- 12 products added, 64 public products in total. Purrrverb replaces shimmerstuff.
+- 12 products added, 66 public products in total. Purrrverb replaces shimmerstuff.
 
 The installers are not code-signed or notarised. Windows may say "unknown publisher" (More info, Run anyway); macOS may need Privacy and Security, Open Anyway. This is not a sign of harm: the code is open and the checksums are in the zip.
 
