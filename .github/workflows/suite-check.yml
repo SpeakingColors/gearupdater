@@ -1,0 +1,66 @@
+# Installs the public download of every plugin on a clean Windows, macOS and Linux machine, opens each one in a small host and
+# takes a picture. The result (pictures and result.json per system) goes to the branch suite-check. Run it by hand.
+name: suite-check
+on:
+  workflow_dispatch:
+    inputs:
+      repos:
+        description: 'Only these repos (names with spaces between), empty = all'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['tools/suite_check/**', '.github/workflows/suite-check.yml']
+permissions:
+  contents: read
+concurrency:
+  group: suite-check
+  cancel-in-progress: true
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows }
+          - { os: ubuntu-24.04, name: linux }
+          - { os: macos-15-intel, name: macos }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q; sudo apt-get install -yq libasound2-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev xvfb imagemagick openbox libwebkit2gtk-4.1-0
+      - name: Build the host
+        shell: bash
+        run: pip install -q Pillow; cmake -S tools/suite_check -B hb -DCMAKE_BUILD_TYPE=Release > c.log && cmake --build hb --config Release --parallel 4 > b.log || { tail -n 20 b.log; exit 1; }
+      - name: Check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$RUNNER_OS" in
+            Windows) h=$(find hb -name SuiteHost.exe | head -1); powershell -Command "Set-DisplayResolution -Width 1920 -Height 1080 -Force" || true ;;
+            macOS)   h=$(find hb -path '*SuiteHost.app/Contents/MacOS/SuiteHost' | head -1) ;;
+            *)       h=$(find hb -name SuiteHost -type f -perm -u+x | head -1); Xvfb :77 -screen 0 1920x1200x24 & export DISPLAY=:77 LIBGL_ALWAYS_SOFTWARE=1; sleep 2; openbox & ;;
+          esac
+          python tools/suite_check/run.py "$h" shots ${{ inputs.repos }} 2>&1 | tee list.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: '${{ matrix.name }}', path: "shots" }
+  publish:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: res }
+      - run: |
+          cd res; git init -q -b suite-check; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "Suite check ${{ github.run_id }}"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" suite-check
