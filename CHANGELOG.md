@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.7
+- Maximize, full screen and half screen fit the screen exactly. Before, the window grew past the bottom edge.
+- A maximized window opens maximized again, and leaving that brings your own size back.
+- A window almost as tall as the screen is no longer made smaller at the next start.
+
 ## v0.2.6
 - The window opens at the size you gave it last time, made to fit if the screen is smaller.
 - Menus: File, Edit, View, Product and Help, in KDE's top bar (the Global Menu widget) and the Mac menu bar. Elsewhere one Menu button holds them. Tested with a stand-in for the KDE bar, not looked at on a real Mac.

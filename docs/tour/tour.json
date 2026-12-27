@@ -271,7 +271,7 @@
       124,
       32
      ],
-     "tip": "Download, verify the SHA256 checksums, then install 0.2.6. Installers are not code-signed: Windows or macOS may show a warning. Nothing is installed until you click.",
+     "tip": "Download, verify the SHA256 checksums, then install 0.2.7. Installers are not code-signed: Windows or macOS may show a warning. Nothing is installed until you click.",
      "n": 21,
      "range": "Click",
      "default": "-"
@@ -1275,5 +1275,5 @@
   1047,
   1150
  ],
- "version": "0.2.6"
+ "version": "0.2.7"
 }

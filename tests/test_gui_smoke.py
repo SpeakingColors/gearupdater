@@ -88,6 +88,8 @@ class GuiSmoke(unittest.TestCase):
 
     def test_resize_corners_scale_sides_change_one_dimension(self):
         win = self.make()
+        self.addCleanup(setattr, self.A, 'JUMP', self.A.JUMP)
+        self.A.JUMP = 10 ** 6                         # a drag, done here in one step
         self.assertEqual((win.LW, win.LH), (1047, 1150))
         ratio = win.LW / win.LH
         scr = self.A.screen_available()

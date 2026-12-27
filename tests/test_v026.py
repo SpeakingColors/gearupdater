@@ -82,6 +82,38 @@ class Window(GuiV012):
         small = self.A.MainWindow(self.svc, (800, 600))          # a smaller screen: the same shape, made to fit
         self.assertLessEqual(small.width(), 800)
         self.assertLessEqual(small.height(), 600)
+        self.svc.settings.data["window"] = [1200, 1000, 1.0]      # almost as tall as the screen: nothing to shrink
+        tall = self.A.MainWindow(self.svc, (1920, 1040))
+        self.assertEqual((tall.width(), tall.height()), (1200, 1000))
+
+    def test_maximized_stays_on_the_screen_and_comes_back(self):
+        from PySide6.QtCore import Qt
+        self.make()
+        a = self.again()
+        a.apply(1200, 900, .8)
+        a.show()
+        a.resize(1400, 836)                    # Wayland gives the size first and says "maximized" afterwards
+        self.assertEqual((a.width(), a.height()), (1400, 836))
+        a.big = lambda: True                   # resize() in a test takes the maximized flag away, a desktop does not
+        for w, h in ((1400, 836), (2076, 1100), (3840, 2100), (3440, 1300), (900, 1700)):
+            a.resize(w, h)
+            self.assertEqual((a.width(), a.height()), (w, h), "the window never grows past the size the desktop gave it")
+            self.assertAlmostEqual(a.LW * a.s, w, delta=2)
+            self.assertAlmostEqual(a.LH * a.s, h, delta=2)
+        a.zoom(.1)
+        self.assertEqual((a.width(), a.height()), (900, 1700))
+        del a.big
+        a.setWindowState(Qt.WindowState.WindowMaximized)
+        a.close()
+        self.assertEqual(self.svc.settings["window"], [1200, 900, .8])
+        self.assertTrue(self.svc.settings["maximized"])
+        b = self.again()
+        b.open()
+        self.assertTrue(b.isMaximized())
+        b.setWindowState(Qt.WindowState.WindowNoState)
+        self.assertEqual((b.LW, b.LH, b.width(), b.height()), (1200, 900, 960, 720))
+        b.close()
+        self.assertFalse(self.svc.settings["maximized"])
 
     def test_damaged_size_is_ignored(self):
         self.make()

@@ -24,6 +24,7 @@ from .widgets import ASSETS, MONO, VC, W600, W700, BubbleManager, Btn, backdrop,
 DW, DH = 1047, 1150
 MINW, MINH, MAXW, MAXH = 960, 760, 1500, 1500
 S_MIN, S_MAX = 0.3, 2.0
+JUMP = 150
 CHEEK, X0 = 34, 46            # wood width; left edge of everything between the wood sides
 TABS_Y, LIST_Y, BAR_H = 152, 196, 48      # each notice bar (update the updater, offline) moves the tabs and the list down by BAR_H
 TAB_TIPS = {"updates": "Products that have a newer version than the one installed.", "all": "Every public Studio 87 product. Updates come first.",
@@ -809,7 +810,8 @@ class StudioRoot(Panels, QWidget):
     def handle_link(self, text):
         """A link from a plugin's About page (or `focus`): bring the window up and show that product. Never executes anything."""
         if self.win is not None:
-            self.win.showNormal() if self.win.isMinimized() else self.win.show()
+            self.win.setWindowState(self.win.windowState() & ~Qt.WindowState.WindowMinimized)       # not showNormal: it may be maximized
+            self.win.show()
             self.win.raise_()
             self.win.activateWindow()
         if not text or text == "focus":
@@ -916,6 +918,10 @@ class MainWindow(QMainWindow):
         self.s_fit = fit_scale(screen_size or screen_available())
         self.s = self.s_fit
         self.setMinimumSize(1, 1)
+        self._settle = QTimer(self)                  # a size the desktop gave is the normal one, unless it turns out to be maximized
+        self._settle.setSingleShot(True)
+        self._settle.setInterval(250)
+        self._settle.timeout.connect(self._keep_given)
         self._remember = QTimer(self)                # one write after the last change of size, not one per step
         self._remember.setSingleShot(True)
         self._remember.setInterval(600)
@@ -936,15 +942,50 @@ class MainWindow(QMainWindow):
         if not all(math.isfinite(x) and x > 0 for x in (lw, lh, s)):
             return None
         lw, lh = max(MINW, min(MAXW, lw)), max(MINH, min(MAXH, lh))
-        return lw, lh, max(S_MIN, min(s, S_MAX, (avail[0] - 24) / lw, (avail[1] - 70) / lh))
+        s = max(S_MIN, min(s, S_MAX))
+        room_w, room_h = avail[0], avail[1] - 36        # the title bar
+        lw, lh = max(MINW, min(lw, room_w / s)), max(MINH, min(lh, room_h / s))      # first a smaller layout, only then smaller text
+        return lw, lh, max(S_MIN, min(s, room_w / lw, room_h / lh))
 
     def save_size(self):
-        now = [self.LW, self.LH, round(self.s, 4)]
-        if self.root.svc.settings["window"] != now:
-            try:
-                self.root.svc.settings.set("window", now)
-            except OSError:
-                pass
+        """The normal size and whether it fills the screen are two things: leaving the full size brings the normal one back."""
+        lw, lh, s = self._normal
+        for key, now in (("window", [lw, lh, round(s, 4)]), ("maximized", self.big())):
+            if self.root.svc.settings[key] != now:
+                try:
+                    self.root.svc.settings.set(key, now)
+                except OSError:
+                    pass
+
+    def _keep_given(self):
+        if not self.big():
+            if self.LW > MAXW + 1 or self.LH > MAXH + 1:
+                return self.apply(self.LW, self.LH, self.s)
+            self._normal = (self.LW, self.LH, self.s)
+
+    def big(self):
+        return bool(self.windowState() & (Qt.WindowState.WindowMaximized | Qt.WindowState.WindowFullScreen))
+
+    def open(self):
+        self.showMaximized() if self.root.svc.settings["maximized"] is True else self.show()
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() == QEvent.Type.WindowStateChange and getattr(self, "_sized", False) and not self.isMinimized():
+            if self.big():
+                self.fill_screen()
+            else:
+                self.apply(*self._normal)
+
+    def fill_screen(self, s=None):
+        """Maximized or full screen: the desktop decides the size, so only the layout and the scale adapt to it."""
+        w, h = self.width(), self.height()
+        low, high = max(w / MAXW, h / MAXH), min(w / MINW, h / MINH)
+        self.s = high if low > high else max(low, min(high, s or self._normal[2]))
+        self.LW, self.LH = round(w / self.s), round(h / self.s)
+        self._last = self.size()
+        self._lay_out()
+        self._remember.start()
 
     def closeEvent(self, e):
         """Closing in the middle of an install waits until the product that is running is finished."""
@@ -959,26 +1000,38 @@ class MainWindow(QMainWindow):
 
     def apply(self, lw, lh, s):
         """Set design size and scale; the window becomes exactly lw*s by lh*s."""
+        if self.big() and getattr(self, "_sized", False):
+            return self.fill_screen(s)
         self.LW, self.LH = max(MINW, min(MAXW, round(lw))), max(MINH, min(MAXH, round(lh)))
         self.s = max(S_MIN, min(S_MAX, s))
-        self.scene.setSceneRect(0, 0, self.LW, self.LH)
-        self.root.b_zoom_fit.setText("%d%%" % round(self.s * 100))
-        self.root.relayout(self.LW, self.LH)
+        self._normal = (self.LW, self.LH, self.s)
         self._fixing = True
         self.resize(round(self.LW * self.s), round(self.LH * self.s))
         self._fixing = False
         self._last = self.size()
-        self.view.setSceneRect(0, 0, self.LW, self.LH)
-        self.view.fill()
+        self._lay_out()
         if getattr(self, "_sized", False):
             self._remember.start()
+
+    def _lay_out(self):
+        self.scene.setSceneRect(0, 0, self.LW, self.LH)
+        self.root.b_zoom_fit.setText("%d%%" % round(self.s * 100))
+        self.root.relayout(self.LW, self.LH)
+        self.view.setSceneRect(0, 0, self.LW, self.LH)
+        self.view.fill()
 
     def resizeEvent(self, e):
         super().resizeEvent(e)
         if self._fixing or not hasattr(self, "_last"):
             return
+        if self.big():
+            return self.fill_screen()
         w, h = self.width(), self.height()
         ow, oh = self._last.width(), self._last.height()
+        if abs(w - ow) > JUMP or abs(h - oh) > JUMP:      # no hand moves that far in one step: the desktop maximized or tiled it, and may only say so afterwards
+            self.fill_screen(self.s)
+            self._settle.start()
+            return
         lw, lh, s = self.LW, self.LH, self.s
         if w != ow and h != oh:                      # corner: same shape, everything scales
             fw, fh = w / ow, h / oh
@@ -991,6 +1044,9 @@ class MainWindow(QMainWindow):
 
     def reset_100(self):
         """Normal size for this screen (also: double click on a wood side)."""
+        if self.big():
+            self._normal = (DW, DH, self.s_fit)
+            return self.showNormal()
         self.apply(DW, DH, self.s_fit)
 
     def zoom(self, step):
@@ -1041,7 +1097,7 @@ def run(argv=None, service=None, single_instance=True):
     load_fonts()
     svc = service or Service()
     win = MainWindow(svc)
-    win.show()
+    win.open()
     if receiver is not None:
         receiver.got.connect(win.root.handle_link)
     app._studio87 = (receiver, LinkFilter(win.root.handle_link))

@@ -20,7 +20,7 @@ from .install import Installer
 from .auth import Auth, AutoStore, FileStore, KeyringStore
 
 DEFAULT_SETTINGS = {"theme": "purr", "bubbles": True, "linux_target": "auto", "large_text": False, "install_mode": "", "mode_seen": False, "token_storage": "auto",
-                    "keep_installers": False, "window": None}
+                    "keep_installers": False, "window": None, "maximized": False}
 THEMES = ("navy", "soda", "purr")
 
 

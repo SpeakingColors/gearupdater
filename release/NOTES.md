@@ -1,6 +1,11 @@
-Studio 87 Gear Updater 0.2.6. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
+Studio 87 Gear Updater 0.2.7. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
 
 One zip: the Linux Flatpak, the Windows installer (.exe), the macOS package (.pkg), the PDF manual with an interface tour, INSTALL.txt and SHA256SUMS. If the zip holds NO-MACOS.txt instead of a macos folder, this release was built without the macOS package. A separate SHA256SUMS asset lists the zip itself.
+
+New in 0.2.7
+- Maximize, full screen and half screen fit the screen exactly. Before, the window grew past the bottom edge.
+- A maximized window opens maximized again, and leaving that brings your own size back.
+- A window almost as tall as the screen is no longer made smaller at the next start.
 
 New in 0.2.6
 - The window opens at the size you gave it last time, made to fit if the screen is smaller.
