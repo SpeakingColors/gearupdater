@@ -6,7 +6,7 @@
     {
      "name": "Smaller window",
      "box": [
-      570,
+      502,
       14,
       32,
       36
@@ -19,7 +19,7 @@
     {
      "name": "Zoom percent",
      "box": [
-      602,
+      534,
       14,
       52,
       36
@@ -32,7 +32,7 @@
     {
      "name": "Larger window",
      "box": [
-      654,
+      586,
       14,
       32,
       36
@@ -45,12 +45,12 @@
     {
      "name": "Check for updates",
      "box": [
-      698,
+      630,
       14,
       143,
       36
      ],
-     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 04:13",
+     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 21:57",
      "n": 4,
      "range": "Click",
      "default": "Also runs once when the app opens"
@@ -58,7 +58,7 @@
     {
      "name": "Settings",
      "box": [
-      849,
+      781,
       14,
       80,
       36
@@ -71,7 +71,7 @@
     {
      "name": "About",
      "box": [
-      937,
+      869,
       14,
       64,
       36
@@ -151,7 +151,7 @@
      "box": [
       156,
       155,
-      82,
+      80,
       30
      ],
      "tip": "Every public Studio 87 product. Updates come first.",
@@ -162,9 +162,9 @@
     {
      "name": "VST and FX tab",
      "box": [
-      238,
+      236,
       155,
-      131,
+      133,
       30
      ],
      "tip": "VST3 effects, analysers, editors and tools.",
@@ -238,6 +238,19 @@
      "default": "-"
     },
     {
+     "name": "Menu button",
+     "box": [
+      941,
+      14,
+      60,
+      36
+     ],
+     "tip": "File, Edit, View, Product and Help.",
+     "n": 19,
+     "range": "Click",
+     "default": "-"
+    },
+    {
      "name": "Row tick box",
      "box": [
       59,
@@ -246,7 +259,7 @@
       22
      ],
      "tip": "Tick to include this product in the batch button above the list.",
-     "n": 19,
+     "n": 20,
      "range": "On or off",
      "default": "Off"
     },
@@ -258,8 +271,8 @@
       124,
       32
      ],
-     "tip": "Download, verify the SHA256 checksums, then install 0.2.4. Installers are not code-signed: Windows or macOS may show a warning. Nothing is installed until you click.",
-     "n": 20,
+     "tip": "Download, verify the SHA256 checksums, then install 0.2.6. Installers are not code-signed: Windows or macOS may show a warning. Nothing is installed until you click.",
+     "n": 21,
      "range": "Click",
      "default": "-"
     },
@@ -272,7 +285,7 @@
       32
      ],
      "tip": "Read the release notes for every version newer than the one you have.",
-     "n": 21,
+     "n": 22,
      "range": "Click",
      "default": "-"
     },
@@ -285,7 +298,7 @@
       32
      ],
      "tip": "Open the project page in your browser.",
-     "n": 22,
+     "n": 23,
      "range": "Click",
      "default": "-"
     },
@@ -298,7 +311,7 @@
       32
      ],
      "tip": "Put back the version that was installed before the last update: version 0.2.2. The newer one is removed.",
-     "n": 23,
+     "n": 24,
      "range": "Click; only shown when a previous version is kept",
      "default": "Hidden"
     }
@@ -505,12 +518,12 @@
     {
      "name": "Check for updates (leaves offline mode)",
      "box": [
-      698,
+      630,
       14,
       143,
       36
      ],
-     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 04:13",
+     "tip": "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. Catalog updated at 21:57",
      "n": 2,
      "range": "Click",
      "default": "-"
@@ -948,15 +961,29 @@
      "default": "-"
     },
     {
+     "name": "Keep installers",
+     "box": [
+      640,
+      561,
+      56,
+      30
+     ],
+     "tip": "On: the zip with the installers of every system goes to your Downloads folder after the install. Nothing in that folder is ever deleted by this app.",
+     "n": 14,
+     "checked": false,
+     "range": "Click",
+     "default": "-"
+    },
+    {
      "name": "Done",
      "box": [
       592,
-      565,
+      623,
       104,
       36
      ],
      "tip": "Close this panel. Escape or a click beside it does the same.",
-     "n": 14,
+     "n": 15,
      "checked": false,
      "range": "Click",
      "default": "-"
@@ -1248,5 +1275,5 @@
   1047,
   1150
  ],
- "version": "0.2.5"
+ "version": "0.2.6"
 }

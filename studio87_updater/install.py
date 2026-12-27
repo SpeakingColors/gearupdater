@@ -9,6 +9,8 @@ folder named in the verified tarball) and whatever the product's own installer d
 touches preset or data folders.
 """
 import os
+import platform
+import re
 import shutil
 import subprocess
 import tempfile
@@ -232,6 +234,37 @@ def open_folder(path, system, runner=subprocess.run):
         runner(_host(["xdg-open", str(path)]))
 
 
+# Small programs a product needs beside the plugin. They sit in the product's own verified zip and are started with --install.
+# UltraNova: Linux before 7.4 has no driver for the synth; the helper asks for the password once, by itself.
+HELPERS = {"linux-ultranova-controller": {"system": "linux", "file": "UltraNova-USB-Helper", "name": "USB helper", "below": (7, 4)}}
+
+
+def helper_for(repo, system, root, kernel=None):
+    """The helper program of this product in the verified folder, or None when there is none or this computer does not need it."""
+    h = HELPERS.get(repo)
+    if h is None or h["system"] != system:
+        return None
+    m = re.match(r"(\d+)\.(\d+)", kernel if kernel is not None else platform.release())
+    if m and (int(m.group(1)), int(m.group(2))) >= h["below"]:
+        return None
+    f = _os_dir(root, system) / h["file"]
+    return (f, h["name"]) if f.is_file() else None
+
+
+def run_helper(found, runner=subprocess.run):
+    """Returns the sentence for the result line. A helper that fails never makes the finished plugin install a failure."""
+    f, name = found
+    try:
+        os.chmod(f, 0o755)
+        r = runner(_host([str(f), "--install"]), capture_output=True, text=True, timeout=600)
+        if r.returncode == 0:
+            return " The %s is installed too." % name
+        why = ((r.stdout or r.stderr or "").strip().splitlines() or ["no message"])[-1].replace("failed: ", "")
+    except (OSError, subprocess.SubprocessError) as e:
+        why = str(e)
+    return " The %s is not ready yet: %s" % (name, why[:200])
+
+
 def run_plan(plan, system, runner=subprocess.run):
     """Run the chosen installer. Returns a short result text; raises InstallError on failure."""
     if plan.method == "flatpak-ext" or plan.method == "flatpak-app":
@@ -315,7 +348,8 @@ class Installer:
 
     def __init__(self, client, record, system, work_dir, vst3_dir, guided_dir, runner=subprocess.run,
                  linux_target="auto", opener=None, mode="all-users", stage_dir=None, backend=None, backups=None,
-                 zip_dir=None, sleep=None):
+                 zip_dir=None, sleep=None, keep_dir=None):
+        self.keep_dir = Path(keep_dir) if keep_dir else None        # finished downloads go here instead of being deleted
         self.mode = mode
         self.stage_dir = Path(stage_dir) if stage_dir else Path(guided_dir).parent / "staged"
         self.staged = []        # [Staged] waiting for the one elevated helper (Windows and macOS, 'All users')
@@ -451,6 +485,9 @@ class Installer:
                 self._drop_zip(zip_path)
                 kept = self.backups is not None and self.backups.has(p.repo)
                 msg = "Installed %s %s. Checksums verified." % (p.name, ver)
+                found = helper_for(p.repo, self.system, root)
+                if found:
+                    msg += run_helper(found, self.runner)
                 if kept:
                     msg += " The previous version is kept; Roll back puts it back."
                 return {"ok": True, "method": plan.method, "version": ver, "checked": checked, "message": msg, "backup": kept}
@@ -468,8 +505,9 @@ class Installer:
             run_plan(plan, self.system, self.runner)
             self.record.set(p.repo, ver, rel.tag, plan.method, [])
             self._drop_zip(zip_path)
+            found = helper_for(p.repo, self.system, root)
             return {"ok": True, "method": plan.method, "version": ver, "checked": checked,
-                    "message": "Installed %s %s. Checksums verified." % (p.name, ver)}
+                    "message": "Installed %s %s. Checksums verified.%s" % (p.name, ver, run_helper(found, self.runner) if found else "")}
         finally:
             shutil.rmtree(work, ignore_errors=True)       # a finished zip stays in the zip folder until the install worked (Retry, offline)
 
@@ -497,10 +535,17 @@ class Installer:
         return out
 
     def _drop_zip(self, z):
+        """The install worked: the download is deleted, or moved to the kept installers when the user wants that."""
         if z is None:
             return
+        if self.keep_dir is not None:
+            try:
+                self.keep_dir.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(z), str(self.keep_dir / Path(z).name))
+            except OSError:
+                pass                                 # no room there: it is deleted below like any other
         try:
-            Path(z).unlink()
+            Path(z).unlink(missing_ok=True)
             Path(z).parent.rmdir()
         except OSError:
             pass

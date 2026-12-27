@@ -147,6 +147,7 @@ def main():
     for k, label in (("updates", "Updates tab"), ("all", "All tab"), ("fx", "VST and FX tab"), ("synth", "Synths tab"), ("controller", "Controllers tab"),
                      ("apps", "Apps and logue tab"), ("installed", "Installed tab"), ("notinstalled", "Not installed tab")):
         add(label, root.tabs[k])
+    add("Menu button", root.b_menu)
     add("Row tick box", row.check)
     add("Update / Install button", row.b_main)
     add("Changelog button", row.b_log)

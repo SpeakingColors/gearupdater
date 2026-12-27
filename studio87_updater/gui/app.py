@@ -1,5 +1,6 @@
-"""The Qt window, ported from the approved mockup (docs/mockup/updater-v16.html): design size 1047 x 1150, scaled to the window.
+"""The Qt window, ported from the approved mockup (docs/mockup/updater-v17.html): design size 1047 x 1150, scaled to the window.
 row.py paints one product, panels.py holds everything that opens on top, widgets.py the glass, theme.py the colours."""
+import math
 import sys
 import time
 
@@ -14,6 +15,7 @@ from .. import model as MD
 from .. import search as SR
 from .. import selfupdate as SU
 from ..service import Service
+from .menus import Menus
 from .panels import SIGNIN, Panels
 from .row import ROW_GAP, ROW_H, RowWidget, make_thumb
 from .theme import THEME
@@ -116,6 +118,8 @@ class StudioRoot(Panels, QWidget):
         self.b_check = Btn("Check for updates", self)
         self.b_set = Btn("Settings", self)
         self.b_about = Btn("About", self)
+        self.b_menu = Btn("Menu", self)          # only where the desktop has no menu bar of its own
+        self.b_menu.hide()
         self.tabs = {}
         for key, label in MD.TABS:
             b = self.tabs[key] = Btn(label, self, "tab", 16)
@@ -146,7 +150,7 @@ class StudioRoot(Panels, QWidget):
         self.allrows = []
         for b in (self.b_clear, self.b_sel, self.b_stop, self.b_browse, self.b_unsearch, self.b_self):
             b.hide()
-        for b, fn in ((self.b_check, self.start_check), (self.b_set, self.show_settings), (self.b_about, self.show_about), (self.b_stop, self.stop_queue),
+        for b, fn in ((self.b_check, self.start_check), (self.b_set, self.show_settings), (self.b_about, self.show_about), (self.b_menu, self.open_menu), (self.b_stop, self.stop_queue),
                       (self.b_self, self.start_self_update), (self.b_clear, self.search.clear), (self.b_browse, self.leave_empty), (self.b_unsearch, self.search.clear),
                       (self.b_all, lambda: self.update_rows(MD.all_targets(self.view_rows))),
                       (self.b_sel, lambda: self.update_rows([r for r in self.rows if r.product.repo in self.selected and r.can_install])),
@@ -157,6 +161,7 @@ class StudioRoot(Panels, QWidget):
         B(self.b_check, lambda: "Ask GitHub about every product now. It only reads public release data; nothing is sent about you or this computer. " +
           self.svc.catalog_text()[0].capitalize())
         B(self.b_set, "Look, text size, hover bubbles, install mode and the optional GitHub sign in.")
+        B(self.b_menu, "File, Edit, View, Product and Help.")
         B(self.b_about, "What this is, what it collects (nothing), and how to remove it.")
         B(self.search, "Search every product, whatever tab is open: by name, maker (korg), type of sound (reverb) or status (update). Small typos are fine.")
         B(self.b_clear, "Clear the search and go back to the tab you came from. Escape does the same.")
@@ -180,7 +185,7 @@ class StudioRoot(Panels, QWidget):
         self.W, self.H = W, H
         self.resize(W, H)
         cw, right, x = W - 2 * X0, W - X0, W - X0
-        for b in (self.b_about, self.b_set, self.b_check):
+        for b in ([self.b_menu] if self.b_menu.isVisibleTo(self) else []) + [self.b_about, self.b_set, self.b_check]:
             b.setGeometry(x - b.natural(), 14, b.natural(), 36)
             x -= b.width() + 8
         self.zoom_box = QRect(x - 4 - 116, 14, 116, 36)
@@ -428,6 +433,8 @@ class StudioRoot(Panels, QWidget):
         self.b_unsearch.setVisible(bool(self.rows and self.query()) and not self.view_rows)
         self.relayout(self.W, self.H)
         self.load_visible_thumbs()
+        if self.win is not None and getattr(self.win, "menus", None):
+            self.win.menus.sync()
 
     def blocked(self, row):
         """Why this product cannot be installed right now (offline without a downloaded zip), or ''."""
@@ -437,6 +444,22 @@ class StudioRoot(Panels, QWidget):
         if row is not None:
             (self.selected.add if on else self.selected.discard)(row.product.repo)
             self.refresh_list()
+
+    def select_all(self):
+        self.selected.update(r.product.repo for r in self.view_rows if r.can_install)
+        self.refresh_list()
+
+    def select_none(self):
+        self.selected.clear()
+        self.refresh_list()
+
+    def open_kept(self):
+        self.open_url(QUrl.fromLocalFile(str(self.svc.kept_folder())).toString())
+
+    def open_menu(self):
+        if self.win is not None:
+            at = self.win.view.mapToGlobal(self.win.view.mapFromScene(self.b_menu.geometry().bottomLeft()))
+            self.win.menus.popup(at)
 
     # ---- pictures -------------------------------------------------------
     @staticmethod
@@ -885,7 +908,7 @@ class MainWindow(QMainWindow):
         self.view.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform | QPainter.RenderHint.TextAntialiasing)
         self.view.setBackgroundBrush(THEME.c("bg1"))
         self.setCentralWidget(self.view)
-        for keys, name in (("Ctrl+F", "find"), ("Escape", "escape"), ("PgUp", "pgup"), ("PgDown", "pgdn"), ("Ctrl+Home", "home"), ("Ctrl+End", "end")):
+        for keys, name in (("Escape", "escape"), ("PgUp", "pgup"), ("PgDown", "pgdn"), ("Ctrl+Home", "home"), ("Ctrl+End", "end")):
             QShortcut(QKeySequence(keys), self, activated=lambda n=name: self.root.key(n))
         QApplication.instance().focusChanged.connect(self.root.on_focus)
         self._fixing = False
@@ -893,7 +916,35 @@ class MainWindow(QMainWindow):
         self.s_fit = fit_scale(screen_size or screen_available())
         self.s = self.s_fit
         self.setMinimumSize(1, 1)
-        self.apply(DW, DH, self.s_fit)
+        self._remember = QTimer(self)                # one write after the last change of size, not one per step
+        self._remember.setSingleShot(True)
+        self._remember.setInterval(600)
+        self._remember.timeout.connect(self.save_size)
+        self.apply(*(self.last_size(screen_size or screen_available()) or (DW, DH, self.s_fit)))
+        self._sized = True
+        self.menus = Menus(self)
+        self.root.b_menu.setVisible(not self.menus.native)
+        self.root.relayout(self.LW, self.LH)
+
+    def last_size(self, avail):
+        """The size it had when it was closed, as (width, height, scale), made to fit this screen; None the first time."""
+        w = self.root.svc.settings["window"]
+        try:
+            lw, lh, s = (float(x) for x in w)
+        except (TypeError, ValueError):
+            return None
+        if not all(math.isfinite(x) and x > 0 for x in (lw, lh, s)):
+            return None
+        lw, lh = max(MINW, min(MAXW, lw)), max(MINH, min(MAXH, lh))
+        return lw, lh, max(S_MIN, min(s, S_MAX, (avail[0] - 24) / lw, (avail[1] - 70) / lh))
+
+    def save_size(self):
+        now = [self.LW, self.LH, round(self.s, 4)]
+        if self.root.svc.settings["window"] != now:
+            try:
+                self.root.svc.settings.set("window", now)
+            except OSError:
+                pass
 
     def closeEvent(self, e):
         """Closing in the middle of an install waits until the product that is running is finished."""
@@ -903,6 +954,7 @@ class MainWindow(QMainWindow):
             self.root.update()
             e.ignore()
         else:
+            self.save_size()
             super().closeEvent(e)
 
     def apply(self, lw, lh, s):
@@ -918,6 +970,8 @@ class MainWindow(QMainWindow):
         self._last = self.size()
         self.view.setSceneRect(0, 0, self.LW, self.LH)
         self.view.fill()
+        if getattr(self, "_sized", False):
+            self._remember.start()
 
     def resizeEvent(self, e):
         super().resizeEvent(e)

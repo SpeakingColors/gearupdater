@@ -1,6 +1,13 @@
-Studio 87 Gear Updater 0.2.5. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
+Studio 87 Gear Updater 0.2.6. A free, open source window that lists every Studio 87 plugin and app, shows which have a newer version on GitHub, and updates them one by one, several at once or all together.
 
 One zip: the Linux Flatpak, the Windows installer (.exe), the macOS package (.pkg), the PDF manual with an interface tour, INSTALL.txt and SHA256SUMS. If the zip holds NO-MACOS.txt instead of a macos folder, this release was built without the macOS package. A separate SHA256SUMS asset lists the zip itself.
+
+New in 0.2.6
+- The window opens at the size you gave it last time, made to fit if the screen is smaller.
+- Menus: File, Edit, View, Product and Help, in KDE's top bar (the Global Menu widget) and the Mac menu bar. Elsewhere one Menu button holds them. Tested with a stand-in for the KDE bar, not looked at on a real Mac.
+- Keep installers (Settings): off, as before, each download is deleted right after it is installed. On, it goes to Studio87-installers in your Downloads folder.
+- Linux before 7.4: installing UltraNova Controller also installs its USB helper. Your system asks for your password once.
+- New keys: Ctrl+R checks for updates, Ctrl+A selects the list, Ctrl+plus, minus and 0 change the size.
 
 New in 0.2.5
 - Linux: a plugin with its own installer (first one: Purrrverb 0.4.1) now goes in every place at once: DAWs installed as a Flatpak, normal DAWs, and the app with its menu entry.

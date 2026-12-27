@@ -49,6 +49,22 @@ def cache_dir(system=None, env=None, home=None):
     return base / BRAND / PRODUCT
 
 
+def downloads_dir(system=None, env=None, home=None):
+    """The user's Downloads folder, also when it has another name (Telechargements): Linux keeps it in user-dirs.dirs."""
+    system = system or system_name()
+    env = os.environ if env is None else env
+    home = Path(home) if home else Path.home()
+    if system == "linux":
+        try:
+            text = (Path(env.get("XDG_CONFIG_HOME") or home / ".config") / "user-dirs.dirs").read_text(encoding="utf-8")
+            m = re.search(r'^XDG_DOWNLOAD_DIR="(\$HOME)?(/[^"\n]*)"', text, re.M)
+            if m:
+                return Path(str(home) + m.group(2)) if m.group(1) else Path(m.group(2))
+        except (OSError, UnicodeDecodeError):
+            pass
+    return home / "Downloads"
+
+
 def migrate_old_data(system=None, env=None, home=None):
     """v0.1.0 kept its files in '.../Studio 87/Updater'. Copy them to the new folder once; the old one is left in place."""
     import shutil

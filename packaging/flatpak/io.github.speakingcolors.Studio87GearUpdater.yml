@@ -13,6 +13,8 @@ finish-args:
   - --socket=fallback-x11
   - --device=dri
   - --filesystem=~/.vst3:create              # where plugins for native DAWs are installed
+  - --filesystem=xdg-download/Studio87-installers:create     # only used when you switch on "Keep installers"
+  - --talk-name=com.canonical.AppMenu.Registrar   # File, Edit, View in the top bar of KDE
   - --talk-name=org.freedesktop.Flatpak      # lets it run `flatpak install` for Flatpak DAW plugin extensions (flatpak-spawn --host)
   - --env=PYTHONPATH=/app/lib/qt
 modules:

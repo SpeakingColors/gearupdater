@@ -9,6 +9,7 @@ from .. import __version__
 from .. import batch as BA
 from .. import mode as MODE
 from .. import model as MD
+from .menus import KEYS
 from .theme import LOOKS, THEME
 from .widgets import MONO, VC, W500, W600, W700, Btn, Seg, Switch, blurred, font, glass, rounded, wrap_lines
 
@@ -354,6 +355,15 @@ class Panels:
                "Plugins and settings are not touched. The next check downloads the list again.")
         action("Previous versions", "Kept for Roll back, at most %s." % MD.human_size(svc.backups.cap), "Clear %s" % MD.human_size(svc.backups.total_size()), self.clear_backups,
                "Installed plugins are not touched. Roll back is gone until the next update.")
+        switch("Keep installers", "Kept in %s." % svc.short_path(svc.kept_folder()) if s["keep_installers"] else "Off: each download is deleted right after it is installed.",
+               "keep_installers", "On: the zip with the installers of every system goes to your Downloads folder after the install. Nothing in that folder is ever deleted by this app.")
+        ov.done()
+        ov.open()
+
+    def show_keys(self):
+        ov = self._panel("Keyboard shortcuts", 560)
+        ov.sub = "On a Mac use Cmd in place of Ctrl."
+        ov.lines = KEYS.split("\n")
         ov.done()
         ov.open()
 

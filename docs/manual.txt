@@ -25,6 +25,9 @@ macOS: open macos/Studio87-GearUpdater-macOS.pkg. If macOS blocks it, open Syste
 Honest status: the author uses it on Windows to update his own plugins. On Linux the plugin installs were run for real on a test machine, and every Linux build is installed, opened and made to update itself on a clean machine first; nobody has reported from a Mac yet. The installers are not code-signed or notarised, because certificates cost money and this is a free project. The warning only says not signed by a known company. The code is open on GitHub and SHA256SUMS in the zip lets you check your download.
 Updating the updater: it tells you when a newer one exists (A newer Gear Updater is ready). Windows runs the new Setup for you, macOS opens the new .pkg, and the Linux Flatpak installs the new version, closes and opens again. Your settings stay.
 
+## Menus and size
+File, Edit, View, Product and Help are in the top bar on KDE (add the Global Menu widget to a panel) and in the menu bar on a Mac. Elsewhere the Menu button opens them. Tick one product to use the Product menu. The window opens at the size it had when you closed it.
+
 ## Settings
 Look: three looks, Neon Navy, Purple Soda Pop and PurrOne. The look is saved with the app settings. The default is PurrOne.
 Large text: makes descriptions, notes and panels easier to read. The window keeps its size.
@@ -33,6 +36,7 @@ Install for (Windows and macOS): All users (the default) or Just for me. The app
 GitHub account: optional Sign in with GitHub (no permissions). Click Copy and open GitHub, paste the code on the page that opens, and approve it. It raises GitHub's hourly limit from 60 to 5000. The token is kept in your system keychain if there is one, otherwise in an encrypted file in the app's own folder (0600, key beside it), otherwise only for this session. Keep sign in chooses between On this computer and This session only, and the line under GitHub account says where it is: Signed in, token stored in: OS keychain, local file or this session only. The file is casual protection only: the key sits beside it, so it hides the token from other accounts and from a glance, not from a program running as you. The token is never logged. If the sign in expires the app asks you to sign in again and keeps working without it. Sign out removes it.
 Saved list: Clear removes the offline copy of the catalog, product info and screenshots (60 MB cap). Plugin files are never cached for offline use; the one exception is a zip that finished downloading and is waiting for its install (a failed or declined one), which Clear does not remove.
 Previous versions: Clear removes the kept older plugin folders (600 MB cap).
+Keep installers: off (the default) deletes every download right after it is installed. On moves the zip, with the installers of every system, to Studio87-installers in your Downloads folder; this app never deletes anything there.
 Linux plugins go to: Automatic uses the Flatpak extension when that product's extension is already installed and otherwise puts the plugin in the VST3 folder (~/.vst3). VST3 folder and Flatpak DAW force one of the two. Your presets are never touched by either.
 
 ## Which products are listed

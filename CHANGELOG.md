@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.6
+- The window opens at the size you gave it last time, made to fit if the screen is smaller.
+- Menus: File, Edit, View, Product and Help, in KDE's top bar (the Global Menu widget) and the Mac menu bar. Elsewhere one Menu button holds them. Tested with a stand-in for the KDE bar, not looked at on a real Mac.
+- Keep installers (Settings): off, as before, each download is deleted right after it is installed. On, it goes to Studio87-installers in your Downloads folder.
+- Linux before 7.4: installing UltraNova Controller also installs its USB helper. Your system asks for your password once.
+- New keys: Ctrl+R checks for updates, Ctrl+A selects the list, Ctrl+plus, minus and 0 change the size.
+
 ## v0.2.5
 - Linux: when a plugin comes with its own installer (NAME-Setup, first one: Purrrverb 0.4.1), Gear Updater runs that. The plugin goes everywhere it is needed in one go: DAWs installed as a Flatpak, normal DAWs, and the app with its menu entry.
 

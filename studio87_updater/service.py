@@ -1,5 +1,6 @@
 """Glue between the pure core and the GUI/CLI. No Qt in here."""
 import json
+import os
 import time
 from pathlib import Path
 
@@ -18,7 +19,8 @@ from .github import GitHubClient, HttpError, Offline, RateLimited, UrlLibTranspo
 from .install import Installer
 from .auth import Auth, AutoStore, FileStore, KeyringStore
 
-DEFAULT_SETTINGS = {"theme": "purr", "bubbles": True, "linux_target": "auto", "large_text": False, "install_mode": "", "mode_seen": False, "token_storage": "auto"}
+DEFAULT_SETTINGS = {"theme": "purr", "bubbles": True, "linux_target": "auto", "large_text": False, "install_mode": "", "mode_seen": False, "token_storage": "auto",
+                    "keep_installers": False, "window": None}
 THEMES = ("navy", "soda", "purr")
 
 
@@ -50,8 +52,10 @@ class Settings:
     def set(self, k, v):
         self.data[k] = v
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "w", encoding="utf-8") as f:
+        tmp = self.path.with_name(self.path.name + ".new")       # never a half written file
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(self.data, f, indent=1)
+        os.replace(tmp, self.path)
 
 
 class Service:
@@ -337,7 +341,11 @@ class Service:
         kw = {"runner": self.runner} if self.runner else {}
         return Installer(self.client, self.record, self.system, self.cache_dir / "work", P.user_vst3_dir(self.system, self._env, self._home),
                          self.data_dir / "downloads", linux_target=self.settings["linux_target"], mode=self.mode,
-                         stage_dir=self.cache_dir / "staged", backups=self.backups, zip_dir=self.cache_dir / "zips", **kw)
+                         stage_dir=self.cache_dir / "staged", backups=self.backups, zip_dir=self.cache_dir / "zips", keep_dir=self.kept_folder() if self.settings["keep_installers"] else None, **kw)
+
+    def kept_folder(self):
+        """Where installers go when they are kept (Settings, Keep installers)."""
+        return P.downloads_dir(self.system, self._env, self._home) / "Studio87-installers"
 
     def self_update_folder(self):
         return self.data_dir / "selfupdate"
